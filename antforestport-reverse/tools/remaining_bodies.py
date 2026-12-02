@@ -450,10 +450,12 @@ add(HOME, "-", "viewDidLoad", r"""- (void)viewDidLoad {
     [header addSubview:card];
     [self setTodayLabel:[self statValueLabel]];
     [self setTotalLabel:[self statValueLabel]];
+    // Generated getters return id; dot syntax on id cannot resolve layout anchors.
+    UILabel *todayLabel = (UILabel *)[self todayLabel];
+    UILabel *totalLabel = (UILabel *)[self totalLabel];
     UILabel *todayCaption = [self statCaptionLabel:$k4];
     UILabel *totalCaption = [self statCaptionLabel:$k5];
-    for (UIView *v in @[(UIView *)[self todayLabel], (UIView *)[self totalLabel],
-                        todayCaption, totalCaption]) [card addSubview:v];
+    for (UIView *v in @[todayLabel, totalLabel, todayCaption, totalCaption]) [card addSubview:v];
     UIView *divider = [[UIView alloc] init];
     divider.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.25];
     divider.translatesAutoresizingMaskIntoConstraints = NO;
@@ -513,14 +515,14 @@ add(HOME, "-", "viewDidLoad", r"""- (void)viewDidLoad {
         [card.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [card.trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
         [card.heightAnchor constraintEqualToConstant:74.0],
-        [[self todayLabel].topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
-        [[self todayLabel].leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16.0],
-        [[self totalLabel].topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
-        [[self totalLabel].trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16.0],
-        [todayCaption.topAnchor constraintEqualToAnchor:[(UIView *)[self todayLabel] bottomAnchor] constant:2.0],
-        [todayCaption.centerXAnchor constraintEqualToAnchor:[(UIView *)[self todayLabel] centerXAnchor]],
-        [totalCaption.topAnchor constraintEqualToAnchor:[(UIView *)[self totalLabel] bottomAnchor] constant:2.0],
-        [totalCaption.centerXAnchor constraintEqualToAnchor:[(UIView *)[self totalLabel] centerXAnchor]],
+        [todayLabel.topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
+        [todayLabel.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16.0],
+        [totalLabel.topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
+        [totalLabel.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16.0],
+        [todayCaption.topAnchor constraintEqualToAnchor:todayLabel.bottomAnchor constant:2.0],
+        [todayCaption.centerXAnchor constraintEqualToAnchor:todayLabel.centerXAnchor],
+        [totalCaption.topAnchor constraintEqualToAnchor:totalLabel.bottomAnchor constant:2.0],
+        [totalCaption.centerXAnchor constraintEqualToAnchor:totalLabel.centerXAnchor],
         [divider.centerXAnchor constraintEqualToAnchor:card.centerXAnchor],
         [divider.topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
         [divider.widthAnchor constraintEqualToConstant:1.0],
@@ -1128,19 +1130,25 @@ add(GOD, "-", "viewDidLoad", r"""- (void)viewDidLoad {
     [self setLogs:[NSMutableArray array]];
 
     id safe = backdrop.safeAreaLayoutGuide;
+    // Typed locals: a cast receiver followed by a bare property name would be
+    // parsed as one message with a colon-less first selector component.
+    UIView *topBtn0 = (UIView *)topButtons[0];
+    UIView *topBtn1 = (UIView *)topButtons[1];
+    UIView *topBtn2 = (UIView *)topButtons[2];
+    UIView *firstTab = buttons.count ? (UIView *)buttons[0] : nil;
     [NSLayoutConstraint activateConstraints:@[
         [title.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [title.topAnchor constraintEqualToAnchor:[safe topAnchor] constant:12.0],
-        [(UIView *)topButtons[0] trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
-        [(UIView *)topButtons[0] centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
-        [(UIView *)topButtons[1] trailingAnchor constraintEqualToAnchor:[(UIView *)topButtons[0] leadingAnchor] constant:-12.0],
-        [(UIView *)topButtons[1] centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
-        [(UIView *)topButtons[2] trailingAnchor constraintEqualToAnchor:[(UIView *)topButtons[1] leadingAnchor] constant:-12.0],
-        [(UIView *)topButtons[2] centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
+        [topBtn0.trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
+        [topBtn0.centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
+        [topBtn1.trailingAnchor constraintEqualToAnchor:topBtn0.leadingAnchor constant:-12.0],
+        [topBtn1.centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
+        [topBtn2.trailingAnchor constraintEqualToAnchor:topBtn1.leadingAnchor constant:-12.0],
+        [topBtn2.centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
         [stat.topAnchor constraintEqualToAnchor:title.bottomAnchor constant:14.0],
         [stat.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [stat.trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
-        [listTitle.topAnchor constraintEqualToAnchor:[(UIView *)buttons[0] bottomAnchor] constant:14.0],
+        [listTitle.topAnchor constraintEqualToAnchor:firstTab.bottomAnchor constant:14.0],
         [listTitle.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [table.topAnchor constraintEqualToAnchor:listTitle.bottomAnchor constant:6.0],
         [table.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],

@@ -65,10 +65,12 @@
     [header addSubview:card];
     [self setTodayLabel:[self statValueLabel]];
     [self setTotalLabel:[self statValueLabel]];
+    // Generated getters return id; dot syntax on id cannot resolve layout anchors.
+    UILabel *todayLabel = (UILabel *)[self todayLabel];
+    UILabel *totalLabel = (UILabel *)[self totalLabel];
     UILabel *todayCaption = [self statCaptionLabel:@"今日"];
     UILabel *totalCaption = [self statCaptionLabel:@"累计"];
-    for (UIView *v in @[(UIView *)[self todayLabel], (UIView *)[self totalLabel],
-                        todayCaption, totalCaption]) [card addSubview:v];
+    for (UIView *v in @[todayLabel, totalLabel, todayCaption, totalCaption]) [card addSubview:v];
     UIView *divider = [[UIView alloc] init];
     divider.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.25];
     divider.translatesAutoresizingMaskIntoConstraints = NO;
@@ -128,14 +130,14 @@
         [card.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [card.trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
         [card.heightAnchor constraintEqualToConstant:74.0],
-        [[self todayLabel].topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
-        [[self todayLabel].leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16.0],
-        [[self totalLabel].topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
-        [[self totalLabel].trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16.0],
-        [todayCaption.topAnchor constraintEqualToAnchor:[(UIView *)[self todayLabel] bottomAnchor] constant:2.0],
-        [todayCaption.centerXAnchor constraintEqualToAnchor:[(UIView *)[self todayLabel] centerXAnchor]],
-        [totalCaption.topAnchor constraintEqualToAnchor:[(UIView *)[self totalLabel] bottomAnchor] constant:2.0],
-        [totalCaption.centerXAnchor constraintEqualToAnchor:[(UIView *)[self totalLabel] centerXAnchor]],
+        [todayLabel.topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
+        [todayLabel.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16.0],
+        [totalLabel.topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
+        [totalLabel.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16.0],
+        [todayCaption.topAnchor constraintEqualToAnchor:todayLabel.bottomAnchor constant:2.0],
+        [todayCaption.centerXAnchor constraintEqualToAnchor:todayLabel.centerXAnchor],
+        [totalCaption.topAnchor constraintEqualToAnchor:totalLabel.bottomAnchor constant:2.0],
+        [totalCaption.centerXAnchor constraintEqualToAnchor:totalLabel.centerXAnchor],
         [divider.centerXAnchor constraintEqualToAnchor:card.centerXAnchor],
         [divider.topAnchor constraintEqualToAnchor:card.topAnchor constant:10.0],
         [divider.widthAnchor constraintEqualToConstant:1.0],

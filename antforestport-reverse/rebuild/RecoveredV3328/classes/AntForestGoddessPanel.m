@@ -118,19 +118,25 @@
     [self setLogs:[NSMutableArray array]];
 
     id safe = backdrop.safeAreaLayoutGuide;
+    // Typed locals: a cast receiver followed by a bare property name would be
+    // parsed as one message with a colon-less first selector component.
+    UIView *topBtn0 = (UIView *)topButtons[0];
+    UIView *topBtn1 = (UIView *)topButtons[1];
+    UIView *topBtn2 = (UIView *)topButtons[2];
+    UIView *firstTab = buttons.count ? (UIView *)buttons[0] : nil;
     [NSLayoutConstraint activateConstraints:@[
         [title.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [title.topAnchor constraintEqualToAnchor:[safe topAnchor] constant:12.0],
-        [(UIView *)topButtons[0] trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
-        [(UIView *)topButtons[0] centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
-        [(UIView *)topButtons[1] trailingAnchor constraintEqualToAnchor:[(UIView *)topButtons[0] leadingAnchor] constant:-12.0],
-        [(UIView *)topButtons[1] centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
-        [(UIView *)topButtons[2] trailingAnchor constraintEqualToAnchor:[(UIView *)topButtons[1] leadingAnchor] constant:-12.0],
-        [(UIView *)topButtons[2] centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
+        [topBtn0.trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
+        [topBtn0.centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
+        [topBtn1.trailingAnchor constraintEqualToAnchor:topBtn0.leadingAnchor constant:-12.0],
+        [topBtn1.centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
+        [topBtn2.trailingAnchor constraintEqualToAnchor:topBtn1.leadingAnchor constant:-12.0],
+        [topBtn2.centerYAnchor constraintEqualToAnchor:title.centerYAnchor],
         [stat.topAnchor constraintEqualToAnchor:title.bottomAnchor constant:14.0],
         [stat.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [stat.trailingAnchor constraintEqualToAnchor:[safe trailingAnchor] constant:-16.0],
-        [listTitle.topAnchor constraintEqualToAnchor:[(UIView *)buttons[0] bottomAnchor] constant:14.0],
+        [listTitle.topAnchor constraintEqualToAnchor:firstTab.bottomAnchor constant:14.0],
         [listTitle.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
         [table.topAnchor constraintEqualToAnchor:listTitle.bottomAnchor constant:6.0],
         [table.leadingAnchor constraintEqualToAnchor:[safe leadingAnchor] constant:16.0],
