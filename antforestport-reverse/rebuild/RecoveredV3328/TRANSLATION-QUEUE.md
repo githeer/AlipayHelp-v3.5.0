@@ -43,6 +43,7 @@
   后续 macOS CI 又暴露两轮生成器语法/类型错误（`$k` 占位重复包引号、`id` 上的 Auto Layout
   点语法、cast 接收者 + 裸属性名），已全部修在生成器里并加回归门禁；
   模板改动后用 `python tools/apply_remaining.py --force` 重放，再跑一次无参数版确认 0 改动。
+  最终门禁 run 46839193232（commit 667969c）success，artifact 1,987,859 字节。
 - 第 1–4 批翻译集中在 `tools/translate_short_methods.py`（`--all` 重放）；
   第 5 批 61 个条目集中在 `tools/remaining_bodies.py` + `tools/remaining_manager_bodies.py`
   （`python tools/apply_remaining.py` 重放）。生成器重跑不会丢失任何成果。

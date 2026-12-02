@@ -48,6 +48,10 @@ COMPLETED = [
     "  `extractUserIdFromDictionary:` / `isManorResponse:` 的误产 `-` 占位删除（骨架已有 `+` 实现）；",
     "  `noteRpcSent` / `afpDescribeProbe:` / `afpPickWuaFromProbe:` 删除 `-` 占位并重建为 `+` 类方法。",
     "  **队列 58 → 0；`verify.py` 12/12；`translate_short_methods.py --all` 与 `apply_remaining.py` 双重幂等。**",
+    "  后续 macOS CI 又暴露两轮生成器语法/类型错误（`$k` 占位重复包引号、`id` 上的 Auto Layout",
+    "  点语法、cast 接收者 + 裸属性名），已全部修在生成器里并加回归门禁；",
+    "  模板改动后用 `python tools/apply_remaining.py --force` 重放，再跑一次无参数版确认 0 改动。",
+    "  最终门禁 run 46839193232（commit 667969c）success，artifact 1,987,859 字节。",
 ]
 
 # Constants decoded directly from capture/slice-arm64.dylib during batches 3/4.
