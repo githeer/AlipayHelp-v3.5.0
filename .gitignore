@@ -12,6 +12,7 @@ AntForestTrollFools-main-3.3.1/
 # 本地构建产物与临时目录
 antforestport-reverse/rebuild/build/
 work/
+macho-report.json
 
 # Python
 __pycache__/
