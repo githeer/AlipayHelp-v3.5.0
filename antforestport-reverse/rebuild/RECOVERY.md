@@ -62,5 +62,5 @@ rebuild/
 ## 全量攻：骨架合并（2026-12-02）
 - 按用户「没有优先，全部攻」决策，生成 `antforest/AntForestManagerV3328Merged.m`：骨架 153 个真实方法 + 179 个 v3.3.28-ci 新增/缺失方法，共 332 个方法，0 重复。
 - `Makefile` 已切换到合并文件；`AntForestManager.h` 补入 13 个恢复 ivar（GR 模块开关与庄园 manure 状态）。
-- 云端 CI 已验证骨架可编译并产出 `arm64 + arm64e` dylib；合并版待下一次 Actions 验证。
+- 云端 CI 已验证：骨架版（run 46812927704）与合并版（run 46813323506）均成功产出 `arm64 + arm64e` dylib；合并版 2518 符号，fat32 通用二进制。
 - 剩余工作：把 181 个 TODO 方法逐句翻译，并接入其余 17 个类 / 1543 个 C 函数。
