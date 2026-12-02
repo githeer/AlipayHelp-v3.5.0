@@ -78,3 +78,24 @@ rebuild/
   并保护 property selector，避免重复生成。
 - 诚实边界：新生成方法绝大多数是结构占位（保留逐行伪代码 + 地址 + evidence 路径 + TODO），
   能编译但不等于行为还原；46 个新类 getter/setter 由伪代码提升为真实 ivar 访问。
+
+## 全量攻：短方法逐句翻译与队列纠偏（2026-12-02 第八轮）
+- 用户指令「从队列里 46 个 ≤20 行的开始分批翻译」。核查后发现**旧队列失真**：46 项里
+  28 项在 `AntForestManagerV3328Merged.m` 中已被骨架真实实现覆盖（合并时骨架版本优先），
+  无需翻译；另有 61 项根本不在 dylib 符号表里（Ghidra C 函数名 `foo_` 被误当 ObjC selector
+  的空占位）。
+- 第 1 批（run 46820247153 ✅）：15 个 `property(copy)` setter 逐句翻译为 `_ivar = [a0 copy];`。
+  依据伪代码 `*(ID *)(self + OFF) = param_3;`（`_objc_setProperty_nonatomic_copy` 内联），
+  ivar 已在 `AntForestManager.h` 显式声明，故手工 setter 不再触发 auto-synthesis 抑制。
+- 第 2 批（run 46820445019 ✅）：ExtModules 的 `init`（NSMapTable + 3 个 NSMutableDictionary）、
+  `shared`（dispatch_once 单例）、`allModuleIds`（`AFXExtOrder()` 常量数组）、
+  `blindTrigger` / `setBlindTrigger:`（+0x8 BOOL ivar）、两个 Panel 的
+  `dismissViewControllerAnimated:completion:`；补 `BOOL _blindTrigger` 到头文件首 ivar
+  位置以保持 +0x10…+0x28 偏移对齐；删除误生成的 `- (id)sharedLock` 实例占位。
+- 第 3 批（run 46820998086）：`tools/prune_spurious_stubs.py` 按 `decompile-targets.json`
+  精确清除 61 个假占位；`tools/build_translation_queue.py` 改为从 Makefile 实际编译的
+  .m 文件扫描 TODO，队列 143 → **82 个真实待翻译方法**（26 / 41 / 10 / 5 四档）。
+- 翻译内容集中保存在 `tools/translate_short_methods.py`，`--all` 可重放，生成器重跑不丢失。
+- 诚实边界：`allModuleIds` 的模块顺序数组元素无法从常量段完整取证，按 8 个
+  `enableModuleXxx` 开关给出等价集合并注明；其余 23 个方法均为逐句忠实翻译。
+  剩余 82 个结构占位仍是「能编译、行为为空」，下一批建议从 26 个 ≤20 行的开始。

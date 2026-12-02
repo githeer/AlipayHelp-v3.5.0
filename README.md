@@ -23,6 +23,11 @@
 详见 `antforestport-reverse/rebuild/RecoveredV3328/README.md`。注意：**符号全覆盖 ≠ 行为还原**，
 结构占位方法保留逐行 Ghidra 伪代码与 evidence 路径，仍需人工逐句翻译才能「能跑」。
 
+已完成第 1–3 批逐句翻译：**23 个方法转为真实行为**（15 个 property setter、ExtModules 单例/初始化/模块清单、
+两个 Panel 的关闭动作），并清除 61 个不在符号表里的假占位。剩余 **82 个真实待翻译方法**，
+按规模排在 `antforestport-reverse/rebuild/RecoveredV3328/TRANSLATION-QUEUE.md`；
+人工翻译集中保存在 `tools/translate_short_methods.py`，可重放。
+
 ## 编译
 
 推送到 `main` 分支后，GitHub Actions 会在 macOS runner 上执行 `make`，产出 `arm64 + arm64e` 通用 dylib 并上传 Artifact。

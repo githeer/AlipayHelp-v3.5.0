@@ -35,6 +35,7 @@
 
 | 层级 | 含义 | 数量 |
 |---|---|---|
+| M 人工逐句 | 第 1–2 批按伪代码逐句翻译，有真实行为 | 23（详见下节） |
 | L1-exact | 伪代码可直接提升为真实 ivar getter/setter | 46（新类） |
 | L1-structural | 短伪代码、结构占位 | 54 |
 | L2-structural | 中等控制流、结构占位 | 41 |
@@ -55,9 +56,28 @@
 仍需按 evidence 路径逐句人工翻译并与 Sesame-GR 语义对照。
 
 **剩余工作已结构化为可执行队列**：`TRANSLATION-QUEUE.md` / `translation-queue.json`
-列出全部 **240** 个结构占位方法，按伪代码行数升序（46 个 ≤20 行、111 个 21–80、
-54 个 81–200、29 个 >200），每条带地址、evidence 路径与目标文件。
-由 `tools/build_translation_queue.py` 生成，可复跑。
+列出全部 **82** 个真实待翻译方法，按伪代码行数升序（26 个 ≤20 行、41 个 21–80、
+10 个 81–200、5 个 >200），每条带地址、evidence 路径与目标文件。
+
+队列已按实际构建文件重建（`tools/build_translation_queue.py`）：旧队列基于过时的
+`ManagerRestored/recovery-report.json`，把 153 个已被骨架真实实现覆盖的 L2/L3 项、
+以及 61 个不在 dylib 符号表里的假占位（Ghidra C 函数名 `foo_` 被误当 ObjC selector）
+也算成「待翻译」。假占位由 `tools/prune_spurious_stubs.py` 从合并文件中清除。
+
+## 第 1–3 批逐句翻译（2026-12-02）
+
+人工翻译集中保存在 `tools/translate_short_methods.py`，用 `--batch 1` / `--batch 2` / `--all`
+可重放；生成器重跑不会覆盖这些成果。
+
+| 批次 | 内容 | 云端 CI |
+|---|---|---|
+| 1 | Manager 15 个 `property(copy)` setter → `_ivar = [a0 copy];`（ivar 偏移 +0x50…+0x188，头文件已显式声明，不触发 auto-synthesis 抑制） | run 46820247153 ✅ |
+| 2 | ExtModules `init` / `shared` / `allModuleIds` / `blindTrigger` / `setBlindTrigger:`、GoddessSettingsPanel `goddessClose`、TaskListPanel `close`；补 `BOOL _blindTrigger` (+0x8)；删除误生成的 `- (id)sharedLock` 实例占位（原 dylib 只有 `+[AntForestManager sharedLock]`，骨架已实现） | run 46820445019 ✅ |
+| 3 | 清理 61 个假占位；队列 143 → 82；全套结构校验 + `verify.py` 12/12 | run 46820998086 |
+
+`allModuleIds` 的模块顺序数组元素无法从 `__objc_arrayobj` 常量段完整取证，按二进制里
+8 个 `enableModuleXxx` 开关给出等价集合并在注释中注明；语义（`dispatch_once` 单例
+常量数组）与 `AFXExtOrder()` 原文一致。这是本批唯一「语义真实、数据保守」的方法。
 
 ## 为什么这样设计
 
