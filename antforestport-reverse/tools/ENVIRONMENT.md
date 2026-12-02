@@ -46,6 +46,13 @@ JAVA_HOME="E:/Downloads/AntForestTrollFools-main/main/antforestport-reverse/tool
 - C 函数存 `c-functions/`。
 - 索引写入 `index.json`（含 program/processor/objc_classes/functions/stats）。
 
-## 仍未解决（用户已知悉）
-- iOS dylib 编译必须在 macOS + Xcode，本机 Windows 无法完成；本次目标是反编译产物，不编译。
-- 反编译产出的是 C 伪代码 + 函数边界，不是能直接编译的 ObjC 源码；仍需人工翻译方法体、补类型/ivar。
+## 编译方案（已解决）
+- iOS dylib 仍必须在 macOS + Xcode + iPhoneOS SDK 编译，本机 Windows 无法直接完成。
+- 已改为 **GitHub Actions `macos-latest` runner** 云端编译：`.github/workflows/build.yml`，
+  推送 `main` 自动 `make` 并上传 `arm64 + arm64e` Artifact。用户身边无 macOS 设备也可用。
+- 注意：`macos-14` 标签在该账号下会被立即 cancelled，必须用 `macos-latest`。
+- 推送需走本机代理：`git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push`。
+
+## 仍未解决
+- 反编译产出的是 C 伪代码 + 函数边界；全量还原产物（`rebuild/RecoveredV3328/`）已做到
+  符号全覆盖且可编译，但绝大多数新增方法仍是结构占位，需人工逐句翻译才能「能跑」。

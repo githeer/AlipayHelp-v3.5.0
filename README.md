@@ -7,8 +7,21 @@
 - `AntForestPort-v3.3.28-ci.dylib`：逆向目标二进制
 - `antforestport-reverse/capture/`：Mach-O 取证、符号表、Ghidra 反编译产物
 - `antforestport-reverse/rebuild/`：Xcode / Makefile 工程（骨架 + 恢复源码）
+- `antforestport-reverse/rebuild/RecoveredV3328/`：**全量还原产物** — 5 个新类、1669 个 C 符号桩、证据台账
 - `antforestport-reverse/tools/`：Python 取证、翻译、校验脚本（Ghidra / JDK 因体积不入库）
 - `antforestport-reverse/references/`：GR / XR 上游评估与源码
+
+## 全量覆盖（「全部攻」）
+
+`capture/decompile-targets.json` 中的 **2368** 个符号目标已全部落地为可编译源码：
+
+| 类别 | 目标数 | 落地方式 |
+|---|---:|---|
+| ObjC 方法 | 699 | Manager 332 + 5 个新类 105 + 骨架已有类 258（原实现 / `@property`）+ 新增注入 2 |
+| C 函数 / 桩 | 1669 | `RecoveredV3328/c-functions/rec_XX.m`，唯一前缀 `afp33_c_<addr>` |
+
+详见 `antforestport-reverse/rebuild/RecoveredV3328/README.md`。注意：**符号全覆盖 ≠ 行为还原**，
+结构占位方法保留逐行 Ghidra 伪代码与 evidence 路径，仍需人工逐句翻译才能「能跑」。
 
 ## 编译
 

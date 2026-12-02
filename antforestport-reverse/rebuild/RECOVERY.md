@@ -64,3 +64,17 @@ rebuild/
 - `Makefile` 已切换到合并文件；`AntForestManager.h` 补入 13 个恢复 ivar（GR 模块开关与庄园 manure 状态）。
 - 云端 CI 已验证：骨架版（run 46812927704）与合并版（run 46813323506）均成功产出 `arm64 + arm64e` dylib；合并版 2518 符号，fat32 通用二进制。
 - 剩余工作：把 181 个 TODO 方法逐句翻译，并接入其余 17 个类 / 1543 个 C 函数。
+
+## 全量攻：18 类 + C 函数全覆盖（2026-12-02 第七轮）
+- 用户「没有优先，全部攻」已落实到构建：`rebuild/RecoveredV3328/` 承载全量还原产物。
+- ObjC 699 个目标全部有可编译实现：Manager 332（单独文件）、5 个新类 105 方法、
+  12 个骨架类 2 个新增 selector + 258 个由骨架实现/`@property` 承载。详见 `RecoveredV3328/README.md`。
+- C 1669 个符号全部生成唯一前缀 `afp33_c_<addr>` 的可编译桩，1155 个附带逐行 Ghidra 伪代码，
+  514 个为元数据符号/反编译失败桩并明确标注。
+- 生成器：`tools/analyze_all_targets.py`、`tools/translate_all.py`、`tools/translate_c_functions.py`；
+  台账 `capture/full-recovery-plan.json`、`RecoveredV3328/manifest-objc.json`、`RecoveredV3328/c-functions/manifest.json`。
+- 关键坑：手工实现 `@property` 派生的 getter/setter 会抑制 clang auto-synthesis，
+  使骨架原代码里的 `_enabled` / `_maxWidthPercentage` 等 ivar 变成未声明 → 生成器改为按类收集
+  并保护 property selector，避免重复生成。
+- 诚实边界：新生成方法绝大多数是结构占位（保留逐行伪代码 + 地址 + evidence 路径 + TODO），
+  能编译但不等于行为还原；46 个新类 getter/setter 由伪代码提升为真实 ivar 访问。
