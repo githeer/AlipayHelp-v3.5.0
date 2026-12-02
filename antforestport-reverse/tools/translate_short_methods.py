@@ -141,7 +141,129 @@ BATCH2 = [
     (MGR, "-", "sharedLock", None),
 ]
 
-BATCHES = {1: BATCH1, 2: BATCH2}
+# ---------------------------------------------------------------------------
+# Batch 3 — the 10 genuinely short (17..19 line) decompilations at the head of
+# the corrected queue.  Every entry is a sentence-by-sentence translation of
+# capture/decompiled-arm64/objc-methods/... .c; ARC makes the injected
+# objc_retain/objc_release pairs implicit, so they are not re-emitted.
+# ---------------------------------------------------------------------------
+GODPANEL = "RecoveredV3328/classes/AntForestGoddessPanel.m"
+HOMEPANEL = "RecoveredV3328/classes/AntForestHomePanel.m"
+GODSETTINGS = "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+TASKPANEL_R = "RecoveredV3328/classes/AntForestTaskListPanel.m"
+EXT_R = "RecoveredV3328/classes/AntForestExtModules.m"
+
+BATCH3 = [
+    (GODPANEL, "-", "closeSelf", """- (id)closeSelf {
+    // AFP33 M | addr 0x2d350 | -[AntForestGoddessPanel closeSelf]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/closeSelf.c
+    // 原文: self = timer(param_1); invalidate(self); release(self);
+    //       dismissViewControllerAnimated_completion_(param_1, 1, 0);
+    // timer getter 是 L1 精确还原（return _timer）；release 是 ARC 插入的临时对象释放。
+    NSTimer *t = (NSTimer *)[self timer];
+    [t invalidate];
+    [self dismissViewControllerAnimated:YES completion:nil];
+    return nil;
+}"""),
+
+    (HOMEPANEL, "-", "closeSelf", """- (id)closeSelf {
+    // AFP33 M | addr 0x275ec | -[AntForestHomePanel closeSelf]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/closeSelf.c
+    // 原文: self = timer(param_1); invalidate(self); release(self);
+    //       dismissViewControllerAnimated_completion_(param_1, 1, 0);
+    NSTimer *t = (NSTimer *)[self timer];
+    [t invalidate];
+    [self dismissViewControllerAnimated:YES completion:nil];
+    return nil;
+}"""),
+
+    (GODPANEL, "-", "openSettings", """- (id)openSettings {
+    // AFP33 M | addr 0x2d3b8 | -[AntForestGoddessPanel openSettings]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/openSettings.c
+    // 原文: alloc/init(AntForestGoddessSettingsPanel) -> UINavigationController initWithRootViewController:
+    //       setModalPresentationStyle_(nav, 1); presentViewController_animated_completion_(self, nav, 1, 0);
+    // 枚举 1 = UIModalPresentationPageSheet；completion 寄存器为 0 即 nil。
+    UIViewController *root = [[AntForestGoddessSettingsPanel alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:root];
+    nav.modalPresentationStyle = UIModalPresentationPageSheet;
+    [self presentViewController:nav animated:YES completion:nil];
+    return nil;
+}"""),
+
+    (HOMEPANEL, "-", "openSettings", """- (id)openSettings {
+    // AFP33 M | addr 0x27c38 | -[AntForestHomePanel openSettings]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/openSettings.c
+    // 原文: alloc/init(AntForestSettingsPanel) -> UINavigationController initWithRootViewController:
+    //       setModalPresentationStyle_(nav, 1); presentViewController_animated_completion_(self, nav, 1, 0);
+    // AntForestSettingsPanel 的 @implementation 在 PortEntryV3328Merged.m（同一 dylib，无对外头文件），
+    // 因此用 NSClassFromString 做运行时类解析，语义等价于二进制里的 classref。
+    Class settingsClass = NSClassFromString(@"AntForestSettingsPanel");
+    UIViewController *root = (UIViewController *)[[settingsClass alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:root];
+    nav.modalPresentationStyle = UIModalPresentationPageSheet;
+    [self presentViewController:nav animated:YES completion:nil];
+    return nil;
+}"""),
+
+    (HOMEPANEL, "-", "openTaskList", """- (id)openTaskList {
+    // AFP33 M | addr 0x27cdc | -[AntForestHomePanel openTaskList]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/openTaskList.c
+    // 原文: alloc/init(AntForestTaskListPanel) -> UINavigationController initWithRootViewController:
+    //       setModalPresentationStyle_(nav, 1); presentViewController_animated_completion_(self, nav, 1, 0);
+    UIViewController *root = [[AntForestTaskListPanel alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:root];
+    nav.modalPresentationStyle = UIModalPresentationPageSheet;
+    [self presentViewController:nav animated:YES completion:nil];
+    return nil;
+}"""),
+
+    (TASKPANEL_R, "-", "numberOfSectionsInTableView:", """- (NSInteger)numberOfSectionsInTableView:(id)a0 {
+    // AFP33 M | addr 0x13df8 | -[AntForestTaskListPanel numberOfSectionsInTableView:]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/numberOfSectionsInTableView_.c
+    // 原文: self = levels(param_1); return count(self);   —— 分区数即 levels 数组的元素个数。
+    return [(NSArray *)[self levels] count];
+}"""),
+
+    (EXT_R, "-", "resetAllCooldowns", """- (id)resetAllCooldowns {
+    // AFP33 M | addr 0xd8d34 | -[AntForestExtModules resetAllCooldowns]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/resetAllCooldowns.c
+    // 原文: removeAllObjects(lastRun(param_1)); removeAllObjects(daily(param_1));
+    // lastRun/daily getter 是 L1 精确还原（分别指向 +0x20 / +0x28 的 NSMutableDictionary）。
+    [(NSMutableDictionary *)[self lastRun] removeAllObjects];
+    [(NSMutableDictionary *)[self daily] removeAllObjects];
+    return nil;
+}"""),
+
+    (GODPANEL, "-", "tableView:numberOfRowsInSection:", """- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1 {
+    // AFP33 M | addr 0x2d5e4 | -[AntForestGoddessPanel tableView:numberOfRowsInSection:]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tableView_numberOfRowsInSection_.c
+    // 原文: self = logs(param_1); return count(self);  —— section 参数 (param_4) 未参与计算。
+    return [(NSArray *)[self logs] count];
+}"""),
+
+    (GODSETTINGS, "-", "numberOfSectionsInTableView:", """- (NSInteger)numberOfSectionsInTableView:(id)a0 {
+    // AFP33 M | addr 0x2e854 | -[AntForestGoddessSettingsPanel numberOfSectionsInTableView:]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/numberOfSectionsInTableView_.c
+    // 原文: self = sections(param_1); return count(self);
+    return [(NSArray *)[self sections] count];
+}"""),
+
+    (HOMEPANEL, "-", "tableView:numberOfRowsInSection:", """- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1 {
+    // AFP33 M | addr 0x27e68 | -[AntForestHomePanel tableView:numberOfRowsInSection:]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/tableView_numberOfRowsInSection_.c
+    // 原文: self = logs(param_1); return count(self);  —— section 参数 (param_4) 未参与计算。
+    return [(NSArray *)[self logs] count];
+}"""),
+]
+
+# Extra imports needed by batch 3.  Applied idempotently so a generator re-run
+# followed by `--all` restores a buildable tree.
+PREAMBLE = {
+    GODPANEL: ['#import "AntForestGoddessSettingsPanel.h"'],
+    HOMEPANEL: ['#import "AntForestTaskListPanel.h"'],
+}
+
+BATCHES = {1: BATCH1, 2: BATCH2, 3: BATCH3}
 
 
 # ---------------------------------------------------------------------------
@@ -182,6 +304,15 @@ def method_span(lines, start):
     raise RuntimeError(f"unbalanced braces from line {start + 1}")
 
 
+def ensure_preamble(rel, lines):
+    """Insert the extra #imports a batch needs, once, after the last #import."""
+    for imp in PREAMBLE.get(rel, []):
+        if any(imp in l for l in lines):
+            continue
+        pos = max((i for i, l in enumerate(lines) if l.startswith("#import")), default=-1)
+        lines.insert(pos + 1, imp + "\n")
+
+
 def apply_batch(n: int):
     total = 0
     by_file = {}
@@ -191,6 +322,7 @@ def apply_batch(n: int):
     for rel, entries in by_file.items():
         p = REBUILD / rel
         lines = p.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+        ensure_preamble(rel, lines)
         # locate once, then replace from the bottom up so indices stay valid
         jobs = []
         for sign, sel, body in entries:
@@ -201,6 +333,11 @@ def apply_batch(n: int):
                     hit = i
                     break
             if hit is None:
+                # A `body is None` entry is a deletion; replaying after the
+                # deletion already happened is a no-op, not an error.
+                if body is None:
+                    print(f"  skip (already deleted) {rel} {sign}{sel}")
+                    continue
                 raise RuntimeError(f"[{rel}] method not found: {sign}{sel}")
             end = method_span(lines, hit)
             jobs.append((hit, end, sign, sel, body))
@@ -221,11 +358,11 @@ def apply_batch(n: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--batch", type=int, choices=[1, 2])
+    ap.add_argument("--batch", type=int, choices=sorted(BATCHES))
     ap.add_argument("--all", action="store_true")
     a = ap.parse_args()
     if a.all:
-        for n in (1, 2):
+        for n in sorted(BATCHES):
             apply_batch(n)
     elif a.batch:
         apply_batch(a.batch)

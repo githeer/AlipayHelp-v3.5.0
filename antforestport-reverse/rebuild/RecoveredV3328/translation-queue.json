@@ -1,10 +1,10 @@
 {
-  "total": 82,
+  "total": 68,
   "buckets": {
-    "<=20 lines": 26,
-    "21-80": 41,
-    "81-200": 10,
-    ">200": 5
+    "<=20 lines": 0,
+    "21-80": 40,
+    "81-200": 18,
+    ">200": 10
   },
   "covered_by_skeleton": [
     {
@@ -250,6 +250,16 @@
     {
       "selector": "handleManorResponse_",
       "objc": "handleManorResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleManorTaskList_",
+      "objc": "handleManorTaskList:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleOceanTaskListResponse_",
+      "objc": "handleOceanTaskListResponse:",
       "level": "L3-引用"
     },
     {
@@ -773,242 +783,8 @@
       "level": "L2-结构"
     }
   ],
-  "covered_count": 153,
+  "covered_count": 155,
   "items": [
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "handleOceanTaskListResponse:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 1,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "afpDescribeProbe:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "afpFindValueForKey:inObject:depth:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "afpPickWuaFromProbe:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "afpProbeWuaFromNativeClasses",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "dumpLogSnapshot:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "extractNameFromDictionary:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "extractUserIdFromDictionary:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "handleOrchardManureIndexResponse:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "handleOrchardManureSpreadResponse:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "isManorResponse:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "learnSceneCodesFromResponse:fallback:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "runExtraModuleQueries",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "runOrchardDailyExtras",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 3,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "handleManorTaskList:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 6,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "handleFarmResponse:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 7,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestGoddessPanel",
-      "sign": "-",
-      "selector": "closeSelf",
-      "address": "0x2d350",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/closeSelf.c",
-      "pseudocode_lines": 17,
-      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
-    },
-    {
-      "class": "AntForestHomePanel",
-      "sign": "-",
-      "selector": "closeSelf",
-      "address": "0x275ec",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/closeSelf.c",
-      "pseudocode_lines": 17,
-      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
-    },
-    {
-      "class": "AntForestGoddessPanel",
-      "sign": "-",
-      "selector": "openSettings",
-      "address": "0x2d3b8",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/openSettings.c",
-      "pseudocode_lines": 18,
-      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
-    },
-    {
-      "class": "AntForestHomePanel",
-      "sign": "-",
-      "selector": "openSettings",
-      "address": "0x27c38",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/openSettings.c",
-      "pseudocode_lines": 18,
-      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
-    },
-    {
-      "class": "AntForestHomePanel",
-      "sign": "-",
-      "selector": "openTaskList",
-      "address": "0x27cdc",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/openTaskList.c",
-      "pseudocode_lines": 18,
-      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
-    },
-    {
-      "class": "AntForestTaskListPanel",
-      "sign": "-",
-      "selector": "numberOfSectionsInTableView:",
-      "address": "0x13df8",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/numberOfSectionsInTableView_.c",
-      "pseudocode_lines": 18,
-      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
-    },
-    {
-      "class": "AntForestExtModules",
-      "sign": "-",
-      "selector": "resetAllCooldowns",
-      "address": "0xd8d34",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/resetAllCooldowns.c",
-      "pseudocode_lines": 19,
-      "target": "RecoveredV3328/classes/AntForestExtModules.m"
-    },
-    {
-      "class": "AntForestGoddessPanel",
-      "sign": "-",
-      "selector": "tableView:numberOfRowsInSection:",
-      "address": "0x2d5e4",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tableView_numberOfRowsInSection_.c",
-      "pseudocode_lines": 19,
-      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
-    },
-    {
-      "class": "AntForestGoddessSettingsPanel",
-      "sign": "-",
-      "selector": "numberOfSectionsInTableView:",
-      "address": "0x2e854",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/numberOfSectionsInTableView_.c",
-      "pseudocode_lines": 19,
-      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
-    },
-    {
-      "class": "AntForestHomePanel",
-      "sign": "-",
-      "selector": "tableView:numberOfRowsInSection:",
-      "address": "0x27e68",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/tableView_numberOfRowsInSection_.c",
-      "pseudocode_lines": 19,
-      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
-    },
     {
       "class": "AntForestExtModules",
       "sign": "-",
@@ -1023,7 +799,7 @@
       "sign": "-",
       "selector": "queryVitalityTaskListThrottled",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskListThrottled.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskListThrottled.c",
       "pseudocode_lines": 21,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1077,7 +853,7 @@
       "sign": "-",
       "selector": "getNumberRandom:",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/getNumberRandom_.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/getNumberRandom_.c",
       "pseudocode_lines": 25,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1086,7 +862,7 @@
       "sign": "-",
       "selector": "dumpLogToFixedPath",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogToFixedPath.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogToFixedPath.c",
       "pseudocode_lines": 26,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1113,7 +889,7 @@
       "sign": "-",
       "selector": "doAwardCenter",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doAwardCenter.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doAwardCenter.c",
       "pseudocode_lines": 27,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1122,7 +898,7 @@
       "sign": "-",
       "selector": "doTreasureBox",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doTreasureBox.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doTreasureBox.c",
       "pseudocode_lines": 27,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1165,18 +941,9 @@
     {
       "class": "AntForestManager",
       "sign": "-",
-      "selector": "handleVitalityTaskListResponse:",
-      "address": "-",
-      "evidence": "-",
-      "pseudocode_lines": 36,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
       "selector": "sharedInstance",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/sharedInstance.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/sharedInstance.c",
       "pseudocode_lines": 36,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1212,7 +979,7 @@
       "sign": "-",
       "selector": "noteRpcSent",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/noteRpcSent.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/noteRpcSent.c",
       "pseudocode_lines": 39,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1284,7 +1051,7 @@
       "sign": "-",
       "selector": "selectOrchardSeed:",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/selectOrchardSeed_.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/selectOrchardSeed_.c",
       "pseudocode_lines": 56,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1293,7 +1060,7 @@
       "sign": "-",
       "selector": "renewBackgroundTaskIfNeeded",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/renewBackgroundTaskIfNeeded.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/renewBackgroundTaskIfNeeded.c",
       "pseudocode_lines": 59,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1302,7 +1069,7 @@
       "sign": "-",
       "selector": "afpOrchardTaobaoData:",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpOrchardTaobaoData_.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpOrchardTaobaoData_.c",
       "pseudocode_lines": 60,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1320,7 +1087,7 @@
       "sign": "-",
       "selector": "doOrchardChangeSeed",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doOrchardChangeSeed.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doOrchardChangeSeed.c",
       "pseudocode_lines": 63,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1329,7 +1096,7 @@
       "sign": "-",
       "selector": "isManorURL:",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/isManorURL_.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/isManorURL_.c",
       "pseudocode_lines": 63,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1347,7 +1114,7 @@
       "sign": "-",
       "selector": "spreadOrchardManureIfPossible",
       "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/spreadOrchardManureIfPossible.c）",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/spreadOrchardManureIfPossible.c",
       "pseudocode_lines": 65,
       "target": "antforest/AntForestManagerV3328Merged.m"
     },
@@ -1415,6 +1182,15 @@
       "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
     },
     {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "afpDescribeProbe:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpDescribeProbe_.c",
+      "pseudocode_lines": 90,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
       "class": "AntForestGoddessPanel",
       "sign": "-",
       "selector": "viewDidLayoutSubviews",
@@ -1433,6 +1209,33 @@
       "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
     },
     {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "afpPickWuaFromProbe:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpPickWuaFromProbe_.c",
+      "pseudocode_lines": 118,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "handleOrchardManureSpreadResponse:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleOrchardManureSpreadResponse_.c",
+      "pseudocode_lines": 128,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "extractNameFromDictionary:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/extractNameFromDictionary_.c",
+      "pseudocode_lines": 140,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
       "class": "AntForestExtModules",
       "sign": "-",
       "selector": "runModule:",
@@ -1440,6 +1243,42 @@
       "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/runModule_.c",
       "pseudocode_lines": 147,
       "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "extractUserIdFromDictionary:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/extractUserIdFromDictionary_.c",
+      "pseudocode_lines": 149,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "runOrchardDailyExtras",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/runOrchardDailyExtras.c",
+      "pseudocode_lines": 158,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "afpFindValueForKey:inObject:depth:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpFindValueForKey_inObject_depth_.c",
+      "pseudocode_lines": 161,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "runExtraModuleQueries",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/runExtraModuleQueries.c",
+      "pseudocode_lines": 167,
+      "target": "antforest/AntForestManagerV3328Merged.m"
     },
     {
       "class": "AntForestExtModules",
@@ -1487,6 +1326,33 @@
       "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
     },
     {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "afpProbeWuaFromNativeClasses",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpProbeWuaFromNativeClasses.c",
+      "pseudocode_lines": 225,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "dumpLogSnapshot:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogSnapshot_.c",
+      "pseudocode_lines": 232,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "learnSceneCodesFromResponse:fallback:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/learnSceneCodesFromResponse_fallback_.c",
+      "pseudocode_lines": 240,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
       "class": "AntForestGoddessPanel",
       "sign": "-",
       "selector": "refreshData",
@@ -1494,6 +1360,24 @@
       "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/refreshData.c",
       "pseudocode_lines": 249,
       "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "isManorResponse:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/isManorResponse_.c",
+      "pseudocode_lines": 302,
+      "target": "antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "sign": "-",
+      "selector": "handleOrchardManureIndexResponse:",
+      "address": "-",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleOrchardManureIndexResponse_.c",
+      "pseudocode_lines": 316,
+      "target": "antforest/AntForestManagerV3328Merged.m"
     },
     {
       "class": "AntForestGoddessPanel",

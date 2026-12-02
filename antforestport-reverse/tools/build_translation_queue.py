@@ -20,6 +20,19 @@ OUT_JSON = REBUILD / "RecoveredV3328" / "translation-queue.json"
 
 BUILD_M = [REBUILD / "antforest" / "AntForestManagerV3328Merged.m"] + sorted(CLASSDIR.glob("*.m"))
 
+# Append one line per finished batch.  Kept here (not in the .md) so that
+# re-running this generator never drops the progress record.
+COMPLETED = [
+    "- 第 1 批：Manager 15 个 `property(copy)` setter → 真实 ivar 赋值（`[a0 copy]`）。",
+    "- 第 2 批：ExtModules 的 `init` / `shared` / `allModuleIds` / `blindTrigger` / `setBlindTrigger:`，",
+    "  `GoddessSettingsPanel.goddessClose`、`TaskListPanel.close` → 逐句翻译；",
+    "  补 `AntForestExtModules.h` 的 `BOOL _blindTrigger` (+0x8)；删除误生成的 `- (id)sharedLock` 占位。",
+    "- 第 3 批（修正队列后的 10 个 ≤20 行短方法）：Goddess/Home 面板 `closeSelf`、`openSettings`、",
+    "  `openTaskList`，四个 tableView 的 `numberOfSections` / `numberOfRows`，`ExtModules.resetAllCooldowns`",
+    "  → 逐句翻译；补跨类 `#import`，`AntForestSettingsPanel` 用 `NSClassFromString` 解析（实现在 PortEntryV3328Merged.m）。",
+    "- 修正 `translate_short_methods.py` 的删除项重放逻辑，`--all` 现在可幂等重放全部 3 批。",
+]
+
 
 def selector_of(line):
     m = re.match(r"^\s*([-+])\s*\([^)]*\)\s*(.*?)\s*\{", line)
@@ -62,14 +75,32 @@ def method_blocks(path):
     return out
 
 
+def evidence_path(block):
+    """Locate the pseudocode file referenced by a stub.
+
+    Two stub families exist:
+      * generated new classes -> `// evidence: capture/.../foo.c`
+      * Manager L3 stubs     -> `// 完整伪代码见: capture\\...\\foo.c` (Windows separators)
+    Without handling both, an 80..308-line decompilation was counted as 3 lines.
+    """
+    ev = re.search(r"(?:evidence:|证据:|完整伪代码见:|伪代码见:)\s*(\S+)", block)
+    if not ev:
+        return "-"
+    rel = ev.group(1).replace("\\", "/").rstrip("）)")
+    return rel if (CASE / rel).exists() else "-"
+
+
 def pseudocode_lines(block):
-    ev = re.search(r"(?:evidence:|证据:)\s*(\S+)", block)
-    if ev:
-        rel = ev.group(1).replace("\\", "/").rstrip("）)")
-        p = CASE / rel
-        if p.exists():
-            return len(p.read_text(encoding="utf-8", errors="ignore").splitlines())
+    rel = evidence_path(block)
+    if rel != "-":
+        return len((CASE / rel).read_text(encoding="utf-8", errors="ignore").splitlines())
     return sum(1 for l in block.splitlines() if l.strip().startswith("//"))
+
+
+# Only a `// TODO:` marker *at the start of a comment line* denotes a structural
+# placeholder.  Skeleton implementations legitimately contain `@"TODO"` strings
+# and prose comments like `// 3. 严禁将 TODO 或 INIT ...` / `// TODO, FINISHED`.
+STUB_MARKER = re.compile(r"^\s*//\s*TODO[:：]", re.M)
 
 
 rows = []
@@ -79,11 +110,10 @@ for f in BUILD_M:
     cls = "AntForestManager" if "AntForestManager" in f.name else f.stem
     target = str(f.relative_to(REBUILD)).replace("\\", "/")
     for sign, sel, block in method_blocks(f):
-        if "TODO" not in block:
+        if not STUB_MARKER.search(block):
             continue
         addr = re.search(r"addr (0x[0-9a-fA-F]+)|\|\s*(0x[0-9a-fA-F]+)", block)
-        ev = re.search(r"evidence: (\S+)|证据: (\S+)", block)
-        evidence = (ev.group(1) or ev.group(2)).replace("\\", "/") if ev else "-"
+        evidence = evidence_path(block)
         rows.append({
             "class": cls,
             "sign": sign,
@@ -141,13 +171,17 @@ for k, v in buckets.items():
     lines.append(f"| {k} | {v} |")
 lines += [
     "",
-    "## 已完成（第 1–2 批）",
+    "## 已完成批次",
     "",
-    "- 第 1 批：Manager 15 个 `property(copy)` setter → 真实 ivar 赋值（`[a0 copy]`）。",
-    "- 第 2 批：ExtModules 的 `init` / `shared` / `allModuleIds` / `blindTrigger` / `setBlindTrigger:`，",
-    "  `GoddessSettingsPanel.goddessClose`、`TaskListPanel.close` → 逐句翻译；",
-    "  补 `AntForestExtModules.h` 的 `BOOL _blindTrigger` (+0x8)；删除误生成的 `- (id)sharedLock` 占位。",
+    *COMPLETED,
     "- 翻译内容集中在 `tools/translate_short_methods.py`，可用 `--all` 重放，生成器重跑不会丢失。",
+    "",
+    "## 队列口径（2026-12-02 修正）",
+    "",
+    "- 只把「行首 `// TODO:` 标记」的方法视为结构占位；骨架里 `@\"TODO\"` 状态字符串和",
+    "  `// 3. 严禁将 TODO ...` 之类说明性注释不再误收（此前 3 个已实现方法被误入队）。",
+    "- 证据路径同时支持 `evidence:` 与 `完整伪代码见:`（含 Windows 反斜杠），伪码行数按真实文件统计；",
+    "  此前 13 个 Manager L3 方法（80–308 行伪码）被误算成 3–7 行，现归入相应规模档。",
     "",
     "## 翻译原则",
     "",
@@ -156,7 +190,7 @@ lines += [
     "3. 保持方法签名与 `target` 文件一致；替换掉 `// TODO` 与 `return nil;` 占位。",
     "4. 每批 ≤10 个方法，改完推送让 GitHub Actions 编译验证（`macos-latest` + 7897 代理）。",
     "",
-    "## 队列（前 80 条）",
+    f"## 队列（全部 {len(rows)} 条）",
     "",
     "| # | 类 | 方法 | 地址 | 伪码行数 | 证据路径 |",
     "|---:|---|---|---|---:|---|",

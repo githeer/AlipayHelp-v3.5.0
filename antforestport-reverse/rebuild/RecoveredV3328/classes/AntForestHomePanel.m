@@ -1,6 +1,7 @@
 // AFP33 v3.3.28-ci recovered implementation (GPLv3)
 // 24 selectors recovered; stubs are structural placeholders.
 #import "AntForestHomePanel.h"
+#import "AntForestTaskListPanel.h"
 
 @implementation AntForestHomePanel
 
@@ -1137,28 +1138,13 @@
 }
 
 - (id)closeSelf {
-    // AFP33 L1 | addr 0x275ec | AntForestHomePanel -[closeSelf]
+    // AFP33 M | addr 0x275ec | -[AntForestHomePanel closeSelf]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/closeSelf.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestHomePanel::closeSelf(ID param_1,SEL param_2)
-    //
-    // {
-    //   ID self;
-    //
-    //   self = timer(param_1);
-    //   objc_stub::invalidate(self);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   objc_stub::dismissViewControllerAnimated_completion_(param_1,1,0);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: self = timer(param_1); invalidate(self); release(self);
+    //       dismissViewControllerAnimated_completion_(param_1, 1, 0);
+    NSTimer *t = (NSTimer *)[self timer];
+    [t invalidate];
+    [self dismissViewControllerAnimated:YES completion:nil];
     return nil;
 }
 
@@ -1281,56 +1267,29 @@
 }
 
 - (id)openSettings {
-    // AFP33 L2 | addr 0x27c38 | AntForestHomePanel -[openSettings]
+    // AFP33 M | addr 0x27c38 | -[AntForestHomePanel openSettings]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/openSettings.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestHomePanel::openSettings(ID param_1,SEL param_2)
-    //
-    // {
-    //   undefined8 uVar1;
-    //   ID IVar2;
-    //
-    //   uVar1 = _objc_alloc_init(PTR_AntForestSettingsPanel_00141830);
-    //   IVar2 = _objc_alloc(PTR__OBJC_CLASS___UINavigationController_001417f8);
-    //   IVar2 = UINavigationController::initWithRootViewController_(IVar2,uVar1);
-    //   UINavigationController::setModalPresentationStyle_(IVar2,1);
-    //   objc_stub::presentViewController_animated_completion_(param_1,IVar2,1);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: alloc/init(AntForestSettingsPanel) -> UINavigationController initWithRootViewController:
+    //       setModalPresentationStyle_(nav, 1); presentViewController_animated_completion_(self, nav, 1, 0);
+    // AntForestSettingsPanel 的 @implementation 在 PortEntryV3328Merged.m（同一 dylib，无对外头文件），
+    // 因此用 NSClassFromString 做运行时类解析，语义等价于二进制里的 classref。
+    Class settingsClass = NSClassFromString(@"AntForestSettingsPanel");
+    UIViewController *root = (UIViewController *)[[settingsClass alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:root];
+    nav.modalPresentationStyle = UIModalPresentationPageSheet;
+    [self presentViewController:nav animated:YES completion:nil];
     return nil;
 }
 
 - (id)openTaskList {
-    // AFP33 L2 | addr 0x27cdc | AntForestHomePanel -[openTaskList]
+    // AFP33 M | addr 0x27cdc | -[AntForestHomePanel openTaskList]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/openTaskList.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestHomePanel::openTaskList(ID param_1,SEL param_2)
-    //
-    // {
-    //   undefined8 uVar1;
-    //   ID IVar2;
-    //
-    //   uVar1 = _objc_alloc_init(PTR_AntForestTaskListPanel_001417f0);
-    //   IVar2 = _objc_alloc(PTR__OBJC_CLASS___UINavigationController_001417f8);
-    //   IVar2 = UINavigationController::initWithRootViewController_(IVar2,uVar1);
-    //   UINavigationController::setModalPresentationStyle_(IVar2,1);
-    //   objc_stub::presentViewController_animated_completion_(param_1,IVar2,1);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: alloc/init(AntForestTaskListPanel) -> UINavigationController initWithRootViewController:
+    //       setModalPresentationStyle_(nav, 1); presentViewController_animated_completion_(self, nav, 1, 0);
+    UIViewController *root = [[AntForestTaskListPanel alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:root];
+    nav.modalPresentationStyle = UIModalPresentationPageSheet;
+    [self presentViewController:nav animated:YES completion:nil];
     return nil;
 }
 
@@ -1369,33 +1328,10 @@
 }
 
 - (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1 {
-    // AFP33 L2 | addr 0x27e68 | AntForestHomePanel -[tableView:numberOfRowsInSection:]
+    // AFP33 M | addr 0x27e68 | -[AntForestHomePanel tableView:numberOfRowsInSection:]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/tableView_numberOfRowsInSection_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x20 bytes */
-    //
-    // long_long AntForestHomePanel::tableView_numberOfRowsInSection_
-    //                     (ID param_1,SEL param_2,ID param_3,long_long param_4)
-    //
-    // {
-    //   ID self;
-    //   ID IVar1;
-    //
-    //   self = logs(param_1);
-    //   IVar1 = objc_stub::count(self);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    (void)a1;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return 0;
+    // 原文: self = logs(param_1); return count(self);  —— section 参数 (param_4) 未参与计算。
+    return [(NSArray *)[self logs] count];
 }
 
 - (id)tableView:(id)a0 cellForRowAtIndexPath:(id)a1 {

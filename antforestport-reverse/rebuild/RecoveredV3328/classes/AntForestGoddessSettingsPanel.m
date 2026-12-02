@@ -74,32 +74,10 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(id)a0 {
-    // AFP33 L2 | addr 0x2e854 | AntForestGoddessSettingsPanel -[numberOfSectionsInTableView:]
+    // AFP33 M | addr 0x2e854 | -[AntForestGoddessSettingsPanel numberOfSectionsInTableView:]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/numberOfSectionsInTableView_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x18 bytes */
-    //
-    // long_long AntForestGoddessSettingsPanel::numberOfSectionsInTableView_
-    //                     (ID param_1,SEL param_2,ID param_3)
-    //
-    // {
-    //   ID self;
-    //   ID IVar1;
-    //
-    //   self = sections(param_1);
-    //   IVar1 = objc_stub::count(self);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return 0;
+    // 原文: self = sections(param_1); return count(self);
+    return [(NSArray *)[self sections] count];
 }
 
 - (id)tableView:(id)a0 titleForHeaderInSection:(id)a1 {

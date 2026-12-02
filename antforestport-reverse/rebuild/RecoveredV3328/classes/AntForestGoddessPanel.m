@@ -1,6 +1,7 @@
 // AFP33 v3.3.28-ci recovered implementation (GPLv3)
 // 28 selectors recovered; stubs are structural placeholders.
 #import "AntForestGoddessPanel.h"
+#import "AntForestGoddessSettingsPanel.h"
 
 @implementation AntForestGoddessPanel
 
@@ -1549,55 +1550,27 @@
 }
 
 - (id)closeSelf {
-    // AFP33 L1 | addr 0x2d350 | AntForestGoddessPanel -[closeSelf]
+    // AFP33 M | addr 0x2d350 | -[AntForestGoddessPanel closeSelf]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/closeSelf.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestGoddessPanel::closeSelf(ID param_1,SEL param_2)
-    //
-    // {
-    //   ID self;
-    //
-    //   self = timer(param_1);
-    //   objc_stub::invalidate(self);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   objc_stub::dismissViewControllerAnimated_completion_(param_1,1,0);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: self = timer(param_1); invalidate(self); release(self);
+    //       dismissViewControllerAnimated_completion_(param_1, 1, 0);
+    // timer getter 是 L1 精确还原（return _timer）；release 是 ARC 插入的临时对象释放。
+    NSTimer *t = (NSTimer *)[self timer];
+    [t invalidate];
+    [self dismissViewControllerAnimated:YES completion:nil];
     return nil;
 }
 
 - (id)openSettings {
-    // AFP33 L2 | addr 0x2d3b8 | AntForestGoddessPanel -[openSettings]
+    // AFP33 M | addr 0x2d3b8 | -[AntForestGoddessPanel openSettings]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/openSettings.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestGoddessPanel::openSettings(ID param_1,SEL param_2)
-    //
-    // {
-    //   undefined8 uVar1;
-    //   ID IVar2;
-    //
-    //   uVar1 = _objc_alloc_init(PTR_AntForestGoddessSettingsPanel_00141850);
-    //   IVar2 = _objc_alloc(PTR__OBJC_CLASS___UINavigationController_001417f8);
-    //   IVar2 = UINavigationController::initWithRootViewController_(IVar2,uVar1);
-    //   UINavigationController::setModalPresentationStyle_(IVar2,1);
-    //   objc_stub::presentViewController_animated_completion_(param_1,IVar2,1);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: alloc/init(AntForestGoddessSettingsPanel) -> UINavigationController initWithRootViewController:
+    //       setModalPresentationStyle_(nav, 1); presentViewController_animated_completion_(self, nav, 1, 0);
+    // 枚举 1 = UIModalPresentationPageSheet；completion 寄存器为 0 即 nil。
+    UIViewController *root = [[AntForestGoddessSettingsPanel alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:root];
+    nav.modalPresentationStyle = UIModalPresentationPageSheet;
+    [self presentViewController:nav animated:YES completion:nil];
     return nil;
 }
 
@@ -1642,33 +1615,10 @@
 }
 
 - (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1 {
-    // AFP33 L2 | addr 0x2d5e4 | AntForestGoddessPanel -[tableView:numberOfRowsInSection:]
+    // AFP33 M | addr 0x2d5e4 | -[AntForestGoddessPanel tableView:numberOfRowsInSection:]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tableView_numberOfRowsInSection_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x20 bytes */
-    //
-    // long_long AntForestGoddessPanel::tableView_numberOfRowsInSection_
-    //                     (ID param_1,SEL param_2,ID param_3,long_long param_4)
-    //
-    // {
-    //   ID self;
-    //   ID IVar1;
-    //
-    //   self = logs(param_1);
-    //   IVar1 = objc_stub::count(self);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    (void)a1;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return 0;
+    // 原文: self = logs(param_1); return count(self);  —— section 参数 (param_4) 未参与计算。
+    return [(NSArray *)[self logs] count];
 }
 
 - (id)tableView:(id)a0 cellForRowAtIndexPath:(id)a1 {
