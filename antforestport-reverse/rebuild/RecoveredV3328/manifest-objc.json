@@ -7,9 +7,9 @@
       "kind": "merged-into-skeleton",
       "skeleton_source": "antforest/StepSimulator.m",
       "total_targets": 26,
-      "skeleton_selectors": 9,
-      "generated": 16,
-      "skipped": 10
+      "skeleton_selectors": 25,
+      "generated": 0,
+      "skipped": 26
     },
     "AntForestIntervalPanel": {
       "kind": "merged-into-skeleton",
@@ -23,55 +23,55 @@
       "kind": "merged-into-skeleton",
       "skeleton_source": "PortEntry.m",
       "total_targets": 30,
-      "skeleton_selectors": 19,
-      "generated": 10,
-      "skipped": 20
+      "skeleton_selectors": 29,
+      "generated": 0,
+      "skipped": 30
     },
     "AntForestSchedulePanel": {
       "kind": "merged-into-skeleton",
       "skeleton_source": "PortEntry.m",
       "total_targets": 21,
-      "skeleton_selectors": 10,
-      "generated": 10,
-      "skipped": 11
+      "skeleton_selectors": 20,
+      "generated": 0,
+      "skipped": 21
     },
     "AntForestSettingsPanel": {
       "kind": "merged-into-skeleton",
       "skeleton_source": "PortEntry.m",
       "total_targets": 22,
-      "skeleton_selectors": 17,
-      "generated": 4,
-      "skipped": 18
+      "skeleton_selectors": 19,
+      "generated": 2,
+      "skipped": 20
     },
     "AntForestStepSimulatorPanel": {
       "kind": "merged-into-skeleton",
       "skeleton_source": "PortEntry.m",
       "total_targets": 17,
-      "skeleton_selectors": 6,
-      "generated": 10,
-      "skipped": 7
+      "skeleton_selectors": 16,
+      "generated": 0,
+      "skipped": 17
     },
     "AntForestWaterPanel": {
       "kind": "merged-into-skeleton",
       "skeleton_source": "PortEntry.m",
       "total_targets": 26,
-      "skeleton_selectors": 17,
-      "generated": 8,
-      "skipped": 18
+      "skeleton_selectors": 25,
+      "generated": 0,
+      "skipped": 26
     },
     "AntForestWaterSchedulePanel": {
       "kind": "merged-into-skeleton",
       "skeleton_source": "PortEntry.m",
       "total_targets": 17,
-      "skeleton_selectors": 8,
-      "generated": 8,
-      "skipped": 9
+      "skeleton_selectors": 16,
+      "generated": 0,
+      "skipped": 17
     },
     "CSToastManager": {
       "kind": "merged-into-skeleton",
       "skeleton_source": "antforest/DebugTool/UIView+Toast.m",
       "total_targets": 23,
-      "skeleton_selectors": 12,
+      "skeleton_selectors": 14,
       "generated": 0,
       "skipped": 23
     },
@@ -79,9 +79,9 @@
       "kind": "merged-into-skeleton",
       "skeleton_source": "antforest/DebugTool/UIView+Toast.m",
       "total_targets": 47,
-      "skeleton_selectors": 4,
-      "generated": 42,
-      "skipped": 5
+      "skeleton_selectors": 46,
+      "generated": 0,
+      "skipped": 47
     },
     "Tool": {
       "kind": "merged-into-skeleton",
@@ -138,9 +138,9 @@
   "totals": {
     "objc_targets_total": 699,
     "manager_handled_separately": 332,
-    "methods_generated": 213,
-    "methods_skipped": 154,
-    "L1_structural": 160,
+    "methods_generated": 107,
+    "methods_skipped": 260,
+    "L1_structural": 54,
     "L2_structural": 41,
     "L3_structural": 12,
     "L1_promoted_real_implementation": 46,
@@ -148,8 +148,6 @@
     "merged_skeleton_classes": 12
   },
   "merged_files": {
-    "antforest/StepSimulator.m": "antforest/StepSimulatorV3328Merged.m",
-    "PortEntry.m": "PortEntryV3328Merged.m",
-    "antforest/DebugTool/UIView+Toast.m": "antforest/DebugTool/UIView+ToastV3328Merged.m"
+    "PortEntry.m": "PortEntryV3328Merged.m"
   }
 }

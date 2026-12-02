@@ -7,7 +7,7 @@ IOS14_TARGET := build/AntForestPort-$(VERSION)-iOS14.dylib
 # v3.3.28-ci full recovery: merged skeleton + 5 new classes + 1669 C stubs
 RECOVERED_CLASSES := $(wildcard RecoveredV3328/classes/*.m)
 RECOVERED_C := $(wildcard RecoveredV3328/c-functions/*.m)
-SOURCES := PortEntryV3328Merged.m antforest/AntForestManagerV3328Merged.m antforest/StepSimulatorV3328Merged.m antforest/DebugTool/Tool.m antforest/DebugTool/UIView+ToastV3328Merged.m $(RECOVERED_CLASSES) $(RECOVERED_C)
+SOURCES := PortEntryV3328Merged.m antforest/AntForestManagerV3328Merged.m antforest/StepSimulator.m antforest/DebugTool/Tool.m antforest/DebugTool/UIView+Toast.m $(RECOVERED_CLASSES) $(RECOVERED_C)
 
 .PHONY: all clean test ios14
 

@@ -248,6 +248,49 @@ for t in objc_targets:
 
 # ---------------------------------------------------------------- skeleton parse
 
+def property_selectors(line: str):
+    """Derive getter + setter selectors from an @property declaration."""
+    m = re.match(r"^\s*@property\b", line)
+    if not m:
+        return set()
+    pm = re.search(r"\*\s*([A-Za-z_][A-Za-z0-9_]*)\s*;", line)
+    if not pm:
+        pm = re.search(r"([A-Za-z_][A-Za-z0-9_]*)\s*;", line)
+    if not pm:
+        return set()
+    name = pm.group(1)
+    setter = "set" + name[0].upper() + name[1:] + ":"
+    return {name, setter}
+
+
+def collect_class_property_selectors():
+    """Map class name -> property-derived selectors.
+
+    Only properties declared inside that class's own @interface are relevant:
+    implementing one of them by hand suppresses auto-synthesis and breaks
+    the skeleton's `_enabled` / `_maxWidthPercentage` ivars.  Scanning all
+    headers globally would over-skip unrelated system classes.
+    """
+    result = defaultdict(set)
+    for p in REBUILD.rglob("*"):
+        if p.suffix not in {".h", ".m", ".mm"}:
+            continue
+        if "RecoveredV3328" in p.parts or "V3328Merged" in p.name:
+            continue
+        current = None
+        for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+            m = re.match(r"^@interface\s+([A-Za-z_][A-Za-z0-9_]*)", line)
+            if m:
+                current = m.group(1)
+                continue
+            if re.match(r"^@end\b", line):
+                current = None
+                continue
+            if current:
+                result[current] |= property_selectors(line)
+    return result
+
+
 def parse_skeleton(path: Path):
     lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
     impls = []
@@ -279,7 +322,13 @@ for rel in SKELETON_SOURCES:
     for impl in impls:
         skeleton_by_class[impl["class"]] = {"path": rel, "lines": lines, "impl": impl}
 
+CLASS_PROPERTIES = collect_class_property_selectors()
+# Remove stale merged files from previous runs so no broken copy survives.
+for stale in REBUILD.rglob("*V3328Merged.m"):
+    if stale.name != "AntForestManagerV3328Merged.m":
+        stale.unlink()
 print("skeleton implementations:", {k: len(v["impl"]["selectors"]) for k, v in skeleton_by_class.items()})
+print("classes with protected properties:", {k: len(v) for k, v in CLASS_PROPERTIES.items() if k in skeleton_by_class})
 
 # Manager is handled by AntForestManagerV3328Merged.m, exclude it here.
 by_class.pop("AntForestManager", None)
@@ -304,7 +353,7 @@ for cls, items in sorted(by_class.items()):
     if cls not in skeleton_by_class:
         continue
     sk = skeleton_by_class[cls]
-    existing = sk["impl"]["selectors"]
+    existing = set(sk["impl"]["selectors"]) | CLASS_PROPERTIES.get(cls, set())
     pseudo_dirs = REAL_TO_PSEUDO.get(cls, [cls])
     generated = []
     for t in items:
