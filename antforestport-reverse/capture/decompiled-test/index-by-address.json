@@ -1,0 +1,12 @@
+{
+  "program": "slice-arm64.dylib",
+  "objc_classes": ["AntForestIntervalPanel", "AntForestSchedulePanel"],
+  "functions": [
+    {"name":"-[AntForestIntervalPanel viewDidLoad]","address":"0x4000","kind":"objc","ok":true},
+    {"name":"-[AntForestSchedulePanel viewDidLoad]","address":"0x5068","kind":"objc","ok":true},
+    {"name":"-[AntForestSchedulePanel close]","address":"0x6f94","kind":"objc","ok":true},
+    {"name":"-[AntForestSchedulePanel updateEmptyState]","address":"0x7080","kind":"objc","ok":true},
+    {"name":"-[AntForestSchedulePanel toggle:]","address":"0x7138","kind":"objc","ok":true}
+  ],
+  "stats": {"targets":5,"decompiled":5,"objc_ok":5,"failed":0}
+}

@@ -1,0 +1,30 @@
+name: build-antforestport
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Show Xcode
+        run: xcodebuild -version
+
+      - name: Build arm64 + arm64e dylib
+        working-directory: antforestport-reverse/rebuild
+        run: make
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: AntForestPort-v3.3.28-ci
+          path: antforestport-reverse/rebuild/build/*.dylib
+          if-no-files-found: error

@@ -1,0 +1,22 @@
+# 大体积工具链与下载缓存（不入库）
+antforestport-reverse/tools/_downloads/
+antforestport-reverse/tools/jdk-25.0.5.1+2/
+antforestport-reverse/tools/ghidra_12.2_PUBLIC/
+
+# Ghidra 分析工程（76 MB，可从反编译产物重建）
+antforestport-reverse/capture/ghidra-project/
+
+# 明确不使用的骨架版本
+AntForestTrollFools-main-3.3.1/
+
+# 本地构建产物与临时目录
+antforestport-reverse/rebuild/build/
+work/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+*.dSYM/

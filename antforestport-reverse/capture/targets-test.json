@@ -1,0 +1,30 @@
+{
+  "count": 5,
+  "targets": [
+    {
+      "address": "0x4000",
+      "name": "-[AntForestIntervalPanel viewDidLoad]",
+      "kind": "objc"
+    },
+    {
+      "address": "0x5068",
+      "name": "-[AntForestSchedulePanel viewDidLoad]",
+      "kind": "objc"
+    },
+    {
+      "address": "0x6f94",
+      "name": "-[AntForestSchedulePanel close]",
+      "kind": "objc"
+    },
+    {
+      "address": "0x7080",
+      "name": "-[AntForestSchedulePanel updateEmptyState]",
+      "kind": "objc"
+    },
+    {
+      "address": "0x7138",
+      "name": "-[AntForestSchedulePanel toggle:]",
+      "kind": "objc"
+    }
+  ]
+}

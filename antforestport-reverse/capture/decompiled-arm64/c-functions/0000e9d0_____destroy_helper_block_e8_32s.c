@@ -1,0 +1,10 @@
+
+/* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
+
+void ___destroy_helper_block_e8_32s(long param_1)
+
+{
+  *(undefined8 *)(param_1 + 0x20) = 0;
+  return;
+}
+
