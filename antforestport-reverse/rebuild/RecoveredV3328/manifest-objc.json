@@ -1,0 +1,155 @@
+{
+  "source": "capture/decompile-targets.json + capture/decompiled-arm64/objc-methods/",
+  "license": "GPLv3 (Sesame-GR fusion)",
+  "note": "Full symbol coverage; stubs are structural, not behaviour-equivalent.",
+  "classes": {
+    "AFStepSimulator": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "antforest/StepSimulator.m",
+      "total_targets": 26,
+      "skeleton_selectors": 9,
+      "generated": 16,
+      "skipped": 10
+    },
+    "AntForestIntervalPanel": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "PortEntry.m",
+      "total_targets": 1,
+      "skeleton_selectors": 1,
+      "generated": 0,
+      "skipped": 1
+    },
+    "AntForestLogPanel": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "PortEntry.m",
+      "total_targets": 30,
+      "skeleton_selectors": 19,
+      "generated": 10,
+      "skipped": 20
+    },
+    "AntForestSchedulePanel": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "PortEntry.m",
+      "total_targets": 21,
+      "skeleton_selectors": 10,
+      "generated": 10,
+      "skipped": 11
+    },
+    "AntForestSettingsPanel": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "PortEntry.m",
+      "total_targets": 22,
+      "skeleton_selectors": 17,
+      "generated": 4,
+      "skipped": 18
+    },
+    "AntForestStepSimulatorPanel": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "PortEntry.m",
+      "total_targets": 17,
+      "skeleton_selectors": 6,
+      "generated": 10,
+      "skipped": 7
+    },
+    "AntForestWaterPanel": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "PortEntry.m",
+      "total_targets": 26,
+      "skeleton_selectors": 17,
+      "generated": 8,
+      "skipped": 18
+    },
+    "AntForestWaterSchedulePanel": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "PortEntry.m",
+      "total_targets": 17,
+      "skeleton_selectors": 8,
+      "generated": 8,
+      "skipped": 9
+    },
+    "CSToastManager": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "antforest/DebugTool/UIView+Toast.m",
+      "total_targets": 23,
+      "skeleton_selectors": 12,
+      "generated": 0,
+      "skipped": 23
+    },
+    "CSToastStyle": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "antforest/DebugTool/UIView+Toast.m",
+      "total_targets": 47,
+      "skeleton_selectors": 4,
+      "generated": 42,
+      "skipped": 5
+    },
+    "Tool": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "antforest/DebugTool/Tool.m",
+      "total_targets": 5,
+      "skeleton_selectors": 5,
+      "generated": 0,
+      "skipped": 5
+    },
+    "UIView(Toast)": {
+      "kind": "merged-into-skeleton",
+      "skeleton_source": "antforest/DebugTool/UIView+Toast.m",
+      "total_targets": 22,
+      "skeleton_selectors": 22,
+      "generated": 0,
+      "skipped": 22
+    },
+    "AntForestExtModules": {
+      "kind": "new-class",
+      "superclass": "NSObject",
+      "inferred_ivars": 4,
+      "total_targets": 29,
+      "generated": 28
+    },
+    "AntForestGoddessPanel": {
+      "kind": "new-class",
+      "superclass": "UIViewController",
+      "inferred_ivars": 8,
+      "total_targets": 28,
+      "generated": 27
+    },
+    "AntForestGoddessSettingsPanel": {
+      "kind": "new-class",
+      "superclass": "UIViewController",
+      "inferred_ivars": 2,
+      "total_targets": 13,
+      "generated": 12
+    },
+    "AntForestHomePanel": {
+      "kind": "new-class",
+      "superclass": "UIViewController",
+      "inferred_ivars": 6,
+      "total_targets": 24,
+      "generated": 23
+    },
+    "AntForestTaskListPanel": {
+      "kind": "new-class",
+      "superclass": "UIViewController",
+      "inferred_ivars": 3,
+      "total_targets": 16,
+      "generated": 15
+    }
+  },
+  "totals": {
+    "objc_targets_total": 699,
+    "manager_handled_separately": 332,
+    "methods_generated": 213,
+    "methods_skipped": 154,
+    "L1_structural": 160,
+    "L2_structural": 41,
+    "L3_structural": 12,
+    "L1_promoted_real_implementation": 46,
+    "new_classes": 5,
+    "merged_skeleton_classes": 12
+  },
+  "merged_files": {
+    "antforest/StepSimulator.m": "antforest/StepSimulatorV3328Merged.m",
+    "PortEntry.m": "PortEntryV3328Merged.m",
+    "antforest/DebugTool/UIView+Toast.m": "antforest/DebugTool/UIView+ToastV3328Merged.m"
+  }
+}
