@@ -28,6 +28,21 @@ NS_ASSUME_NONNULL_BEGIN
     double _manorManureIndexSentAt;
     long long _manorManureOldTotal;
     double _manorManureSpreadSentAt;
+    // 以下 ivar 对应的 property 在合并实现中被手工 accessor 覆盖，需显式声明
+    id _aiFishH5Url;
+    id _bridgeProbeHandler;
+    id _farmH5Url;
+    id _lastCleanedOceanUserId;
+    id _lastManorAnimalId;
+    id _lastManorManureCollectDate;
+    id _lastRpcOperationType;
+    id _lastSilentRankCallbackId;
+    id _lotteryH5Url;
+    id _manorH5Url;
+    id _monopolyH5Url;
+    id _oceanH5Url;
+    id _rewardTaskH5Url;
+    id _rewardTaskStartTime;
 }
 
 +(AntForestManager *)sharedInstance;
