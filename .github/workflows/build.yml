@@ -20,7 +20,20 @@ jobs:
 
       - name: Build arm64 + arm64e dylib
         working-directory: antforestport-reverse/rebuild
-        run: make
+        run: |
+          set -o pipefail
+          make 2>&1 | tee build.log
+
+      - name: Surface compiler errors in job summary
+        if: failure()
+        working-directory: antforestport-reverse/rebuild
+        run: |
+          {
+            echo '## Compiler diagnostics'
+            echo '```text'
+            grep -a -E 'error:|fatal error:|make: \*\*\*|warning:' build.log | head -80 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload dylib
         uses: actions/upload-artifact@v4
