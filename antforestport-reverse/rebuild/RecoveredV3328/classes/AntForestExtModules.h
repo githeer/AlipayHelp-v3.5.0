@@ -2,8 +2,13 @@
 // ivar names come from _OBJC_IVAR_$_ symbols in _cxx_destruct (high confidence).
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
+#import <dispatch/dispatch.h>
 
 @interface AntForestExtModules : NSObject {
+    // +0x8: BOOL ivar recovered from -[blindTrigger] / -[setBlindTrigger:]
+    // (OBJC_IVAR_$_AntForestExtModules._blindTrigger @ 0x141c00).
+    // Declared first so the following object ivars stay at +0x10/+0x18/+0x20/+0x28.
+    BOOL _blindTrigger;  // 0x8
     id _iv_0x10;  // 0x10
     id _iv_0x18;  // 0x18
     id _iv_0x20;  // 0x20
@@ -35,6 +40,6 @@
 - (void)setLastRun:(id)a0;
 - (id)daily;
 - (void)setDaily:(id)a0;
-- (id)blindTrigger;
-- (void)setBlindTrigger:(id)a0;
+- (BOOL)blindTrigger;
+- (void)setBlindTrigger:(BOOL)a0;
 @end

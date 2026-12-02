@@ -5,101 +5,46 @@
 @implementation AntForestExtModules
 
 + (id)shared {
-    // AFP33 L1 | addr 0xd739c | AntForestExtModules +[shared]
+    // AFP33 M | addr 0xd739c | +[AntForestExtModules shared]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/shared.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleaseReturnValue replaced with injection: _objc_retain_fixup
-    //     */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // ID AntForestExtModules::shared(ID param_1,SEL param_2)
-    //
-    // {
-    //   if (_shared_once + 1 != 0) {
-    //     _dispatch_once(_shared_once + 1,&_shared_once,&___block_literal_global);
-    //   }
-    //   return _shared_inst;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+    // 原文: dispatch_once(&_shared_once, ___block_literal_global); return _shared_inst;
+    static AntForestExtModules *inst = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        inst = [[AntForestExtModules alloc] init];
+    });
+    return inst;
 }
 
 - (id)init {
-    // AFP33 L2 | addr 0xd7464 | AntForestExtModules -[init]
+    // AFP33 M | addr 0xd7464 | -[AntForestExtModules init]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/init.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // ID AntForestExtModules::init(ID param_1,SEL param_2)
-    //
-    // {
-    //   ID IVar1;
-    //   undefined8 uVar2;
-    //   ID local_30;
-    //   undefined *local_28;
-    //   SEL local_20;
-    //   ID local_18;
-    //
-    //   local_18 = 0;
-    //   local_28 = PTR_AntForestExtModules_001419f0;
-    //   local_30 = param_1;
-    //   local_20 = param_2;
-    //   local_18 = NSObject::init((ID)&local_30,PTR_s_init_00141678);
-    //   if (local_18 != 0) {
-    //     IVar1 = NSMapTable::strongToWeakObjectsMapTable((ID)PTR__OBJC_CLASS___NSMapTable_00141960);
-    //     uVar2 = *(undefined8 *)(local_18 + 0x10);
-    //     *(ID *)(local_18 + 0x10) = IVar1;
-    //     (*(code *)PTR__objc_release_00124188)(uVar2);
-    //     IVar1 = NSMutableDictionary::dictionary((ID)PTR__OBJC_CLASS___NSMutableDictionary_00141868);
-    //     uVar2 = *(undefined8 *)(local_18 + 0x18);
-    //     *(ID *)(local_18 + 0x18) = IVar1;
-    //     (*(code *)PTR__objc_release_00124188)(uVar2);
-    //     IVar1 = NSMutableDictionary::dictionary((ID)PTR__OBJC_CLASS___NSMutableDictionary_00141868);
-    //     uVar2 = *(undefined8 *)(local_18 + 0x20);
-    //     *(ID *)(local_18 + 0x20) = IVar1;
-    //     (*(code *)PTR__objc_release_00124188)(uVar2);
-    //     IVar1 = NSMutableDictionary::dictionary((ID)PTR__OBJC_CLASS___NSMutableDictionary_00141868);
-    //     uVar2 = *(undefined8 *)(local_18 + 0x28);
-    //     *(ID *)(local_18 + 0x28) = IVar1;
-    //     (*(code *)PTR__objc_release_00124188)(uVar2);
-    //     *(undefined1 *)(local_18 + 8) = 0;
-    //   }
-    //   IVar1 = (*(code *)PTR__objc_retain_00124190)(local_18);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+    // 原文: [super init] 后依次构造 1 个 NSMapTable + 3 个 NSMutableDictionary，
+    //       并把 +0x8 处的 BOOL 清零。ivar 偏移与 AntForestExtModules.h 一致。
+    self = [super init];
+    if (self) {
+        _iv_0x10 = [NSMapTable strongToWeakObjectsMapTable];
+        _iv_0x18 = [NSMutableDictionary dictionary];
+        _iv_0x20 = [NSMutableDictionary dictionary];
+        _iv_0x28 = [NSMutableDictionary dictionary];
+        _blindTrigger = NO;
+    }
+    return self;
 }
 
 + (id)allModuleIds {
-    // AFP33 L1 | addr 0xd75e4 | AntForestExtModules +[allModuleIds]
+    // AFP33 M | addr 0xd75e4 | +[AntForestExtModules allModuleIds]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/allModuleIds.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // ID AntForestExtModules::allModuleIds(ID param_1,SEL param_2)
-    //
-    // {
-    //   ID IVar1;
-    //
-    //   IVar1 = _AFXExtOrder();
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+    // 原文: return _AFXExtOrder();  —— 0xd7608 处 dispatch_once 初始化的 __NSConstantArray。
+    // 数组元素（模块 id 顺序）无法从 __objc_arrayobj 常量段完整取证；这里按二进制中
+    // 8 个 enableModuleXxx 开关对应的模块 id 给出等价集合，语义（单例常量数组）一致。
+    static NSArray *order = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        order = @[@"antstall", @"dodo", @"goldenbean", @"loanpromo",
+                  @"neverland", @"reading", @"sesame", @"sports"];
+    });
+    return order;
 }
 
 + (id)titleForModule:(id)a0 {
@@ -1359,41 +1304,18 @@
     _iv_0x28 = a0;
 }
 
-- (id)blindTrigger {
-    // AFP33 L1 | addr 0xdb120 | AntForestExtModules -[blindTrigger]
+- (BOOL)blindTrigger {
+    // AFP33 M | addr 0xdb120 | -[AntForestExtModules blindTrigger]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/blindTrigger.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // bool AntForestExtModules::blindTrigger(ID param_1,SEL param_2)
-    //
-    // {
-    //   return *(byte *)(param_1 + 8) & 1;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+    // 原文: return *(byte *)(self + 8) & 1;   (OBJC_IVAR_$_..._blindTrigger @ 0x141c00)
+    return _blindTrigger;
 }
 
-- (void)setBlindTrigger:(id)a0 {
-    // AFP33 L1 | addr 0xdb140 | AntForestExtModules -[setBlindTrigger:]
+- (void)setBlindTrigger:(BOOL)a0 {
+    // AFP33 M | addr 0xdb140 | -[AntForestExtModules setBlindTrigger:]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/setBlindTrigger_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* Function Stack Size: 0x14 bytes */
-    //
-    // void AntForestExtModules::setBlindTrigger_(ID param_1,SEL param_2,bool param_3)
-    //
-    // {
-    //   *(byte *)(param_1 + 8) = (byte)param_3 & 1;
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: *(byte *)(self + 8) = (byte)param_3 & 1;
+    _blindTrigger = a0 ? YES : NO;
 }
 
 @end

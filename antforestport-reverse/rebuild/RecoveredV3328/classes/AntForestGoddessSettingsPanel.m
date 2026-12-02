@@ -66,21 +66,10 @@
 }
 
 - (id)goddessClose {
-    // AFP33 L1 | addr 0x2e81c | AntForestGoddessSettingsPanel -[goddessClose]
+    // AFP33 M | addr 0x2e81c | -[AntForestGoddessSettingsPanel goddessClose]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/goddessClose.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestGoddessSettingsPanel::goddessClose(ID param_1,SEL param_2)
-    //
-    // {
-    //   objc_stub::dismissViewControllerAnimated_completion_(param_1,1,0);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: dismissViewControllerAnimated_completion_(self, 1, 0);
+    [self dismissViewControllerAnimated:YES completion:nil];
     return nil;
 }
 

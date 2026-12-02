@@ -10486,21 +10486,7 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedLock.c
 #pragma mark - L2-结构 | sharedLock | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedLock.c
-- (id)sharedLock {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleaseReturnValue replaced with injection: _objc_retain_fixup
-    //     */
-    // ID AntForestManager::sharedLock(ID self,SEL param_2)
-    // {
-    //   if (_sharedLock_onceToken + 1 != 0) {
-    //     _dispatch_once(_sharedLock_onceToken + 1,&_sharedLock_onceToken,&___block_literal_global_354);
-    //   }
-    //   return _sharedLock_sharedLock;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedLock.c）
-}
+
 
 #pragma mark - L2-结构 | signFarmDailyWithKey_ | 0x92814
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\signFarmDailyWithKey_.c

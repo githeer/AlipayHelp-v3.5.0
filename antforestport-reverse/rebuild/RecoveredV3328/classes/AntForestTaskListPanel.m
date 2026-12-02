@@ -97,23 +97,10 @@
 }
 
 - (id)close {
-    // AFP33 L1 | addr 0x13dc0 | AntForestTaskListPanel -[close]
+    // AFP33 M | addr 0x13dc0 | -[AntForestTaskListPanel close]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/close.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // int AntForestTaskListPanel::close(int param_1)
-    //
-    // {
-    //   ID IVar1;
-    //
-    //   IVar1 = objc_stub::dismissViewControllerAnimated_completion_((ulong)(uint)param_1,1,0);
-    //   return (int)IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: dismissViewControllerAnimated_completion_(self, 1, 0);
+    [self dismissViewControllerAnimated:YES completion:nil];
     return nil;
 }
 
