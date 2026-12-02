@@ -13,7 +13,22 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface AntForestManager : NSObject <WKNavigationDelegate>
+@interface AntForestManager : NSObject <WKNavigationDelegate> {
+    // v3.3.28-ci 恢复出的额外 ivar（GR 融合模块与庄园 manure 状态）
+    BOOL _enableModuleAntstall;
+    BOOL _enableModuleDodo;
+    BOOL _enableModuleGoldenbean;
+    BOOL _enableModuleLoanpromo;
+    BOOL _enableModuleNeverland;
+    BOOL _enableModuleReading;
+    BOOL _enableModuleSesame;
+    BOOL _enableModuleSports;
+    id _lastManorFeedStatus;
+    double _lastManorNextFeedTime;
+    double _manorManureIndexSentAt;
+    long long _manorManureOldTotal;
+    double _manorManureSpreadSentAt;
+}
 
 +(AntForestManager *)sharedInstance;
 + (NSLock*)sharedLock;
