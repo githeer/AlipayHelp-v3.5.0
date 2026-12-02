@@ -1,57 +1,97 @@
 """Build an executable work queue for the remaining behaviour translation.
 
-The full-recovery build gives symbol-complete, compilable sources.  What is
-still missing is *behaviour*: methods whose body is a structural stub.  This
-script enumerates them, measures their pseudocode size, and sorts short ones
-first so the next session can translate in cheap-to-expensive order.
+IMPORTANT: the queue is derived from the *actual built sources*, not from the
+stale ManagerRestored/recovery-report.json.  When integrate_manager.py merged
+the restored methods into the skeleton, the skeleton's real implementations won
+over the structural stubs, so many methods listed by the old queue no longer
+need translation.  This script scans the files that Makefile actually compiles,
+finds method blocks that still carry a TODO, and sorts them short-first.
 """
 import json
 import re
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[1]
-REPORT = CASE / "rebuild" / "ManagerRestored" / "recovery-report.json"
-CLASSDIR = CASE / "rebuild" / "RecoveredV3328" / "classes"
-OUT_MD = CASE / "rebuild" / "RecoveredV3328" / "TRANSLATION-QUEUE.md"
-OUT_JSON = CASE / "rebuild" / "RecoveredV3328" / "translation-queue.json"
+REBUILD = CASE / "rebuild"
+REPORT = REBUILD / "ManagerRestored" / "recovery-report.json"
+CLASSDIR = REBUILD / "RecoveredV3328" / "classes"
+OUT_MD = REBUILD / "RecoveredV3328" / "TRANSLATION-QUEUE.md"
+OUT_JSON = REBUILD / "RecoveredV3328" / "translation-queue.json"
+
+BUILD_M = [REBUILD / "antforest" / "AntForestManagerV3328Merged.m"] + sorted(CLASSDIR.glob("*.m"))
+
+
+def selector_of(line):
+    m = re.match(r"^\s*([-+])\s*\([^)]*\)\s*(.*?)\s*\{", line)
+    if not m:
+        return None
+    sign, rest = m.group(1), m.group(2)
+    parts = re.findall(r"([A-Za-z_][A-Za-z0-9_]*)\s*:\s*\([^)]*\)", rest)
+    if parts:
+        sel = ":".join(parts) + ":"
+    else:
+        m2 = re.match(r"\s*([A-Za-z_][A-Za-z0-9_]*)", rest)
+        sel = m2.group(1) if m2 else rest.strip()
+    return sign, sel
+
+
+def method_span(lines, start):
+    depth, seen = 0, False
+    for i in range(start, len(lines)):
+        code = re.sub(r"//.*$", "", lines[i])
+        for ch in code:
+            if ch == "{":
+                depth += 1
+                seen = True
+            elif ch == "}":
+                depth -= 1
+        if seen and depth <= 0:
+            return i
+    return start
+
+
+def method_blocks(path):
+    lines = path.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+    out = []
+    for i, line in enumerate(lines):
+        parsed = selector_of(line)
+        if not parsed:
+            continue
+        end = method_span(lines, i)
+        out.append((parsed[0], parsed[1], "".join(lines[i:end + 1])))
+    return out
+
+
+def pseudocode_lines(block):
+    ev = re.search(r"(?:evidence:|证据:)\s*(\S+)", block)
+    if ev:
+        rel = ev.group(1).replace("\\", "/").rstrip("）)")
+        p = CASE / rel
+        if p.exists():
+            return len(p.read_text(encoding="utf-8", errors="ignore").splitlines())
+    return sum(1 for l in block.splitlines() if l.strip().startswith("//"))
+
 
 rows = []
-
-# --- Manager L2 / L3
-report = json.loads(REPORT.read_text(encoding="utf-8"))["methods"]
-for sel, info in report.items():
-    if not info["level"].startswith(("L2", "L3")):
+for f in BUILD_M:
+    if not f.exists():
         continue
-    p = CASE / info["decomp"]
-    n = len(p.read_text(encoding="utf-8", errors="ignore").splitlines()) if p.exists() else 0
-    rows.append({
-        "class": "AntForestManager",
-        "selector": sel,
-        "level": info["level"],
-        "address": info["address"],
-        "evidence": info["decomp"].replace("\\", "/"),
-        "pseudocode_lines": n,
-        "target": "rebuild/antforest/AntForestManagerV3328Merged.m",
-    })
-
-# --- new classes: methods with a structural-stub TODO
-for m in sorted(CLASSDIR.glob("*.m")):
-    text = m.read_text(encoding="utf-8", errors="ignore")
-    for block in re.split(r"\n(?=[-+]\s*\()", text):
-        if "TODO: 行为未还原" not in block:
+    cls = "AntForestManager" if "AntForestManager" in f.name else f.stem
+    target = str(f.relative_to(REBUILD)).replace("\\", "/")
+    for sign, sel, block in method_blocks(f):
+        if "TODO" not in block:
             continue
-        first = block.splitlines()[0]
-        addr = re.search(r"addr (0x[0-9a-fA-F]+)", block)
-        ev = re.search(r"evidence: (\S+)", block)
-        sel = re.match(r"^\s*[-+]\s*\([^)]*\)\s*(.*?)\s*\{", first)
+        addr = re.search(r"addr (0x[0-9a-fA-F]+)|\|\s*(0x[0-9a-fA-F]+)", block)
+        ev = re.search(r"evidence: (\S+)|证据: (\S+)", block)
+        evidence = (ev.group(1) or ev.group(2)).replace("\\", "/") if ev else "-"
         rows.append({
-            "class": m.stem,
-            "selector": sel.group(1) if sel else first.strip(),
-            "level": "structural-stub",
-            "address": addr.group(1) if addr else "-",
-            "evidence": ev.group(1) if ev else "-",
-            "pseudocode_lines": sum(1 for l in block.splitlines() if l.strip().startswith("//")),
-            "target": str(m.relative_to(CASE / "rebuild")).replace("\\", "/"),
+            "class": cls,
+            "sign": sign,
+            "selector": sel,
+            "address": (addr.group(1) or addr.group(2)) if addr else "-",
+            "evidence": evidence,
+            "pseudocode_lines": pseudocode_lines(block),
+            "target": target,
         })
 
 rows.sort(key=lambda r: (r["pseudocode_lines"], r["class"], r["selector"]))
@@ -60,14 +100,39 @@ for r in rows:
     n = r["pseudocode_lines"]
     buckets["<=20 lines" if n <= 20 else "21-80" if n <= 80 else "81-200" if n <= 200 else ">200"] += 1
 
-OUT_JSON.write_text(json.dumps({"total": len(rows), "buckets": buckets, "items": rows},
-                              indent=2, ensure_ascii=False), encoding="utf-8")
+# --- methods that the OLD queue listed but the skeleton already implements ---
+covered = []
+if REPORT.exists():
+    report = json.loads(REPORT.read_text(encoding="utf-8"))["methods"]
+    mgr_todo = {r["selector"] for r in rows if r["class"] == "AntForestManager"}
+
+    def gh_to_objc(sel):
+        # Ghidra C name -> ObjC selector: foo / foo_ / foo_bar_
+        return ":".join(sel[:-1].split("_")) + ":" if sel.endswith("_") else sel
+
+    for sel, info in report.items():
+        if not info["level"].startswith(("L2", "L3")):
+            continue
+        objc = gh_to_objc(sel)
+        if objc not in mgr_todo and sel not in mgr_todo:
+            covered.append({"selector": sel, "objc": objc, "level": info["level"]})
+
+OUT_JSON.write_text(json.dumps({
+    "total": len(rows),
+    "buckets": buckets,
+    "covered_by_skeleton": covered,
+    "covered_count": len(covered),
+    "items": rows,
+}, indent=2, ensure_ascii=False), encoding="utf-8")
 
 lines = [
     "# 剩余行为翻译队列",
     "",
     f"共 **{len(rows)}** 个方法仍是结构占位（可编译但行为为空）。",
-    "按伪代码规模升序排列，建议从短方法开始逐句翻译，每批完成后推送触发 GitHub Actions 验证。",
+    "",
+    "> 本队列由 `tools/build_translation_queue.py` 从 **Makefile 实际编译的 .m 文件** 扫描生成，",
+    "> 不再使用过时的 `ManagerRestored/recovery-report.json`。合并时骨架的真实实现会覆盖结构占位，",
+    f"> 因此有 **{len(covered)}** 个旧队列中的 L2/L3 项已由骨架覆盖、不再入队（详见 JSON 的 `covered_by_skeleton`）。",
     "",
     "| 规模 | 数量 |",
     "|---|---:|",
@@ -76,27 +141,32 @@ for k, v in buckets.items():
     lines.append(f"| {k} | {v} |")
 lines += [
     "",
+    "## 已完成（第 1–2 批）",
+    "",
+    "- 第 1 批：Manager 15 个 `property(copy)` setter → 真实 ivar 赋值（`[a0 copy]`）。",
+    "- 第 2 批：ExtModules 的 `init` / `shared` / `allModuleIds` / `blindTrigger` / `setBlindTrigger:`，",
+    "  `GoddessSettingsPanel.goddessClose`、`TaskListPanel.close` → 逐句翻译；",
+    "  补 `AntForestExtModules.h` 的 `BOOL _blindTrigger` (+0x8)；删除误生成的 `- (id)sharedLock` 占位。",
+    "- 翻译内容集中在 `tools/translate_short_methods.py`，可用 `--all` 重放，生成器重跑不会丢失。",
+    "",
     "## 翻译原则",
     "",
     "1. 打开 `evidence` 指向的 `.c` 伪代码，对照 `references/Sesame-GR/` 的 Java 实现确认 RPC/模块语义。",
     "2. 把 `objc_stub::foo(...)` / `Class::foo(...)` 还原为 `[obj foo:...]`；`param_1`→`self`、`param_2`→`_cmd`、其余为实参。",
-    "3. 保持方法签名与 `target` 文件一致；替换掉 `// TODO: 行为未还原` 与 `return nil;` 占位。",
-    "4. 每批 ≤10 个方法，改完 `cd rebuild && make`（或推送让 CI 编译），避免大批量引入不可诊断错误。",
+    "3. 保持方法签名与 `target` 文件一致；替换掉 `// TODO` 与 `return nil;` 占位。",
+    "4. 每批 ≤10 个方法，改完推送让 GitHub Actions 编译验证（`macos-latest` + 7897 代理）。",
     "",
     "## 队列（前 80 条）",
     "",
-    "| # | 类 | selector | 层 | 地址 | 伪码行数 | 证据路径 |",
-    "|---:|---|---|---|---|---:|---|",
+    "| # | 类 | 方法 | 地址 | 伪码行数 | 证据路径 |",
+    "|---:|---|---|---|---:|---|",
 ]
 for i, r in enumerate(rows[:80], 1):
-    lines.append(f"| {i} | `{r['class']}` | `{r['selector']}` | {r['level']} | {r['address']} | "
+    lines.append(f"| {i} | `{r['class']}` | `{r['sign']}{r['selector']}` | {r['address']} | "
                  f"{r['pseudocode_lines']} | `{r['evidence']}` |")
 lines += [
     "",
     f"完整 {len(rows)} 条见 `translation-queue.json`。",
-    "",
-    "> 注意：`AntForestManager` 的 144 个 L1 精确方法、4 个 M 人工逐句方法、以及 5 个新类中"
-    " 46 个由伪代码提升的 getter/setter 已经是真实实现，不在此队列内。",
 ]
 OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
-print(f"queue: {len(rows)} methods, buckets={buckets}")
+print(f"queue: {len(rows)} methods, buckets={buckets}, covered_by_skeleton={len(covered)}")

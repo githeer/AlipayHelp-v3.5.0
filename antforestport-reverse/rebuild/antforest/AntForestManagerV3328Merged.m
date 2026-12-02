@@ -9598,13 +9598,6 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\queryVitalityTaskListThrottled.c）
 }
 
-#pragma mark - L3-引用 | queryVitalityTaskListWithForce_ | 0x5d45c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\queryVitalityTaskListWithForce_.c
-#pragma mark - L1-精确 | recordProbeLog_ | 0x50e28
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\recordProbeLog_.c
-- (void)recordProbeLog_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | recordStage_ | 0x4f9cc
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\recordStage_.c
@@ -9797,13 +9790,6 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\selectOrchardSeed_.c）
 }
 
-#pragma mark - L1-精确 | setAiFishBridge_ | 0xd5db0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAiFishBridge_.c
-#pragma mark - L1-精确 | setAiFishBridge_ | 0xd5db0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAiFishBridge_.c
-- (void)setAiFishBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setAiFishH5Url_ | 0xd5e00
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAiFishH5Url_.c
@@ -9816,13 +9802,6 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _aiFishH5Url = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setAutoCollectTimer_ | 0xd5718
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAutoCollectTimer_.c
-#pragma mark - L1-精确 | setAutoCollectTimer_ | 0xd5718
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAutoCollectTimer_.c
-- (void)setAutoCollectTimer_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setBridgeProbeHandler_ | 0xd5554
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setBridgeProbeHandler_.c
@@ -9835,229 +9814,33 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _bridgeProbeHandler = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setCollectInterval_ | 0xd67bc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setCollectInterval_.c
-#pragma mark - L1-精确 | setCollectInterval_ | 0xd67bc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setCollectInterval_.c
-- (void)setCollectInterval_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoAIFish_ | 0xd61e8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoAIFish_.c
-#pragma mark - L1-精确 | setEnableAutoAIFish_ | 0xd61e8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoAIFish_.c
-- (void)setEnableAutoAIFish_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoCollect_ | 0xd5860
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoCollect_.c
-#pragma mark - L1-精确 | setEnableAutoCollect_ | 0xd5860
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoCollect_.c
-- (void)setEnableAutoCollect_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoEarn_ | 0xd5938
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoEarn_.c
-#pragma mark - L1-精确 | setEnableAutoEarn_ | 0xd5938
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoEarn_.c
-- (void)setEnableAutoEarn_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoFarmTasks_ | 0xd6230
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoFarmTasks_.c
-#pragma mark - L1-精确 | setEnableAutoFarmTasks_ | 0xd6230
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoFarmTasks_.c
-- (void)setEnableAutoFarmTasks_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoManor_ | 0xd6278
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoManor_.c
-#pragma mark - L1-精确 | setEnableAutoManor_ | 0xd6278
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoManor_.c
-- (void)setEnableAutoManor_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoOceanTasks_ | 0xd5ca8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoOceanTasks_.c
-#pragma mark - L1-精确 | setEnableAutoOceanTasks_ | 0xd5ca8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoOceanTasks_.c
-- (void)setEnableAutoOceanTasks_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoPatrol_ | 0xd60bc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoPatrol_.c
-#pragma mark - L1-精确 | setEnableAutoPatrol_ | 0xd60bc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoPatrol_.c
-- (void)setEnableAutoPatrol_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoPatrolNew_ | 0xd6104
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoPatrolNew_.c
-#pragma mark - L1-精确 | setEnableAutoPatrolNew_ | 0xd6104
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoPatrolNew_.c
-- (void)setEnableAutoPatrolNew_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoRain_ | 0xd58f0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoRain_.c
-#pragma mark - L1-精确 | setEnableAutoRain_ | 0xd58f0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoRain_.c
-- (void)setEnableAutoRain_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoRevive_ | 0xd5980
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoRevive_.c
-#pragma mark - L1-精确 | setEnableAutoRevive_ | 0xd5980
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoRevive_.c
-- (void)setEnableAutoRevive_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoRewardTasks_ | 0xd614c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoRewardTasks_.c
-#pragma mark - L1-精确 | setEnableAutoRewardTasks_ | 0xd614c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoRewardTasks_.c
-- (void)setEnableAutoRewardTasks_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableAutoWater_ | 0xd5aa8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoWater_.c
-#pragma mark - L1-精确 | setEnableAutoWater_ | 0xd5aa8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableAutoWater_.c
-- (void)setEnableAutoWater_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableBackgroundLoop_ | 0xd59c8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableBackgroundLoop_.c
-#pragma mark - L1-精确 | setEnableBackgroundLoop_ | 0xd59c8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableBackgroundLoop_.c
-- (void)setEnableBackgroundLoop_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableCleanOcean_ | 0xd5c60
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableCleanOcean_.c
-#pragma mark - L1-精确 | setEnableCleanOcean_ | 0xd5c60
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableCleanOcean_.c
-- (void)setEnableCleanOcean_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleAntstall_ | 0xd6308
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleAntstall_.c
-#pragma mark - L1-精确 | setEnableModuleAntstall_ | 0xd6308
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleAntstall_.c
-- (void)setEnableModuleAntstall_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleDodo_ | 0xd6470
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleDodo_.c
-#pragma mark - L1-精确 | setEnableModuleDodo_ | 0xd6470
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleDodo_.c
-- (void)setEnableModuleDodo_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleGoldenbean_ | 0xd62c0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleGoldenbean_.c
-#pragma mark - L1-精确 | setEnableModuleGoldenbean_ | 0xd62c0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleGoldenbean_.c
-- (void)setEnableModuleGoldenbean_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleLoanpromo_ | 0xd63e0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleLoanpromo_.c
-#pragma mark - L1-精确 | setEnableModuleLoanpromo_ | 0xd63e0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleLoanpromo_.c
-- (void)setEnableModuleLoanpromo_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleNeverland_ | 0xd6398
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleNeverland_.c
-#pragma mark - L1-精确 | setEnableModuleNeverland_ | 0xd6398
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleNeverland_.c
-- (void)setEnableModuleNeverland_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleReading_ | 0xd6428
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleReading_.c
-#pragma mark - L1-精确 | setEnableModuleReading_ | 0xd6428
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleReading_.c
-- (void)setEnableModuleReading_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleSesame_ | 0xd64b8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleSesame_.c
-#pragma mark - L1-精确 | setEnableModuleSesame_ | 0xd64b8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleSesame_.c
-- (void)setEnableModuleSesame_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableModuleSports_ | 0xd6350
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleSports_.c
-#pragma mark - L1-精确 | setEnableModuleSports_ | 0xd6350
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableModuleSports_.c
-- (void)setEnableModuleSports_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableScheduledCollect_ | 0xd5a10
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableScheduledCollect_.c
-#pragma mark - L1-精确 | setEnableScheduledCollect_ | 0xd5a10
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableScheduledCollect_.c
-- (void)setEnableScheduledCollect_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableSelfCollect_ | 0xd58a8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableSelfCollect_.c
-#pragma mark - L1-精确 | setEnableSelfCollect_ | 0xd58a8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableSelfCollect_.c
-- (void)setEnableSelfCollect_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setEnableWaterOnLaunch_ | 0xd5af0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableWaterOnLaunch_.c
-#pragma mark - L1-精确 | setEnableWaterOnLaunch_ | 0xd5af0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setEnableWaterOnLaunch_.c
-- (void)setEnableWaterOnLaunch_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setFailedTimes_ | 0xd6774
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFailedTimes_.c
-#pragma mark - L1-精确 | setFailedTimes_ | 0xd6774
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFailedTimes_.c
-- (void)setFailedTimes_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setFarmBridge_ | 0xd5e64
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFarmBridge_.c
-#pragma mark - L1-精确 | setFarmBridge_ | 0xd5e64
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFarmBridge_.c
-- (void)setFarmBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setFarmH5Url_ | 0xd5eb4
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFarmH5Url_.c
@@ -10070,37 +9853,9 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _farmH5Url = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setFriendsBubbles_ | 0xd55f8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFriendsBubbles_.c
-#pragma mark - L1-精确 | setFriendsBubbles_ | 0xd55f8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFriendsBubbles_.c
-- (void)setFriendsBubbles_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L2-结构 | setFriendsName_ | 0x967ac
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFriendsName_.c
-#pragma mark - L1-精确 | setIsManorChickenEating_ | 0xd6608
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setIsManorChickenEating_.c
-- (void)setIsManorChickenEating_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setIsScanRunning_ | 0xd66ec
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setIsScanRunning_.c
-#pragma mark - L1-精确 | setIsScanRunning_ | 0xd66ec
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setIsScanRunning_.c
-- (void)setIsScanRunning_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setJsBridge_ | 0xd5460
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setJsBridge_.c
-#pragma mark - L1-精确 | setJsBridge_ | 0xd5460
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setJsBridge_.c
-- (void)setJsBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setLastCleanedOceanUserId_ | 0xd5768
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastCleanedOceanUserId_.c
@@ -10146,29 +9901,8 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _lastManorManureCollectDate = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setLastManorNextFeedTime_ | 0xd5420
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorNextFeedTime_.c
-#pragma mark - L1-精确 | setLastManorNextFeedTime_ | 0xd5420
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorNextFeedTime_.c
-- (void)setLastManorNextFeedTime_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setLastPkInteractionTime_ | 0xd6924
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastPkInteractionTime_.c
-#pragma mark - L1-精确 | setLastPkInteractionTime_ | 0xd6924
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastPkInteractionTime_.c
-- (void)setLastPkInteractionTime_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setLastRankFetchedIndex_ | 0xd68a4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastRankFetchedIndex_.c
-#pragma mark - L1-精确 | setLastRankFetchedIndex_ | 0xd68a4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastRankFetchedIndex_.c
-- (void)setLastRankFetchedIndex_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setLastRpcOperationType_ | 0xd67fc
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastRpcOperationType_.c
@@ -10181,13 +9915,6 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _lastRpcOperationType = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setLastScanStartTime_ | 0xd6734
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastScanStartTime_.c
-#pragma mark - L1-精确 | setLastScanStartTime_ | 0xd6734
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastScanStartTime_.c
-- (void)setLastScanStartTime_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setLastSilentRankCallbackId_ | 0xd6850
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastSilentRankCallbackId_.c
@@ -10200,29 +9927,8 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _lastSilentRankCallbackId = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setLastSilentTaskTransitTimestamp_ | 0xd68e4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastSilentTaskTransitTimestamp_.c
-#pragma mark - L1-精确 | setLastSilentTaskTransitTimestamp_ | 0xd68e4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastSilentTaskTransitTimestamp_.c
-- (void)setLastSilentTaskTransitTimestamp_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setLogRecord_ | 0xd5648
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLogRecord_.c
-#pragma mark - L1-精确 | setLogRecord_ | 0xd5648
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLogRecord_.c
-- (void)setLogRecord_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setLotteryBridge_ | 0xd6014
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLotteryBridge_.c
-#pragma mark - L1-精确 | setLotteryBridge_ | 0xd6014
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLotteryBridge_.c
-- (void)setLotteryBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setLotteryH5Url_ | 0xd6064
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLotteryH5Url_.c
@@ -10235,13 +9941,6 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _lotteryH5Url = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setManorBridge_ | 0xd650c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorBridge_.c
-#pragma mark - L1-精确 | setManorBridge_ | 0xd650c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorBridge_.c
-- (void)setManorBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setManorH5Url_ | 0xd655c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorH5Url_.c
@@ -10254,53 +9953,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _manorH5Url = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setManorManureIndexSentAt_ | 0xd69a4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorManureIndexSentAt_.c
-#pragma mark - L1-精确 | setManorManureIndexSentAt_ | 0xd69a4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorManureIndexSentAt_.c
-- (void)setManorManureIndexSentAt_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setManorManureOldTotal_ | 0xd6964
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorManureOldTotal_.c
-#pragma mark - L1-精确 | setManorManureOldTotal_ | 0xd6964
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorManureOldTotal_.c
-- (void)setManorManureOldTotal_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setManorManureSpreadSentAt_ | 0xd69e4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorManureSpreadSentAt_.c
-#pragma mark - L1-精确 | setManorManureSpreadSentAt_ | 0xd69e4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorManureSpreadSentAt_.c
-- (void)setManorManureSpreadSentAt_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setManorTaskPanelOpened_ | 0xd66a4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorTaskPanelOpened_.c
-#pragma mark - L1-精确 | setManorTaskPanelOpened_ | 0xd66a4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorTaskPanelOpened_.c
-- (void)setManorTaskPanelOpened_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setMonopolyBridge_ | 0xd5f18
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyBridge_.c
-#pragma mark - L1-精确 | setMonopolyBridge_ | 0xd5f18
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyBridge_.c
-- (void)setMonopolyBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setMonopolyDrawerOpened_ | 0xd5fc0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyDrawerOpened_.c
-#pragma mark - L1-精确 | setMonopolyDrawerOpened_ | 0xd5fc0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyDrawerOpened_.c
-- (void)setMonopolyDrawerOpened_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setMonopolyH5Url_ | 0xd5f68
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyH5Url_.c
@@ -10313,13 +9970,6 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _monopolyH5Url = [a0 copy];
 }
 
-#pragma mark - L2-结构 | setMyUserId_ | 0x969a4
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMyUserId_.c
-#pragma mark - L1-精确 | setOceanBridge_ | 0xd5cfc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setOceanBridge_.c
-- (void)setOceanBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setOceanH5Url_ | 0xd5d4c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setOceanH5Url_.c
@@ -10332,13 +9982,6 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _oceanH5Url = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setRewardTaskBridge_ | 0xd54b0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskBridge_.c
-#pragma mark - L1-精确 | setRewardTaskBridge_ | 0xd54b0
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskBridge_.c
-- (void)setRewardTaskBridge_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | setRewardTaskH5Url_ | 0xd5500
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskH5Url_.c
@@ -10362,85 +10005,15 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
     _rewardTaskStartTime = [a0 copy];
 }
 
-#pragma mark - L1-精确 | setScheduledCollectTimer_ | 0xd57bc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setScheduledCollectTimer_.c
-#pragma mark - L1-精确 | setScheduledCollectTimer_ | 0xd57bc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setScheduledCollectTimer_.c
-- (void)setScheduledCollectTimer_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setScheduledTimes_ | 0xd5a54
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setScheduledTimes_.c
-#pragma mark - L1-精确 | setScheduledTimes_ | 0xd5a54
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setScheduledTimes_.c
-- (void)setScheduledTimes_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setScheduledWaterTimer_ | 0xd580c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setScheduledWaterTimer_.c
-#pragma mark - L1-精确 | setScheduledWaterTimer_ | 0xd580c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setScheduledWaterTimer_.c
-- (void)setScheduledWaterTimer_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setSilentBrowseWebView_ | 0xd55a8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setSilentBrowseWebView_.c
-#pragma mark - L1-精确 | setSilentBrowseWebView_ | 0xd55a8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setSilentBrowseWebView_.c
-- (void)setSilentBrowseWebView_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setTodayCollectedEnergy_ | 0xd56d8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setTodayCollectedEnergy_.c
-#pragma mark - L1-精确 | setTodayCollectedEnergy_ | 0xd56d8
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setTodayCollectedEnergy_.c
-- (void)setTodayCollectedEnergy_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setTotalCollectedEnergy_ | 0xd5698
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setTotalCollectedEnergy_.c
-#pragma mark - L1-精确 | setTotalCollectedEnergy_ | 0xd5698
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setTotalCollectedEnergy_.c
-- (void)setTotalCollectedEnergy_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setWaterEnergyId_ | 0xd5b7c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterEnergyId_.c
-#pragma mark - L1-精确 | setWaterEnergyId_ | 0xd5b7c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterEnergyId_.c
-- (void)setWaterEnergyId_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setWaterFriendIds_ | 0xd5bbc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterFriendIds_.c
-#pragma mark - L1-精确 | setWaterFriendIds_ | 0xd5bbc
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterFriendIds_.c
-- (void)setWaterFriendIds_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setWaterReminderEnabled_ | 0xd5b38
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterReminderEnabled_.c
-#pragma mark - L1-精确 | setWaterReminderEnabled_ | 0xd5b38
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterReminderEnabled_.c
-- (void)setWaterReminderEnabled_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
-#pragma mark - L1-精确 | setWaterScheduledTimes_ | 0xd5c0c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterScheduledTimes_.c
-#pragma mark - L1-精确 | setWaterScheduledTimes_ | 0xd5c0c
-// 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setWaterScheduledTimes_.c
-- (void)setWaterScheduledTimes_ {
-    // TODO: 行为未从静态证据恢复（Ghidra 伪代码仅含 return）
-}
 
 #pragma mark - L2-结构 | sharedInstance | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedInstance.c
