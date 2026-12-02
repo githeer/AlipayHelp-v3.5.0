@@ -98,6 +98,7 @@ python tools/translate_c_functions.py    # C 全量    -> RecoveredV3328/c-funct
 python tools/gen_support_header.py       # 静态常量   -> classes/AFP33Support.h
 python tools/translate_short_methods.py --all   # 第 1–4 批逐句翻译（幂等）
 python tools/apply_remaining.py                # 第 5 批 61 个条目（幂等）
+python tools/apply_remaining.py --force         # 模板改动后强制重放全部方法体
 cd rebuild && make                       # macOS + Xcode
 ```
 
@@ -126,6 +127,15 @@ cd rebuild && make                       # macOS + Xcode
 （骨架已实现 `+` 版本），3 个（`noteRpcSent`、`afpDescribeProbe:`、`afpPickWuaFromProbe:`）
 重建为真正的 `+` 实现并补私有声明。`apply_remaining.py` 同时把 BOOL / void / NSInteger /
 NSTimeInterval 签名同步回 `.h`，并补齐所需 `#import`。
+
+### 云端编译排错
+第 5 批推送后 macOS CI 分两轮暴露编译错误，均由生成器写法而非还原语义引起：
+`$k<N>` 常量占位被重复包引号（`@"@"text""`）、`id` getter 上的 Auto Layout 点语法、
+以及 cast 接收者后跟裸属性名。现已在 `remaining_bodies.py` 的 `add()` 加引号守卫、
+在 `apply_remaining.py` 加写出后的字面量门禁，并把两处布局改用强类型局部变量。
+CI 失败时 workflow 会把 `build.log` 写进 job summary 并发出 `::error::` 注解，
+便于在未登录态下从 `check-runs/<job_id>/annotations` 读取编译器原文。
+最终门禁：run `46839193232` / commit `667969c` **success**，artifact 1,987,859 字节。
 
 ### 诚实边界
 - 这些实现是**对 Ghidra 伪代码的逐句语义还原**，不是原作者源码；伪代码里被 ARC 优化掉的

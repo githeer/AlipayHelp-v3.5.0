@@ -46,7 +46,10 @@
 - `references/Sesame-GR/`、`references/XQuickEnergy-*/` 上游源码（取证用，GPLv3 / Apache-2.0）
 - `tools/translate_manager.py` + `tools/manual_overrides.py` Manager 翻译生成器（可复跑）
 - `tools/remaining_bodies.py` + `tools/remaining_manager_bodies.py` + `tools/apply_remaining.py`
-  第 5 批 61 个证据支撑的逐句翻译（含 8 个作用域纠偏），幂等重放
+  第 5 批 61 个证据支撑的逐句翻译（含 8 个作用域纠偏），幂等重放；
+  `--force` 用于模板改动后重放，`add()` 带 `$k` 越界/引号守卫，写出后有字面量回归门禁
+- `../.github/workflows/build.yml` macOS CI（`xcrun --sdk iphoneos`）；失败时把 `build.log`
+  写进 job summary 并发出 `::error::` 注解，未登录态可从 check-run annotations 读编译错误
 - `rebuild/RecoveredV3328/classes/AFP33Support.h` 由 `tools/gen_support_header.py` 从
   `__objc_arrayobj` / `__cfstring` 还原的共享静态数据（35 数组 + 9 模块 JS + UI 清单）
 - `capture/method-constants.json` / `const-arrays.json` / `ext-js-bodies.json` 逐方法常量取证

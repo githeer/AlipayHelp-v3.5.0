@@ -132,3 +132,38 @@ rebuild/
 - 诚实边界：这 58 个方法已由「保留伪代码的可编译空壳」升级为「逐句忠实语义实现」，
   但 UI 布局常量、RPC 模板的完整服务端语义、动态 Hook 时机仍属于静态取证范围，
   不等同于原作者源码；GR 融合部分按 GPLv3。
+
+## 第 5 批云端编译排错（2026-12-02 第十轮）
+
+本机是 Windows，没有 iPhoneOS SDK / clang，`.github/workflows/build.yml` 的
+`macos-latest` + `xcrun --sdk iphoneos` 是唯一真实编译门禁。第 5 批首次推送后 CI 连续失败，
+排错链如下：
+
+- **无登录态读不到完整 job log**：`gh` 未登录；`api.github.com` 走 7897 时
+  `403 rate limit exceeded`，作业页只显示 `Sign in for the full log view`。
+  改用备用代理出口 `127.0.0.1:64812`（剩余配额 59），并给 workflow 加了两步失败诊断：
+  把 `build.log` 写入 `$GITHUB_STEP_SUMMARY`（`2e7f224`），再以 `::error::` 发出
+  workflow annotations（`2191ea7`）。最终通过
+  `check-runs/<job_id>/annotations` 直接拿到编译器原文，不依赖登录态。
+- **run 46836676742（03d20cb / 2191ea7）**：4 个 `expected ':' / ']' / ')'`，全在
+  `AntForestExtModules.m`。根因是 `$k<N>` 已被 `K()` 渲染成**完整的 `@"..."` 字面量**，
+  9 处模板又包了一层引号，生成 `@"@"text""`。修复模板、`add()` 增加
+  `re.findall(r'@?"\$k\d+', tpl)` 守卫；`apply_remaining.py` 增加 `--force` 强制重放
+  （53 个方法块）和写出后的字面量回归门禁；补 `QuartzCore/QuartzCore.h`（两处
+  `CAGradientLayer`），并把证据常量 `@"支付宝小助手 %s"` 的实参改成
+  `[@"v3.3.28-ci" UTF8String]`（`a454049`）。
+- **run 46838442109（a454049）**：修完语法错误后暴露下一层语义错误 ——
+  `AntForestHomePanel.m` 3 处 `property 'topAnchor/leadingAnchor' not found on object of type 'id'`
+  （生成 getter 返回 `id`，点语法解析不到 Auto Layout anchor），以及
+  `AntForestGoddessPanel.m:124` 的 `expected ':'`（`(UIView *)arr[0]` 作接收者后跟裸属性名，
+  被当成「无冒号首段选择器」）。两处统一改为强类型局部变量
+  `UILabel *todayLabel/totalLabel`、`UIView *topBtn0..2/firstTab`（`667969c`）。
+
+每轮修复都重新跑完整重放链：`gen_support_header.py` → `apply_remaining.py --force` →
+`apply_remaining.py`（0 改动，幂等）→ `translate_short_methods.py --all`（0 改动）→
+`verify.py`（12/12）→ `build_translation_queue.py`（队列 0）。生成器与生成源码始终同步提交。
+- **最终门禁通过**：run `46839193232`（commit `667969c`）**success**，7 步全绿含
+  `Upload dylib`；artifact `AntForestPort-v3.3.28-ci` = **1,987,859 字节**（约 1.90 MB，
+  比第 4 批的 1.77 MB 更大，对应 58 个方法体由空壳换成真实实现）。
+  第 5 批「58 个全部攻」至此完成：队列 0、本地 12/12、云端 iOS15/iOS14 × arm64/arm64e 四份
+  dylib 全部编译成功。
