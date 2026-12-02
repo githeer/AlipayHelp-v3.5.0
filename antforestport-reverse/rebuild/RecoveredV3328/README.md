@@ -54,6 +54,11 @@
 `return nil;` / `return 0;` 是类型占位返回值，不是原版逻辑。真正要「能跑」，
 仍需按 evidence 路径逐句人工翻译并与 Sesame-GR 语义对照。
 
+**剩余工作已结构化为可执行队列**：`TRANSLATION-QUEUE.md` / `translation-queue.json`
+列出全部 **240** 个结构占位方法，按伪代码行数升序（46 个 ≤20 行、111 个 21–80、
+54 个 81–200、29 个 >200），每条带地址、evidence 路径与目标文件。
+由 `tools/build_translation_queue.py` 生成，可复跑。
+
 ## 为什么这样设计
 
 1. **不重复定义类**：骨架已有的 12 个类不新建 `@implementation`，新增 selector 只注入

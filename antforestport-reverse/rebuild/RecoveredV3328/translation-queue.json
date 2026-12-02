@@ -1,0 +1,2171 @@
+{
+  "total": 240,
+  "buckets": {
+    "<=20 lines": 46,
+    "21-80": 111,
+    "81-200": 54,
+    ">200": 29
+  },
+  "items": [
+    {
+      "class": "AntForestManager",
+      "selector": "autoCollectBubbles",
+      "level": "L2-结构",
+      "address": "0xabdb8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/autoCollectBubbles.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "closeManorTaskPanelOnWebView",
+      "level": "L2-结构",
+      "address": "0x93da0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/closeManorTaskPanelOnWebView.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeManorTaskProcessScript",
+      "level": "L2-结构",
+      "address": "0x93d1c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeManorTaskProcessScript.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryAIFishTaskList",
+      "level": "L2-结构",
+      "address": "0x60880",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryAIFishTaskList.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryFarmTaskList",
+      "level": "L2-结构",
+      "address": "0x60d90",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryFarmTaskList.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryLotteryTaskList",
+      "level": "L2-结构",
+      "address": "0x5f660",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryLotteryTaskList.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryManorTaskList",
+      "level": "L2-结构",
+      "address": "0x93dd4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryManorTaskList.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryMonopolyTaskList",
+      "level": "L2-结构",
+      "address": "0x5fc8c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryMonopolyTaskList.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryOceanTaskList",
+      "level": "L2-结构",
+      "address": "0x600bc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryOceanTaskList.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryVitalityTaskList",
+      "level": "L2-结构",
+      "address": "0x5d37c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskList.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "receiveAnimalPartnerEnergy",
+      "level": "L2-结构",
+      "address": "0x57e7c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/receiveAnimalPartnerEnergy.c",
+      "pseudocode_lines": 10,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "applyVitalityTask_sceneCode_",
+      "level": "L2-结构",
+      "address": "0x6814c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/applyVitalityTask_sceneCode_.c",
+      "pseudocode_lines": 11,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "probeRecords",
+      "level": "L2-结构",
+      "address": "0x510ac",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/probeRecords.c",
+      "pseudocode_lines": 11,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "signVitalityTask_",
+      "level": "L2-结构",
+      "address": "0x66160",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/signVitalityTask_.c",
+      "pseudocode_lines": 11,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setAiFishH5Url_",
+      "level": "L2-结构",
+      "address": "0xd5e00",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setAiFishH5Url_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setBridgeProbeHandler_",
+      "level": "L2-结构",
+      "address": "0xd5554",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setBridgeProbeHandler_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setFarmH5Url_",
+      "level": "L2-结构",
+      "address": "0xd5eb4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setFarmH5Url_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastCleanedOceanUserId_",
+      "level": "L2-结构",
+      "address": "0xd5768",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastCleanedOceanUserId_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastManorAnimalId_",
+      "level": "L2-结构",
+      "address": "0xd65b0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorAnimalId_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastManorFeedStatus_",
+      "level": "L2-结构",
+      "address": "0xd53cc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorFeedStatus_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastManorManureCollectDate_",
+      "level": "L2-结构",
+      "address": "0xd664c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorManureCollectDate_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastRpcOperationType_",
+      "level": "L2-结构",
+      "address": "0xd67fc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastRpcOperationType_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastSilentRankCallbackId_",
+      "level": "L2-结构",
+      "address": "0xd6850",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastSilentRankCallbackId_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLotteryH5Url_",
+      "level": "L2-结构",
+      "address": "0xd6064",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLotteryH5Url_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setManorH5Url_",
+      "level": "L2-结构",
+      "address": "0xd655c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setManorH5Url_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setMonopolyH5Url_",
+      "level": "L2-结构",
+      "address": "0xd5f68",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setMonopolyH5Url_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setOceanH5Url_",
+      "level": "L2-结构",
+      "address": "0xd5d4c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setOceanH5Url_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setRewardTaskH5Url_",
+      "level": "L2-结构",
+      "address": "0xd5500",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setRewardTaskH5Url_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setRewardTaskStartTime_",
+      "level": "L2-结构",
+      "address": "0xd6190",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setRewardTaskStartTime_.c",
+      "pseudocode_lines": 12,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "receiveAnimalEnergyWithPropId_propType_animalId_",
+      "level": "L2-结构",
+      "address": "0x57dbc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/receiveAnimalEnergyWithPropId_propType_animalId_.c",
+      "pseudocode_lines": 13,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "blindTrigger",
+      "level": "structural-stub",
+      "address": "0xdb120",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/blindTrigger.c",
+      "pseudocode_lines": 14,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "setBlindTrigger:(id)a0",
+      "level": "structural-stub",
+      "address": "0xdb140",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/setBlindTrigger_.c",
+      "pseudocode_lines": 15,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "goddessClose",
+      "level": "structural-stub",
+      "address": "0x2e81c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/goddessClose.c",
+      "pseudocode_lines": 15,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "openManorTaskPanelOnWebView",
+      "level": "L2-结构",
+      "address": "0x93d50",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/openManorTaskPanelOnWebView.c",
+      "pseudocode_lines": 15,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "sharedLock",
+      "level": "L2-结构",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/sharedLock.c",
+      "pseudocode_lines": 15,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "reviveEnergy_signId_",
+      "level": "L2-结构",
+      "address": "0x59464",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/reviveEnergy_signId_.c",
+      "pseudocode_lines": 16,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "runManorTasks",
+      "level": "L2-结构",
+      "address": "0x95db8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/runManorTasks.c",
+      "pseudocode_lines": 16,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "allModuleIds",
+      "level": "structural-stub",
+      "address": "0xd75e4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/allModuleIds.c",
+      "pseudocode_lines": 17,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "stopAutoCollectTimer",
+      "level": "L2-结构",
+      "address": "0x51e9c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/stopAutoCollectTimer.c",
+      "pseudocode_lines": 17,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "close",
+      "level": "structural-stub",
+      "address": "0x13dc0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/close.c",
+      "pseudocode_lines": 17,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "finishManorTask_sceneCode_taskTitle_",
+      "level": "L2-结构",
+      "address": "0x93e0c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/finishManorTask_sceneCode_taskTitle_.c",
+      "pseudocode_lines": 18,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "receiveManorTaskAward_sceneCode_taskTitle_awardName_",
+      "level": "L2-结构",
+      "address": "0x93edc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/receiveManorTaskAward_sceneCode_taskTitle_awardName_.c",
+      "pseudocode_lines": 18,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "refreshWaterFriends",
+      "level": "L2-结构",
+      "address": "0x4e528",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/refreshWaterFriends.c",
+      "pseudocode_lines": 19,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "shared",
+      "level": "structural-stub",
+      "address": "0xd739c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/shared.c",
+      "pseudocode_lines": 20,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeNextVitalityTask",
+      "level": "L2-结构",
+      "address": "0x6c23c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeNextVitalityTask.c",
+      "pseudocode_lines": 20,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "notifyActiveH5PageToRefresh",
+      "level": "L2-结构",
+      "address": "0x6b330",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/notifyActiveH5PageToRefresh.c",
+      "pseudocode_lines": 20,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeClassroomAnswerScript",
+      "level": "L2-结构",
+      "address": "0x93a84",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeClassroomAnswerScript.c",
+      "pseudocode_lines": 21,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryVitalityTaskListThrottled",
+      "level": "L2-结构",
+      "address": "0x5d3b0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskListThrottled.c",
+      "pseudocode_lines": 21,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "closeSelf",
+      "level": "structural-stub",
+      "address": "0x2d350",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/closeSelf.c",
+      "pseudocode_lines": 22,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "closeSelf",
+      "level": "structural-stub",
+      "address": "0x275ec",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/closeSelf.c",
+      "pseudocode_lines": 22,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "applyOceanTask_sceneCode_taskTitle_",
+      "level": "L2-结构",
+      "address": "0x681d8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/applyOceanTask_sceneCode_taskTitle_.c",
+      "pseudocode_lines": 22,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "clearProbeLogs",
+      "level": "L2-结构",
+      "address": "0x50e74",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/clearProbeLogs.c",
+      "pseudocode_lines": 22,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastManorFoodStockLimit_",
+      "level": "L2-结构",
+      "address": "0x96f50",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorFoodStockLimit_.c",
+      "pseudocode_lines": 22,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastManorFoodStock_",
+      "level": "L2-结构",
+      "address": "0x96dcc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorFoodStock_.c",
+      "pseudocode_lines": 22,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "openSettings",
+      "level": "structural-stub",
+      "address": "0x2d3b8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/openSettings.c",
+      "pseudocode_lines": 23,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "openSettings",
+      "level": "structural-stub",
+      "address": "0x27c38",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/openSettings.c",
+      "pseudocode_lines": 23,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "openTaskList",
+      "level": "structural-stub",
+      "address": "0x27cdc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/openTaskList.c",
+      "pseudocode_lines": 23,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "receiveOceanTaskAward_sceneCode_taskTitle_awardName_",
+      "level": "L2-结构",
+      "address": "0x6b20c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/receiveOceanTaskAward_sceneCode_taskTitle_awardName_.c",
+      "pseudocode_lines": 23,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "numberOfSectionsInTableView:(id)a0",
+      "level": "structural-stub",
+      "address": "0x13df8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/numberOfSectionsInTableView_.c",
+      "pseudocode_lines": 23,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "resetAllCooldowns",
+      "level": "structural-stub",
+      "address": "0xd8d34",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/resetAllCooldowns.c",
+      "pseudocode_lines": 24,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "tableView:(id)a0 numberOfRowsInSection:(id)a1",
+      "level": "structural-stub",
+      "address": "0x2d5e4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tableView_numberOfRowsInSection_.c",
+      "pseudocode_lines": 24,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "numberOfSectionsInTableView:(id)a0",
+      "level": "structural-stub",
+      "address": "0x2e854",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/numberOfSectionsInTableView_.c",
+      "pseudocode_lines": 24,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "tableView:(id)a0 numberOfRowsInSection:(id)a1",
+      "level": "structural-stub",
+      "address": "0x27e68",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/tableView_numberOfRowsInSection_.c",
+      "pseudocode_lines": 24,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "oceanStopWithReason_",
+      "level": "L2-结构",
+      "address": "0xa9da4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/oceanStopWithReason_.c",
+      "pseudocode_lines": 24,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "getNumberRandom_",
+      "level": "L2-结构",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/getNumberRandom_.c",
+      "pseudocode_lines": 25,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "reviveStopWithReason_",
+      "level": "L2-结构",
+      "address": "0x48644",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/reviveStopWithReason_.c",
+      "pseudocode_lines": 25,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "todayKey",
+      "level": "structural-stub",
+      "address": "0xd85e4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/todayKey.c",
+      "pseudocode_lines": 26,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "dumpLogToFixedPath",
+      "level": "L2-结构",
+      "address": "0xaf520",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogToFixedPath.c",
+      "pseudocode_lines": 26,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setFriendsName_",
+      "level": "L2-结构",
+      "address": "0x967ac",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setFriendsName_.c",
+      "pseudocode_lines": 26,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setFriendsRank_",
+      "level": "L2-结构",
+      "address": "0x96264",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setFriendsRank_.c",
+      "pseudocode_lines": 26,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "signFarmDailyWithKey_",
+      "level": "L2-结构",
+      "address": "0x92814",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/signFarmDailyWithKey_.c",
+      "pseudocode_lines": 26,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "doAwardCenter",
+      "level": "L2-结构",
+      "address": "0x66070",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doAwardCenter.c",
+      "pseudocode_lines": 27,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "doTreasureBox",
+      "level": "L2-结构",
+      "address": "0x65f80",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doTreasureBox.c",
+      "pseudocode_lines": 27,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "resetCooldownForModule:(id)a0",
+      "level": "structural-stub",
+      "address": "0xd8c64",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/resetCooldownForModule_.c",
+      "pseudocode_lines": 28,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "unregisterModule:(id)a0",
+      "level": "structural-stub",
+      "address": "0xd7fec",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/unregisterModule_.c",
+      "pseudocode_lines": 28,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "tableView:(id)a0 titleForHeaderInSection:(id)a1",
+      "level": "structural-stub",
+      "address": "0x2e8dc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_titleForHeaderInSection_.c",
+      "pseudocode_lines": 28,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "getUserName_",
+      "level": "L2-结构",
+      "address": "0xaf398",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/getUserName_.c",
+      "pseudocode_lines": 28,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "startScheduledWaterTimer",
+      "level": "L2-结构",
+      "address": "0x4e5a4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/startScheduledWaterTimer.c",
+      "pseudocode_lines": 28,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setLastManorFarmId_",
+      "level": "L2-结构",
+      "address": "0x96bfc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorFarmId_.c",
+      "pseudocode_lines": 29,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "startScheduledCollectTimer",
+      "level": "L2-结构",
+      "address": "0x51efc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/startScheduledCollectTimer.c",
+      "pseudocode_lines": 29,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "tableView:(id)a0 numberOfRowsInSection:(id)a1",
+      "level": "structural-stub",
+      "address": "0x2e9a8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_numberOfRowsInSection_.c",
+      "pseudocode_lines": 30,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "copyLogs",
+      "level": "structural-stub",
+      "address": "0x27d80",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/copyLogs.c",
+      "pseudocode_lines": 30,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "lastManorFoodStock",
+      "level": "L2-结构",
+      "address": "0x96cfc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/lastManorFoodStock.c",
+      "pseudocode_lines": 30,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "lastManorFoodStockLimit",
+      "level": "L2-结构",
+      "address": "0x96e84",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/lastManorFoodStockLimit.c",
+      "pseudocode_lines": 30,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "setMyUserId_",
+      "level": "L2-结构",
+      "address": "0x969a4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/setMyUserId_.c",
+      "pseudocode_lines": 30,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "webView_decidePolicyForNavigationAction_decisionHandler_",
+      "level": "L2-结构",
+      "address": "0x6c0c0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/webView_decidePolicyForNavigationAction_decisionHandler_.c",
+      "pseudocode_lines": 30,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "statCaptionLabel:(id)a0",
+      "level": "structural-stub",
+      "address": "0x274b8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/statCaptionLabel_.c",
+      "pseudocode_lines": 32,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "statValueLabel",
+      "level": "structural-stub",
+      "address": "0x273bc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/statValueLabel.c",
+      "pseudocode_lines": 32,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "startTakeLookContinuation",
+      "level": "L2-结构",
+      "address": "0x55000",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/startTakeLookContinuation.c",
+      "pseudocode_lines": 32,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "badgeTextForLevel:(id)a0",
+      "level": "structural-stub",
+      "address": "0x14374",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/badgeTextForLevel_.c",
+      "pseudocode_lines": 32,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterFinishCurrentFriendWithStatus_",
+      "level": "L2-结构",
+      "address": "0x4b494",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterFinishCurrentFriendWithStatus_.c",
+      "pseudocode_lines": 33,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "collectManorChickenManure",
+      "level": "L2-结构",
+      "address": "0x98dc8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/collectManorChickenManure.c",
+      "pseudocode_lines": 34,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "tapLogButton:(id)a0",
+      "level": "structural-stub",
+      "address": "0x2d45c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tapLogButton_.c",
+      "pseudocode_lines": 35,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "sharedInstance",
+      "level": "L2-结构",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/sharedInstance.c",
+      "pseudocode_lines": 36,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryAccount_",
+      "level": "L2-结构",
+      "address": "0xab6d4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryAccount_.c",
+      "pseudocode_lines": 37,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "autoCollectBubblesOld",
+      "level": "L2-结构",
+      "address": "0xaf138",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/autoCollectBubblesOld.c",
+      "pseudocode_lines": 38,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "lastManorFarmId",
+      "level": "L2-结构",
+      "address": "0x96ad8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/lastManorFarmId.c",
+      "pseudocode_lines": 38,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "myUserId",
+      "level": "L2-结构",
+      "address": "0x96880",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/myUserId.c",
+      "pseudocode_lines": 38,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "checkScheduledWater",
+      "level": "L2-结构",
+      "address": "0x4e6c8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/checkScheduledWater.c",
+      "pseudocode_lines": 39,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "noteRpcSent",
+      "level": "L2-结构",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/noteRpcSent.c",
+      "pseudocode_lines": 39,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "reportClickTime",
+      "level": "L2-结构",
+      "address": "0x592ac",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/reportClickTime.c",
+      "pseudocode_lines": 40,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "tableView:(id)a0 numberOfRowsInSection:(id)a1",
+      "level": "structural-stub",
+      "address": "0x14080",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/tableView_numberOfRowsInSection_.c",
+      "pseudocode_lines": 40,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "titleForModule:(id)a0",
+      "level": "structural-stub",
+      "address": "0xd767c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/titleForModule_.c",
+      "pseudocode_lines": 41,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "probeAndRestoreBridges",
+      "level": "L2-结构",
+      "address": "0x5d0dc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/probeAndRestoreBridges.c",
+      "pseudocode_lines": 41,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "toggleSwitch:(id)a0",
+      "level": "structural-stub",
+      "address": "0x279a4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/toggleSwitch_.c",
+      "pseudocode_lines": 42,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "badgeColorForLevel:(id)a0",
+      "level": "structural-stub",
+      "address": "0x141f4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/badgeColorForLevel_.c",
+      "pseudocode_lines": 42,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeAIFishScriptOnWebView_",
+      "level": "L2-结构",
+      "address": "0x9092c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeAIFishScriptOnWebView_.c",
+      "pseudocode_lines": 43,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeFarmScriptOnWebView_",
+      "level": "L2-结构",
+      "address": "0x8ef78",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeFarmScriptOnWebView_.c",
+      "pseudocode_lines": 43,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeManorScriptOnWebView_",
+      "level": "L2-结构",
+      "address": "0x92938",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeManorScriptOnWebView_.c",
+      "pseudocode_lines": 43,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeMonopolyScriptOnWebView_",
+      "level": "L2-结构",
+      "address": "0x8fc28",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeMonopolyScriptOnWebView_.c",
+      "pseudocode_lines": 43,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "executeRewardTaskScriptOnWebView_",
+      "level": "L2-结构",
+      "address": "0x9157c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/executeRewardTaskScriptOnWebView_.c",
+      "pseudocode_lines": 43,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "startLaunchWateringThenCollect",
+      "level": "L2-结构",
+      "address": "0x4d0b4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/startLaunchWateringThenCollect.c",
+      "pseudocode_lines": 43,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "toggleSwitch:(id)a0",
+      "level": "structural-stub",
+      "address": "0x2f3ec",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/toggleSwitch_.c",
+      "pseudocode_lines": 44,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "recordStage_",
+      "level": "L2-结构",
+      "address": "0x4f9cc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/recordStage_.c",
+      "pseudocode_lines": 45,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "tableView:(id)a0 didSelectRowAtIndexPath:(id)a1",
+      "level": "structural-stub",
+      "address": "0x2f1f0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_didSelectRowAtIndexPath_.c",
+      "pseudocode_lines": 46,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "_cxx_destruct",
+      "level": "L2-结构",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/_cxx_destruct.c",
+      "pseudocode_lines": 46,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "cleanMyOceanThoroughly",
+      "level": "L2-结构",
+      "address": "0x59508",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/cleanMyOceanThoroughly.c",
+      "pseudocode_lines": 46,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryRobFlag_",
+      "level": "L2-结构",
+      "address": "0xab440",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryRobFlag_.c",
+      "pseudocode_lines": 47,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "registerBridge:(id)a0 url:(id)a1 moduleId:(id)a2",
+      "level": "structural-stub",
+      "address": "0xd7db0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/registerBridge_url_moduleId_.c",
+      "pseudocode_lines": 48,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "autoCollectBubblesV1",
+      "level": "L2-结构",
+      "address": "0xae340",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/autoCollectBubblesV1.c",
+      "pseudocode_lines": 48,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "init",
+      "level": "structural-stub",
+      "address": "0xd7464",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/init.c",
+      "pseudocode_lines": 49,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "tableView:(id)a0 titleForHeaderInSection:(id)a1",
+      "level": "structural-stub",
+      "address": "0x13e80",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/tableView_titleForHeaderInSection_.c",
+      "pseudocode_lines": 50,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryRankPage_",
+      "level": "L2-结构",
+      "address": "0xaadfc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryRankPage_.c",
+      "pseudocode_lines": 52,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "answerManorClassroomQuestion",
+      "level": "L2-结构",
+      "address": "0x93b30",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/answerManorClassroomQuestion.c",
+      "pseudocode_lines": 53,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryFriendsBubbles_",
+      "level": "L2-结构",
+      "address": "0x58694",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryFriendsBubbles_.c",
+      "pseudocode_lines": 53,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryTotalRank",
+      "level": "L2-结构",
+      "address": "0xab154",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryTotalRank.c",
+      "pseudocode_lines": 53,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterRequestLimit",
+      "level": "L2-结构",
+      "address": "0x4c090",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterRequestLimit.c",
+      "pseudocode_lines": 53,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "hasBridgeForModule:(id)a0",
+      "level": "structural-stub",
+      "address": "0xd80bc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/hasBridgeForModule_.c",
+      "pseudocode_lines": 54,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "cooldownPassedForModule:(id)a0 now:(id)a1",
+      "level": "structural-stub",
+      "address": "0xd8694",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/cooldownPassedForModule_now_.c",
+      "pseudocode_lines": 55,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "confirmClearLogs",
+      "level": "structural-stub",
+      "address": "0x2b2cc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/confirmClearLogs.c",
+      "pseudocode_lines": 55,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "selectOrchardSeed_",
+      "level": "L2-结构",
+      "address": "0x65c88",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/selectOrchardSeed_.c",
+      "pseudocode_lines": 56,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryMyBubbles",
+      "level": "L2-结构",
+      "address": "0x58394",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryMyBubbles.c",
+      "pseudocode_lines": 57,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "safeFlushBridge_message_url_",
+      "level": "L2-结构",
+      "address": "0x58120",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/safeFlushBridge_message_url_.c",
+      "pseudocode_lines": 57,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "viewDidLoad",
+      "level": "structural-stub",
+      "address": "0x2e560",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/viewDidLoad.c",
+      "pseudocode_lines": 58,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "isAnimalEnergyCollectedTodayForCode_name_",
+      "level": "L2-结构",
+      "address": "0x5609c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/isAnimalEnergyCollectedTodayForCode_name_.c",
+      "pseudocode_lines": 58,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "reviveRefreshRewardIfNeeded",
+      "level": "L2-结构",
+      "address": "0x483b4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/reviveRefreshRewardIfNeeded.c",
+      "pseudocode_lines": 58,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "renewBackgroundTaskIfNeeded",
+      "level": "L2-结构",
+      "address": "0x510c8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/renewBackgroundTaskIfNeeded.c",
+      "pseudocode_lines": 59,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "afpOrchardTaobaoData_",
+      "level": "L2-结构",
+      "address": "0x62700",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpOrchardTaobaoData_.c",
+      "pseudocode_lines": 60,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "doOrchardChangeSeed",
+      "level": "L2-结构",
+      "address": "0x65944",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doOrchardChangeSeed.c",
+      "pseudocode_lines": 63,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "isManorURL_",
+      "level": "L2-结构",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/isManorURL_.c",
+      "pseudocode_lines": 63,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "advanceTakeLookForFriend_",
+      "level": "L2-结构",
+      "address": "0x55d14",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/advanceTakeLookForFriend_.c",
+      "pseudocode_lines": 64,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "intArrToStr_",
+      "level": "L2-结构",
+      "address": "0xab8b8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/intArrToStr_.c",
+      "pseudocode_lines": 64,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "startAutoCollectTimerWithInterval_",
+      "level": "L2-结构",
+      "address": "0x51b9c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/startAutoCollectTimerWithInterval_.c",
+      "pseudocode_lines": 64,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "spreadOrchardManureIfPossible",
+      "level": "L2-结构",
+      "address": "0x61e10",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/spreadOrchardManureIfPossible.c",
+      "pseudocode_lines": 65,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "refreshData",
+      "level": "structural-stub",
+      "address": "0x27654",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/refreshData.c",
+      "pseudocode_lines": 67,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "markAnimalEnergyCollectedTodayForCode_name_reason_",
+      "level": "L2-结构",
+      "address": "0x5633c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/markAnimalEnergyCollectedTodayForCode_name_reason_.c",
+      "pseudocode_lines": 67,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterStartNextFriend",
+      "level": "L2-结构",
+      "address": "0x4c888",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterStartNextFriend.c",
+      "pseudocode_lines": 67,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "runAllRegisteredModules",
+      "level": "structural-stub",
+      "address": "0xdab0c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/runAllRegisteredModules.c",
+      "pseudocode_lines": 70,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "exchangeVitalityTaskAsset_sceneCode_taskTitle_caQuotaId_",
+      "level": "L3-引用",
+      "address": "0x682bc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/exchangeVitalityTaskAsset_sceneCode_taskTitle_caQuotaId_.c",
+      "pseudocode_lines": 70,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "tableView:(id)a0 cellForRowAtIndexPath:(id)a1",
+      "level": "structural-stub",
+      "address": "0x27efc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/tableView_cellForRowAtIndexPath_.c",
+      "pseudocode_lines": 71,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "markRunForModule:(id)a0 now:(id)a1",
+      "level": "structural-stub",
+      "address": "0xd8944",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/markRunForModule_now_.c",
+      "pseudocode_lines": 72,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "statusSummary",
+      "level": "structural-stub",
+      "address": "0xdad2c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/statusSummary.c",
+      "pseudocode_lines": 72,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterRequestFriendHome",
+      "level": "L3-引用",
+      "address": "0x4bd68",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterRequestFriendHome.c",
+      "pseudocode_lines": 72,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryFarmTaskListWithForce_",
+      "level": "L3-引用",
+      "address": "0x60dc4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryFarmTaskListWithForce_.c",
+      "pseudocode_lines": 73,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "startWateringSelectedFriendsWithReason_",
+      "level": "L3-引用",
+      "address": "0x4cd10",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/startWateringSelectedFriendsWithReason_.c",
+      "pseudocode_lines": 73,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterStopWithReason_",
+      "level": "L3-引用",
+      "address": "0x4b608",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterStopWithReason_.c",
+      "pseudocode_lines": 74,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "scanRankedFriends_cycle_",
+      "level": "L3-引用",
+      "address": "0xabae8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/scanRankedFriends_cycle_.c",
+      "pseudocode_lines": 76,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "friendsRank",
+      "level": "L3-引用",
+      "address": "0x95e0c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/friendsRank.c",
+      "pseudocode_lines": 82,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryMonopolyTaskListWithForce_",
+      "level": "L3-引用",
+      "address": "0x5fcc0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryMonopolyTaskListWithForce_.c",
+      "pseudocode_lines": 83,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "friendsName",
+      "level": "L3-引用",
+      "address": "0x96338",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/friendsName.c",
+      "pseudocode_lines": 84,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "doManorFarmTaskWithBizKey_",
+      "level": "L3-引用",
+      "address": "0x94370",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/doManorFarmTaskWithBizKey_.c",
+      "pseudocode_lines": 85,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "checkScheduledCollect",
+      "level": "L3-引用",
+      "address": "0x53f4c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/checkScheduledCollect.c",
+      "pseudocode_lines": 86,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "collectFarmChickenManure",
+      "level": "L3-引用",
+      "address": "0x92408",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/collectFarmChickenManure.c",
+      "pseudocode_lines": 86,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryManorFarmTasks",
+      "level": "L3-引用",
+      "address": "0x93fd0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryManorFarmTasks.c",
+      "pseudocode_lines": 86,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "enabledForModule:(id)a0",
+      "level": "structural-stub",
+      "address": "0xd8338",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/enabledForModule_.c",
+      "pseudocode_lines": 87,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "toggleTask:(id)a0",
+      "level": "structural-stub",
+      "address": "0x14e14",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/toggleTask_.c",
+      "pseudocode_lines": 87,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "drainLogForModule:(id)a0 bridge:(id)a1",
+      "level": "structural-stub",
+      "address": "0xda418",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/drainLogForModule_bridge_.c",
+      "pseudocode_lines": 89,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "receiveManorFarmTaskAwardWithTaskId_title_",
+      "level": "L3-引用",
+      "address": "0x94748",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/receiveManorFarmTaskAwardWithTaskId_title_.c",
+      "pseudocode_lines": 89,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterDisplayNameForUser_",
+      "level": "L3-引用",
+      "address": "0x47af4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterDisplayNameForUser_.c",
+      "pseudocode_lines": 89,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "viewDidLoad",
+      "level": "structural-stub",
+      "address": "0x139bc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/viewDidLoad.c",
+      "pseudocode_lines": 89,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "afpDescribeProbe_",
+      "level": "L3-引用",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpDescribeProbe_.c",
+      "pseudocode_lines": 90,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "signManorDaily",
+      "level": "L3-引用",
+      "address": "0x93638",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/signManorDaily.c",
+      "pseudocode_lines": 91,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "checkAndRunManorAutomations",
+      "level": "L3-引用",
+      "address": "0x98f04",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/checkAndRunManorAutomations.c",
+      "pseudocode_lines": 93,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "checkAndTriggerPageActionsForUrl_",
+      "level": "L3-引用",
+      "address": "0x5c6c0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/checkAndTriggerPageActionsForUrl_.c",
+      "pseudocode_lines": 93,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queueAutoReviveForUser_",
+      "level": "L3-引用",
+      "address": "0x49644",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queueAutoReviveForUser_.c",
+      "pseudocode_lines": 93,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "cleanFriendsOcean_",
+      "level": "L3-引用",
+      "address": "0x59ea8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/cleanFriendsOcean_.c",
+      "pseudocode_lines": 95,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryUsingCreatureInfo",
+      "level": "L3-引用",
+      "address": "0x56728",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryUsingCreatureInfo.c",
+      "pseudocode_lines": 95,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterSendRPC_body_",
+      "level": "L3-引用",
+      "address": "0x4b8f8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterSendRPC_body_.c",
+      "pseudocode_lines": 95,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "viewDidLayoutSubviews",
+      "level": "structural-stub",
+      "address": "0x2af54",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/viewDidLayoutSubviews.c",
+      "pseudocode_lines": 107,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "consumeTakeLookFriend_",
+      "level": "L3-引用",
+      "address": "0x556d8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/consumeTakeLookFriend_.c",
+      "pseudocode_lines": 111,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "requestNextTakeLook",
+      "level": "L3-引用",
+      "address": "0x55130",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/requestNextTakeLook.c",
+      "pseudocode_lines": 112,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryAIFishTaskListWithForce_",
+      "level": "L3-引用",
+      "address": "0x608b4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryAIFishTaskListWithForce_.c",
+      "pseudocode_lines": 114,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "friendDisplayNameForUser_",
+      "level": "L3-引用",
+      "address": "0x47ee4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/friendDisplayNameForUser_.c",
+      "pseudocode_lines": 117,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryOceanTaskListWithForce_",
+      "level": "L3-引用",
+      "address": "0x600f0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryOceanTaskListWithForce_.c",
+      "pseudocode_lines": 117,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "afpPickWuaFromProbe_",
+      "level": "L3-引用",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpPickWuaFromProbe_.c",
+      "pseudocode_lines": 118,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "releaseSelfPriorityForCycle_reason_",
+      "level": "L3-引用",
+      "address": "0x4f464",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/releaseSelfPriorityForCycle_reason_.c",
+      "pseudocode_lines": 119,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessSettingsPanel",
+      "selector": "tableView:(id)a0 cellForRowAtIndexPath:(id)a1",
+      "level": "structural-stub",
+      "address": "0x2ea90",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_cellForRowAtIndexPath_.c",
+      "pseudocode_lines": 122,
+      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "urlForSceneCode_bridge_",
+      "level": "L3-引用",
+      "address": "0x5cb6c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/urlForSceneCode_bridge_.c",
+      "pseudocode_lines": 125,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "collectMonopolyCreatureEnergyWithCode_shortDay_energy_name_",
+      "level": "L3-引用",
+      "address": "0x56bd8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/collectMonopolyCreatureEnergyWithCode_shortDay_energy_name_.c",
+      "pseudocode_lines": 126,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryLotteryTaskListWithForce_",
+      "level": "L3-引用",
+      "address": "0x5f694",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryLotteryTaskListWithForce_.c",
+      "pseudocode_lines": 127,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "handleOrchardManureSpreadResponse_",
+      "level": "L3-引用",
+      "address": "0x63e88",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleOrchardManureSpreadResponse_.c",
+      "pseudocode_lines": 128,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "cleanMyOcean",
+      "level": "L3-引用",
+      "address": "0x598c8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/cleanMyOcean.c",
+      "pseudocode_lines": 129,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "waterTransferOnce",
+      "level": "L3-引用",
+      "address": "0x4c340",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/waterTransferOnce.c",
+      "pseudocode_lines": 131,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "collectManorChickenManurePot_",
+      "level": "L3-引用",
+      "address": "0x98670",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/collectManorChickenManurePot_.c",
+      "pseudocode_lines": 138,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "enterManorFarm",
+      "level": "L3-引用",
+      "address": "0x9700c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/enterManorFarm.c",
+      "pseudocode_lines": 139,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "extractNameFromDictionary_",
+      "level": "L3-引用",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/extractNameFromDictionary_.c",
+      "pseudocode_lines": 140,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "effectiveUrlForBridge_",
+      "level": "L3-引用",
+      "address": "0x5b3b8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/effectiveUrlForBridge_.c",
+      "pseudocode_lines": 148,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "scanOceanForFriends_",
+      "level": "L3-引用",
+      "address": "0xaa764",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/scanOceanForFriends_.c",
+      "pseudocode_lines": 148,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "extractUserIdFromDictionary_",
+      "level": "L3-引用",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/extractUserIdFromDictionary_.c",
+      "pseudocode_lines": 149,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "effectiveUrlForSceneCode_",
+      "level": "L3-引用",
+      "address": "0x5ae48",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/effectiveUrlForSceneCode_.c",
+      "pseudocode_lines": 150,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "runModule:(id)a0",
+      "level": "structural-stub",
+      "address": "0xd8db4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/runModule_.c",
+      "pseudocode_lines": 152,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "runOrchardDailyExtras",
+      "level": "L3-引用",
+      "address": "0x611b0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/runOrchardDailyExtras.c",
+      "pseudocode_lines": 158,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "afpFindValueForKey_inObject_depth_",
+      "level": "L3-引用",
+      "address": "0x621ac",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpFindValueForKey_inObject_depth_.c",
+      "pseudocode_lines": 161,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "runExtraModuleQueries",
+      "level": "L3-引用",
+      "address": "0x73cc4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/runExtraModuleQueries.c",
+      "pseudocode_lines": 167,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "addLog_",
+      "level": "L3-引用",
+      "address": "0xb0018",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/addLog_.c",
+      "pseudocode_lines": 178,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "collectBubbles_bubblesId_",
+      "level": "L3-引用",
+      "address": "0x589a0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/collectBubbles_bubblesId_.c",
+      "pseudocode_lines": 180,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "oceanSendNext",
+      "level": "L3-引用",
+      "address": "0xa9e94",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/oceanSendNext.c",
+      "pseudocode_lines": 182,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestExtModules",
+      "selector": "moduleIdForURL:(id)a0",
+      "level": "structural-stub",
+      "address": "0xd7818",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/moduleIdForURL_.c",
+      "pseudocode_lines": 183,
+      "target": "RecoveredV3328/classes/AntForestExtModules.m"
+    },
+    {
+      "class": "AntForestTaskListPanel",
+      "selector": "tableView:(id)a0 cellForRowAtIndexPath:(id)a1",
+      "level": "structural-stub",
+      "address": "0x14468",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/tableView_cellForRowAtIndexPath_.c",
+      "pseudocode_lines": 189,
+      "target": "RecoveredV3328/classes/AntForestTaskListPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "takeLook",
+      "level": "L3-引用",
+      "address": "0x545dc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/takeLook.c",
+      "pseudocode_lines": 194,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "applyButtonHighlight",
+      "level": "structural-stub",
+      "address": "0x2cce8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/applyButtonHighlight.c",
+      "pseudocode_lines": 197,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryOceanFriendList",
+      "level": "L3-引用",
+      "address": "0x5a38c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryOceanFriendList.c",
+      "pseudocode_lines": 204,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "registerBridge_withUrl_",
+      "level": "L3-引用",
+      "address": "0x5bcc4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/registerBridge_withUrl_.c",
+      "pseudocode_lines": 205,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "classifyLog:(id)a0",
+      "level": "structural-stub",
+      "address": "0x2c63c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/classifyLog_.c",
+      "pseudocode_lines": 209,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "tableView:(id)a0 cellForRowAtIndexPath:(id)a1",
+      "level": "structural-stub",
+      "address": "0x2d678",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tableView_cellForRowAtIndexPath_.c",
+      "pseudocode_lines": 213,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "receiveAnimalEnergyWithPropId_propType_animalId_energy_name_isCollected_",
+      "level": "L3-引用",
+      "address": "0x57388",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/receiveAnimalEnergyWithPropId_propType_animalId_energy_name_isCollected_.c",
+      "pseudocode_lines": 217,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "afpProbeWuaFromNativeClasses",
+      "level": "L3-引用",
+      "address": "0x64f6c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/afpProbeWuaFromNativeClasses.c",
+      "pseudocode_lines": 225,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "dumpLogSnapshot_",
+      "level": "L3-引用",
+      "address": "0xaf624",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogSnapshot_.c",
+      "pseudocode_lines": 232,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "reviveSendNext",
+      "level": "L3-引用",
+      "address": "0x48740",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/reviveSendNext.c",
+      "pseudocode_lines": 239,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "learnSceneCodesFromResponse_fallback_",
+      "level": "L3-引用",
+      "address": "0x743b0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/learnSceneCodesFromResponse_fallback_.c",
+      "pseudocode_lines": 240,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "refreshData",
+      "level": "structural-stub",
+      "address": "0x2b7a4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/refreshData.c",
+      "pseudocode_lines": 254,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "handleWaterResponse_",
+      "level": "L3-引用",
+      "address": "0x4d204",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleWaterResponse_.c",
+      "pseudocode_lines": 258,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "updateWaterFriendListFromResponse_",
+      "level": "L3-引用",
+      "address": "0x4e8b4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/updateWaterFriendListFromResponse_.c",
+      "pseudocode_lines": 288,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "isManorResponse_",
+      "level": "L3-引用",
+      "address": "0x0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/isManorResponse_.c",
+      "pseudocode_lines": 302,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "handleOrchardManureIndexResponse_",
+      "level": "L3-引用",
+      "address": "0x6296c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleOrchardManureIndexResponse_.c",
+      "pseudocode_lines": 316,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "feedManorChicken",
+      "level": "L3-引用",
+      "address": "0x97658",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/feedManorChicken.c",
+      "pseudocode_lines": 326,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "signVitalityTask_sceneCode_",
+      "level": "L3-引用",
+      "address": "0x661c4",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/signVitalityTask_sceneCode_.c",
+      "pseudocode_lines": 329,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "applyVitalityTask_sceneCode_taskTitle_",
+      "level": "L3-引用",
+      "address": "0x670d8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/applyVitalityTask_sceneCode_taskTitle_.c",
+      "pseudocode_lines": 376,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "handleAutoReviveResponse_",
+      "level": "L3-引用",
+      "address": "0x49ac8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleAutoReviveResponse_.c",
+      "pseudocode_lines": 376,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "finishVitalityTask_sceneCode_taskTitle_",
+      "level": "L3-引用",
+      "address": "0x686dc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/finishVitalityTask_sceneCode_taskTitle_.c",
+      "pseudocode_lines": 446,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "handleManorTaskList_",
+      "level": "L3-引用",
+      "address": "0x94bb0",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleManorTaskList_.c",
+      "pseudocode_lines": 452,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "queryVitalityTaskListWithForce_",
+      "level": "L3-引用",
+      "address": "0x5d45c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskListWithForce_.c",
+      "pseudocode_lines": 487,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "receiveVitalityTaskAward_sceneCode_taskTitle_awardName_",
+      "level": "L3-引用",
+      "address": "0x69adc",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/receiveVitalityTaskAward_sceneCode_taskTitle_awardName_.c",
+      "pseudocode_lines": 497,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "collectMaturedWaitingBubbles",
+      "level": "L3-引用",
+      "address": "0x52380",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/collectMaturedWaitingBubbles.c",
+      "pseudocode_lines": 518,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "autoCollectBubblesWithRush_",
+      "level": "L3-引用",
+      "address": "0xabdec",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/autoCollectBubblesWithRush_.c",
+      "pseudocode_lines": 547,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "recordCollectedEnergyFromResponse_",
+      "level": "L3-引用",
+      "address": "0xb0a1c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/recordCollectedEnergyFromResponse_.c",
+      "pseudocode_lines": 600,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestGoddessPanel",
+      "selector": "viewDidLoad",
+      "level": "structural-stub",
+      "address": "0x28540",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/viewDidLoad.c",
+      "pseudocode_lines": 699,
+      "target": "RecoveredV3328/classes/AntForestGoddessPanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "handleOceanTaskListResponse_",
+      "level": "L3-引用",
+      "address": "0x8c21c",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleOceanTaskListResponse_.c",
+      "pseudocode_lines": 921,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    },
+    {
+      "class": "AntForestHomePanel",
+      "selector": "viewDidLoad",
+      "level": "structural-stub",
+      "address": "0x238b8",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/viewDidLoad.c",
+      "pseudocode_lines": 1056,
+      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
+    },
+    {
+      "class": "AntForestManager",
+      "selector": "handleManorResponse_",
+      "level": "L3-引用",
+      "address": "0x99310",
+      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/handleManorResponse_.c",
+      "pseudocode_lines": 1316,
+      "target": "rebuild/antforest/AntForestManagerV3328Merged.m"
+    }
+  ]
+}
