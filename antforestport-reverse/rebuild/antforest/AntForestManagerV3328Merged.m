@@ -9809,17 +9809,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAiFishH5Url_.c
 #pragma mark - L2-结构 | setAiFishH5Url_ | 0xd5e00
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAiFishH5Url_.c
-- (id)setAiFishH5Url:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setAiFishH5Url_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _aiFishH5Url = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setAiFishH5Url_.c）
+- (void)setAiFishH5Url:(id)a0 {
+    // AFP33 M | addr 0xd5e00 | property(copy) setter; ivar _aiFishH5Url @ self+0x110
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setAiFishH5Url_.c
+    // 原文: *(ID *)(self + 0x110) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _aiFishH5Url = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setAutoCollectTimer_ | 0xd5718
@@ -9834,17 +9828,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setBridgeProbeHandler_.c
 #pragma mark - L2-结构 | setBridgeProbeHandler_ | 0xd5554
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setBridgeProbeHandler_.c
-- (id)setBridgeProbeHandler:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setBridgeProbeHandler_(ID self,SEL param_2,ID param_3,undefined4 param_4)
-    // {
-    //   _bridgeProbeHandler = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setBridgeProbeHandler_.c）
+- (void)setBridgeProbeHandler:(id)a0 {
+    // AFP33 M | addr 0xd5554 | property(copy) setter; ivar _bridgeProbeHandler @ self+0x88
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setBridgeProbeHandler_.c
+    // 原文: *(ID *)(self + 0x88) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _bridgeProbeHandler = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setCollectInterval_ | 0xd67bc
@@ -10075,17 +10063,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFarmH5Url_.c
 #pragma mark - L2-结构 | setFarmH5Url_ | 0xd5eb4
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFarmH5Url_.c
-- (id)setFarmH5Url:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setFarmH5Url_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _farmH5Url = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setFarmH5Url_.c）
+- (void)setFarmH5Url:(id)a0 {
+    // AFP33 M | addr 0xd5eb4 | property(copy) setter; ivar _farmH5Url @ self+0x120
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setFarmH5Url_.c
+    // 原文: *(ID *)(self + 0x120) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _farmH5Url = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setFriendsBubbles_ | 0xd55f8
@@ -10124,68 +10106,44 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastCleanedOceanUserId_.c
 #pragma mark - L2-结构 | setLastCleanedOceanUserId_ | 0xd5768
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastCleanedOceanUserId_.c
-- (id)setLastCleanedOceanUserId:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setLastCleanedOceanUserId_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _lastCleanedOceanUserId = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastCleanedOceanUserId_.c）
+- (void)setLastCleanedOceanUserId:(id)a0 {
+    // AFP33 M | addr 0xd5768 | property(copy) setter; ivar _lastCleanedOceanUserId @ self+0xc0
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setLastCleanedOceanUserId_.c
+    // 原文: *(ID *)(self + 0xc0) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _lastCleanedOceanUserId = [a0 copy];
 }
 
 #pragma mark - L2-结构 | setLastManorAnimalId_ | 0xd65b0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorAnimalId_.c
 #pragma mark - L2-结构 | setLastManorAnimalId_ | 0xd65b0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorAnimalId_.c
-- (id)setLastManorAnimalId:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setLastManorAnimalId_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _lastManorAnimalId = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorAnimalId_.c）
+- (void)setLastManorAnimalId:(id)a0 {
+    // AFP33 M | addr 0xd65b0 | property(copy) setter; ivar _lastManorAnimalId @ self+0x160
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorAnimalId_.c
+    // 原文: *(ID *)(self + 0x160) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _lastManorAnimalId = [a0 copy];
 }
 
 #pragma mark - L2-结构 | setLastManorFarmId_ | 0x96bfc
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorFarmId_.c
 #pragma mark - L2-结构 | setLastManorFeedStatus_ | 0xd53cc
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorFeedStatus_.c
-- (id)setLastManorFeedStatus:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setLastManorFeedStatus_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _lastManorFeedStatus = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorFeedStatus_.c）
+- (void)setLastManorFeedStatus:(id)a0 {
+    // AFP33 M | addr 0xd53cc | property(copy) setter; ivar _lastManorFeedStatus @ self+0x50
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorFeedStatus_.c
+    // 原文: *(ID *)(self + 0x50) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _lastManorFeedStatus = [a0 copy];
 }
 
 #pragma mark - L2-结构 | setLastManorFoodStock_ | 0x96dcc
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorFoodStock_.c
 #pragma mark - L2-结构 | setLastManorManureCollectDate_ | 0xd664c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorManureCollectDate_.c
-- (id)setLastManorManureCollectDate:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setLastManorManureCollectDate_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _lastManorManureCollectDate = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastManorManureCollectDate_.c）
+- (void)setLastManorManureCollectDate:(id)a0 {
+    // AFP33 M | addr 0xd664c | property(copy) setter; ivar _lastManorManureCollectDate @ self+0x168
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setLastManorManureCollectDate_.c
+    // 原文: *(ID *)(self + 0x168) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _lastManorManureCollectDate = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setLastManorNextFeedTime_ | 0xd5420
@@ -10216,17 +10174,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastRpcOperationType_.c
 #pragma mark - L2-结构 | setLastRpcOperationType_ | 0xd67fc
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastRpcOperationType_.c
-- (id)setLastRpcOperationType:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setLastRpcOperationType_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _lastRpcOperationType = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastRpcOperationType_.c）
+- (void)setLastRpcOperationType:(id)a0 {
+    // AFP33 M | addr 0xd67fc | property(copy) setter; ivar _lastRpcOperationType @ self+0x180
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setLastRpcOperationType_.c
+    // 原文: *(ID *)(self + 0x180) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _lastRpcOperationType = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setLastScanStartTime_ | 0xd6734
@@ -10241,17 +10193,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastSilentRankCallbackId_.c
 #pragma mark - L2-结构 | setLastSilentRankCallbackId_ | 0xd6850
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastSilentRankCallbackId_.c
-- (id)setLastSilentRankCallbackId:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setLastSilentRankCallbackId_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _lastSilentRankCallbackId = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLastSilentRankCallbackId_.c）
+- (void)setLastSilentRankCallbackId:(id)a0 {
+    // AFP33 M | addr 0xd6850 | property(copy) setter; ivar _lastSilentRankCallbackId @ self+0x188
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setLastSilentRankCallbackId_.c
+    // 原文: *(ID *)(self + 0x188) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _lastSilentRankCallbackId = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setLastSilentTaskTransitTimestamp_ | 0xd68e4
@@ -10282,17 +10228,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLotteryH5Url_.c
 #pragma mark - L2-结构 | setLotteryH5Url_ | 0xd6064
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLotteryH5Url_.c
-- (id)setLotteryH5Url:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setLotteryH5Url_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _lotteryH5Url = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setLotteryH5Url_.c）
+- (void)setLotteryH5Url:(id)a0 {
+    // AFP33 M | addr 0xd6064 | property(copy) setter; ivar _lotteryH5Url @ self+0x140
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setLotteryH5Url_.c
+    // 原文: *(ID *)(self + 0x140) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _lotteryH5Url = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setManorBridge_ | 0xd650c
@@ -10307,17 +10247,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorH5Url_.c
 #pragma mark - L2-结构 | setManorH5Url_ | 0xd655c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorH5Url_.c
-- (id)setManorH5Url:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setManorH5Url_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _manorH5Url = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setManorH5Url_.c）
+- (void)setManorH5Url:(id)a0 {
+    // AFP33 M | addr 0xd655c | property(copy) setter; ivar _manorH5Url @ self+0x158
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setManorH5Url_.c
+    // 原文: *(ID *)(self + 0x158) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _manorH5Url = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setManorManureIndexSentAt_ | 0xd69a4
@@ -10372,17 +10306,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyH5Url_.c
 #pragma mark - L2-结构 | setMonopolyH5Url_ | 0xd5f68
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyH5Url_.c
-- (id)setMonopolyH5Url:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setMonopolyH5Url_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _monopolyH5Url = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setMonopolyH5Url_.c）
+- (void)setMonopolyH5Url:(id)a0 {
+    // AFP33 M | addr 0xd5f68 | property(copy) setter; ivar _monopolyH5Url @ self+0x130
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setMonopolyH5Url_.c
+    // 原文: *(ID *)(self + 0x130) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _monopolyH5Url = [a0 copy];
 }
 
 #pragma mark - L2-结构 | setMyUserId_ | 0x969a4
@@ -10397,17 +10325,11 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setOceanH5Url_.c
 #pragma mark - L2-结构 | setOceanH5Url_ | 0xd5d4c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setOceanH5Url_.c
-- (id)setOceanH5Url:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setOceanH5Url_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _oceanH5Url = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setOceanH5Url_.c）
+- (void)setOceanH5Url:(id)a0 {
+    // AFP33 M | addr 0xd5d4c | property(copy) setter; ivar _oceanH5Url @ self+0x100
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setOceanH5Url_.c
+    // 原文: *(ID *)(self + 0x100) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _oceanH5Url = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setRewardTaskBridge_ | 0xd54b0
@@ -10422,34 +10344,22 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskH5Url_.c
 #pragma mark - L2-结构 | setRewardTaskH5Url_ | 0xd5500
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskH5Url_.c
-- (id)setRewardTaskH5Url:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setRewardTaskH5Url_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _rewardTaskH5Url = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskH5Url_.c）
+- (void)setRewardTaskH5Url:(id)a0 {
+    // AFP33 M | addr 0xd5500 | property(copy) setter; ivar _rewardTaskH5Url @ self+0x80
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setRewardTaskH5Url_.c
+    // 原文: *(ID *)(self + 0x80) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _rewardTaskH5Url = [a0 copy];
 }
 
 #pragma mark - L2-结构 | setRewardTaskStartTime_ | 0xd6190
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskStartTime_.c
 #pragma mark - L2-结构 | setRewardTaskStartTime_ | 0xd6190
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskStartTime_.c
-- (id)setRewardTaskStartTime:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_setProperty_nonatomic_copy replaced with injection:
-    //    _objc_setProperty_fixup */
-    // void AntForestManager::setRewardTaskStartTime_(ID self,SEL param_2,ID param_3)
-    // {
-    //   _rewardTaskStartTime = param_3;
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\setRewardTaskStartTime_.c）
+- (void)setRewardTaskStartTime:(id)a0 {
+    // AFP33 M | addr 0xd6190 | property(copy) setter; ivar _rewardTaskStartTime @ self+0x148
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/setRewardTaskStartTime_.c
+    // 原文: *(ID *)(self + 0x148) = param_3;  (_objc_setProperty_nonatomic_copy)
+    _rewardTaskStartTime = [a0 copy];
 }
 
 #pragma mark - L1-精确 | setScheduledCollectTimer_ | 0xd57bc
