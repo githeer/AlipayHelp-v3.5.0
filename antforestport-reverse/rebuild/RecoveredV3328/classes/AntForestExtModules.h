@@ -21,11 +21,11 @@
 + (id)moduleIdForURL:(id)a0;
 - (id)registerBridge:(id)a0 url:(id)a1 moduleId:(id)a2;
 - (id)unregisterModule:(id)a0;
-- (id)hasBridgeForModule:(id)a0;
-- (id)enabledForModule:(id)a0;
+- (BOOL)hasBridgeForModule:(id)a0;
+- (BOOL)enabledForModule:(id)a0;
 - (id)todayKey;
-- (id)cooldownPassedForModule:(id)a0 now:(id)a1;
-- (id)markRunForModule:(id)a0 now:(id)a1;
+- (BOOL)cooldownPassedForModule:(id)a0 now:(NSTimeInterval)a1;
+- (void)markRunForModule:(id)a0 now:(NSTimeInterval)a1;
 - (id)resetCooldownForModule:(id)a0;
 - (id)resetAllCooldowns;
 - (id)runModule:(id)a0;

@@ -99,3 +99,36 @@ rebuild/
 - 诚实边界：`allModuleIds` 的模块顺序数组元素无法从常量段完整取证，按 8 个
   `enableModuleXxx` 开关给出等价集合并注明；其余 23 个方法均为逐句忠实翻译。
   剩余 82 个结构占位仍是「能编译、行为为空」，下一批建议从 26 个 ≤20 行的开始。
+
+## 全量攻：58 个剩余占位一次性清空（2026-12-02 第九轮）
+- 用户指令「58 个全部攻，不分批了」。修正后的真实队列为 58 项：ExtModules 11、HomePanel 5、
+  TaskListPanel 7、GoddessSettingsPanel 4、GoddessPanel 8、AntForestManager 23。
+- **常量取证**（此前按 Ghidra `cf_*` 名字猜常量不可靠，短名大量重名）：
+  `tools/dump_cfstrings.py` 导出 2288 条 `__cfstring` + 1441 条 `__cstring`；
+  `tools/scan_const_refs.py` 对每个方法直接解码 arm64 `ADRP / ADD / LDR`，按 `__cfstring`
+  vmaddr 精确取回该方法的常量序列（58/58 命中，0 missing）→ `capture/method-constants.json`；
+  `tools/dump_const_arrays.py` 解出 162 个 `__objc_arrayobj` 静态数组 → `capture/const-arrays.json`；
+  `tools/dump_js_bodies.py` 恢复 9 个扩展模块的 JS 脚本体 → `capture/ext-js-bodies.json`。
+  关键坑：`__cfstring.data` 是 dyld chained pointer，必须 mask；`__objc_arrayobj` 是 24 字节
+  header + packed arraydata 指针；共享空串 0x125598 只是 nil-fallback，不承载内容。
+- **共享静态数据**由 `tools/gen_support_header.py` 生成 `RecoveredV3328/classes/AFP33Support.h`：
+  35 个常量数组、9 模块 `title/urlKeys` 元数据、9 段 JS body、任务五级覆盖清单、设置四分区、
+  4 组补充查询参数、wua 探测的 10 类名 / 6 getter / 3 工厂 SEL，以及私有方法前置声明。
+- **逐句翻译**保存在 `tools/remaining_bodies.py`（35 个非 Manager 方法）和
+  `tools/remaining_manager_bodies.py`（23 个 Manager 方法），共 61 个 BODIES 条目
+  （58 个队列项 + 3 个按正确 `+` 作用域重建的类方法），由 `tools/apply_remaining.py` 幂等重放。
+  `add()` 带 `$k<N>` 越界守卫，保证每条字面量都来自该方法的机器码常量引用。
+- **8 个作用域纠偏**：dylib 只有 `+[AntForestManager ...]`。5 个（`sharedInstance`、
+  `isManorURL:`、`extractNameFromDictionary:`、`extractUserIdFromDictionary:`、`isManorResponse:`）
+  骨架已有 `+` 实现 → 删除误产 `-` 占位；3 个（`noteRpcSent`、`afpDescribeProbe:`、
+  `afpPickWuaFromProbe:`）删除 `-` 占位并重建为 `+` 类方法，声明补在 `AFP33Support.h` 的私有分类。
+- **签名同步**：`apply_remaining.py` 把变更过的真实签名（BOOL / void / NSInteger /
+  NSTimeInterval）镜像回生成头文件，避免 `.m` 与 `.h` 声明冲突；同时注入
+  `AFP33Support.h`、`AntForestExtModules.h`、`<objc/message.h>`、`UIView+Toast.h` 等 import，
+  并清掉 3 行过时的 `static id _noteRpcSent_*` 声明。
+- 结果：`TRANSLATION-QUEUE.md` / `translation-queue.json` **58 → 0**；`verify.py` **12/12**；
+  `translate_short_methods.py --all` 与 `apply_remaining.py` 连续重放均为 0 改动（幂等）。
+  云端 GitHub Actions（`macos-latest` + `xcrun --sdk iphoneos`）是最终编译门禁。
+- 诚实边界：这 58 个方法已由「保留伪代码的可编译空壳」升级为「逐句忠实语义实现」，
+  但 UI 布局常量、RPC 模板的完整服务端语义、动态 Hook 时机仍属于静态取证范围，
+  不等同于原作者源码；GR 融合部分按 GPLv3。

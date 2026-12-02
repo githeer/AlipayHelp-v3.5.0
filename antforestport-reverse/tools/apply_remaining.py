@@ -1,0 +1,190 @@
+"""Replay the final 58 evidence-backed translations onto the built sources.
+
+Usage:
+    python tools/apply_remaining.py            # apply everything (idempotent)
+    python tools/apply_remaining.py --check    # dry run, report what would change
+
+`remaining_bodies.BODIES` maps (target, sign, selector) -> whole method body.
+A body of None deletes a generator stub that the dylib never had with that
++/- scope.  Three '+' bodies are new: they are appended before the final @end.
+
+The replayer also:
+  * injects the imports the new bodies need (AFP33Support.h et al.),
+  * removes the stale `static id _noteRpcSent_*` declarations,
+  * mirrors every changed method signature into the matching generated .h,
+    so UIKit's NSInteger/BOOL/NSTimeInterval parameters agree with the .m.
+"""
+import argparse
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+CASE = Path(__file__).resolve().parents[1]
+REBUILD = CASE / "rebuild"
+sys.path.insert(0, str(CASE / "tools"))
+
+from remaining_bodies import BODIES                       # noqa: E402
+from translate_short_methods import selector_of, method_span  # noqa: E402
+
+CLASSES = "RecoveredV3328/classes"
+MGR = "antforest/AntForestManagerV3328Merged.m"
+
+# Imports needed by the translated bodies.  -I flags in rebuild/Makefile make
+# all of these resolvable from every compiled translation unit.
+PREAMBLE = defaultdict(list)
+for _f in ("AntForestExtModules.m", "AntForestHomePanel.m",
+           "AntForestTaskListPanel.m", "AntForestGoddessPanel.m",
+           "AntForestGoddessSettingsPanel.m"):
+    PREAMBLE[f"{CLASSES}/{_f}"].append('#import "AFP33Support.h"')
+PREAMBLE[MGR] += ['#import "AFP33Support.h"', '#import "AntForestExtModules.h"']
+PREAMBLE[f"{CLASSES}/AntForestExtModules.m"].append('#import <objc/message.h>')
+PREAMBLE[f"{CLASSES}/AntForestGoddessPanel.m"].append('#import "UIView+Toast.h"')
+
+# The old generator emitted three untyped file-scope statics for noteRpcSent.
+# The real method uses function-local typed statics, so these are stale.
+STALE_STATICS = re.compile(r"^static id _noteRpcSent_\w+ = nil;.*$")
+
+HEADER_FOR = {
+    MGR: "antforest/AntForestManager.h",
+    **{f"{CLASSES}/{n}.m": f"{CLASSES}/{n}.h" for n in (
+        "AntForestExtModules", "AntForestHomePanel", "AntForestTaskListPanel",
+        "AntForestGoddessPanel", "AntForestGoddessSettingsPanel")},
+}
+
+
+def decl_selector(line):
+    """Like selector_of(), but accepts a header declaration ending in ';'."""
+    m = re.match(r"^\s*([-+])\s*\([^)]*\)\s*(.*?)\s*[;{]", line)
+    if not m:
+        return None
+    sign, rest = m.group(1), m.group(2)
+    parts = re.findall(r"([A-Za-z_][A-Za-z0-9_]*)\s*:\s*\([^)]*\)", rest)
+    if parts:
+        return sign, ":".join(parts) + ":"
+    m2 = re.match(r"\s*([A-Za-z_][A-Za-z0-9_]*)", rest)
+    return sign, (m2.group(1) if m2 else rest.strip())
+
+
+def declaration_of(body):
+    first = body.splitlines()[0].strip()
+    return first.rstrip("{ ").rstrip() + ";"
+
+
+def ensure_preamble(rel, lines):
+    changed = False
+    for imp in PREAMBLE.get(rel, []):
+        if any(imp in l for l in lines):
+            continue
+        pos = max((i for i, l in enumerate(lines) if l.startswith("#import")), default=-1)
+        lines.insert(pos + 1, imp + "\n")
+        changed = True
+    return changed
+
+
+def strip_stale_statics(lines):
+    kept = [l for l in lines if not STALE_STATICS.match(l.rstrip("\n"))]
+    return kept, len(kept) != len(lines)
+
+
+def sync_header(rel, signature_changes, check=False):
+    """Mirror changed signatures into the generated header."""
+    hp = HEADER_FOR.get(rel)
+    if not hp or not signature_changes:
+        return 0
+    path = REBUILD / hp
+    if not path.exists():
+        return 0
+    lines = path.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+    count = 0
+    for key, new_decl in signature_changes.items():
+        sign, sel = key
+        for i, line in enumerate(lines):
+            if decl_selector(line) == (sign, sel) and line.strip() != new_decl:
+                if not check:
+                    lines[i] = new_decl + "\n"
+                count += 1
+                print(f"  header      {hp}: {sign}{sel} -> {new_decl}")
+                break
+    if count and not check:
+        path.write_text("".join(lines), encoding="utf-8")
+    return count
+
+
+def apply_file(rel, entries, check=False):
+    p = REBUILD / rel
+    lines = p.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
+    changed_preamble = ensure_preamble(rel, lines)
+    lines, changed_statics = strip_stale_statics(lines)
+
+    jobs, appends = [], []
+    for (sign, sel), key in entries:
+        body = BODIES[key]
+        hit = None
+        for i, line in enumerate(lines):
+            if selector_of(line) == (sign, sel):
+                hit = i
+                break
+        if hit is None:
+            if body is None:
+                print(f"  skip (already deleted)   {rel} {sign}{sel}")
+                continue
+            # A brand-new '+' method: append before the implementation's @end.
+            appends.append((sign, sel, key, body))
+            continue
+        end = method_span(lines, hit)
+        old = "".join(lines[hit:end + 1])
+        if "AFP33 M" in old:
+            print(f"  skip (already translated) {rel} {sign}{sel}")
+            continue
+        jobs.append((hit, end, sign, sel, key, body))
+
+    signature_changes = {}
+    for hit, end, sign, sel, key, body in jobs:
+        if body is not None:
+            signature_changes[(sign, sel)] = declaration_of(body)
+    if not check:
+        sync_header(rel, signature_changes, check=False)
+    else:
+        sync_header(rel, signature_changes, check=True)
+
+    for hit, end, sign, sel, key, body in sorted(jobs, key=lambda x: -x[0]):
+        replacement = "\n" if body is None else body + "\n"
+        if not check:
+            lines[hit:end + 1] = [replacement]
+        print(f"  {'deleted  ' if body is None else 'translated'} {rel} {sign}{sel}")
+
+    for sign, sel, key, body in appends:
+        if not check:
+            at = max(i for i, l in enumerate(lines) if l.strip() == "@end")
+            lines[at:at] = ["\n", body, "\n"]
+        print(f"  added     {rel} {sign}{sel}")
+
+    if not check and (jobs or appends or changed_preamble or changed_statics):
+        p.write_text("".join(lines), encoding="utf-8")
+    if changed_preamble:
+        print(f"  imports   {rel}: +{len(PREAMBLE.get(rel, []))}")
+    if changed_statics:
+        print(f"  cleanup   {rel}: removed stale _noteRpcSent_* statics")
+    return len(jobs) + len(appends)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    by_file = defaultdict(list)
+    for (rel, sign, sel), body in BODIES.items():
+        by_file[rel].append(((sign, sel), (rel, sign, sel)))
+    total = 0
+    for rel in sorted(by_file):
+        print(f"=== {rel} ({len(by_file[rel])} entries)")
+        if a.check and not (REBUILD / rel).exists():
+            raise RuntimeError(f"missing target {rel}")
+        total += apply_file(rel, by_file[rel], check=a.check)
+    print(f"{'would change' if a.check else 'changed'}: {total} method blocks; "
+          f"BODIES={len(BODIES)}")
+
+
+if __name__ == "__main__":
+    main()

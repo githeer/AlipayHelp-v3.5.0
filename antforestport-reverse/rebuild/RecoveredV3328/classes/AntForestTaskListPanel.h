@@ -11,10 +11,10 @@
 - (void)viewDidLoad;
 - (id)close;
 - (NSInteger)numberOfSectionsInTableView:(id)a0;
-- (id)tableView:(id)a0 titleForHeaderInSection:(id)a1;
-- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1;
-- (id)badgeColorForLevel:(id)a0;
-- (id)badgeTextForLevel:(id)a0;
+- (id)tableView:(id)a0 titleForHeaderInSection:(NSInteger)a1;
+- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(NSInteger)a1;
+- (id)badgeColorForLevel:(NSInteger)a0;
+- (id)badgeTextForLevel:(NSInteger)a0;
 - (id)tableView:(id)a0 cellForRowAtIndexPath:(id)a1;
 - (id)toggleTask:(id)a0;
 - (id)tableView;

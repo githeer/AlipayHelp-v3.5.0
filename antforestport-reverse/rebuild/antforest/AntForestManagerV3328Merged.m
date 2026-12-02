@@ -10,6 +10,8 @@
 #import <objc/runtime.h>
 #import <objc/message.h>
 #import "Tool.h"
+#import "AFP33Support.h"
+#import "AntForestExtModules.h"
 
 @implementation AntForestManager
 
@@ -8587,9 +8589,6 @@ static id _collectManorChickenManurePot__sPotLastCollect = nil;  // TODO: 类型
 static id _collectManorChickenManurePot__sPotOnce = nil;  // TODO: 类型待确认
 static id _doFlushMessageQueue_url_ = nil;  // TODO: 类型待确认
 static id _handleManorResponse__lastLoggedSignKey = nil;  // TODO: 类型待确认
-static id _noteRpcSent_lastReport = nil;  // TODO: 类型待确认
-static id _noteRpcSent_windowCount = nil;  // TODO: 类型待确认
-static id _noteRpcSent_windowStart = nil;  // TODO: 类型待确认
 static id _probeAndRestoreBridges_sIsProbingBridges = nil;  // TODO: 类型待确认
 static id _queueAutoReviveForUser__lastLimitLoggedDate = nil;  // TODO: 类型待确认
 static dispatch_source_t _sBackgroundPulseTimer = nil;  // 来自 block_invoke 证据
@@ -8597,20 +8596,34 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 
 #pragma mark - L3-引用 | afpDescribeProbe_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpDescribeProbe_.c
-- (id)afpDescribeProbe:(id)a0 {
-    // L3 引用：80 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\afpDescribeProbe_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
-}
+
 
 #pragma mark - L3-引用 | afpFindValueForKey_inObject_depth_ | 0x621ac
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpFindValueForKey_inObject_depth_.c
 #pragma mark - L3-引用 | afpFindValueForKey_inObject_depth_ | 0x621ac
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpFindValueForKey_inObject_depth_.c
 - (id)afpFindValueForKey:(id)a0 inObject:(id)a1 depth:(int)a2 {
-    // L3 引用：151 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\afpFindValueForKey_inObject_depth_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager afpFindValueForKey:inObject:depth:] | evidence: .../afpFindValueForKey_inObject_depth_.c
+    // 原文: depth>3 或对象为空返回 nil；字典先直取 key，未命中则遍历 allKeys 递归；
+    //       数组逐元素递归；命中即返回（短路）。
+    if (a2 > 3 || !a1) return nil;
+    if ([a1 isKindOfClass:[NSDictionary class]]) {
+        NSDictionary *d = (NSDictionary *)a1;
+        id hit = d[a0];
+        if (hit) return hit;
+        for (id k in [d allKeys]) {
+            id found = [self afpFindValueForKey:a0 inObject:d[k] depth:a2 + 1];
+            if (found) return found;
+        }
+        return nil;
+    }
+    if ([a1 isKindOfClass:[NSArray class]]) {
+        for (id item in (NSArray *)a1) {
+            id found = [self afpFindValueForKey:a0 inObject:item depth:a2 + 1];
+            if (found) return found;
+        }
+    }
+    return nil;
 }
 
 #pragma mark - L2-结构 | afpOrchardTaobaoData_ | 0x62700
@@ -8618,83 +8631,61 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | afpOrchardTaobaoData_ | 0x62700
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpOrchardTaobaoData_.c
 - (id)afpOrchardTaobaoData:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // ID AntForestManager::afpOrchardTaobaoData_(ID self,SEL param_2,ID param_3)
-    // {
-    //   undefined8 uVar1;
-    //   ulong uVar2;
-    //   ID IVar3;
-    //   undefined8 uVar4;
-    //   ID local_88;
-    //   ID local_58;
-    //   ID local_18;
-    //   uVar1 = _objc_opt_class(PTR__OBJC_CLASS___NSDictionary_00141748);
-    //   uVar2 = _objc_opt_isKindOfClass(param_3,uVar1);
-    //   if ((uVar2 & 1) == 0) {
-    //     local_18 = 0;
-    //   }
-    //   else {
-    //     IVar3 = afpFindValueForKey_inObject_depth_(self,0x12ca78,param_3,0);
-    //     uVar1 = _objc_opt_class(PTR__OBJC_CLASS___NSDictionary_00141748);
-    //     uVar2 = _objc_opt_isKindOfClass(IVar3,uVar1);
-    //     if ((uVar2 & 1) == 0) {
-    //       uVar1 = _objc_opt_class(PTR__OBJC_CLASS___NSString_001416d0);
-    //       uVar2 = _objc_opt_isKindOfClass(IVar3,uVar1);
-    //       if ((uVar2 & 1) != 0) {
-    //         IVar3 = objc_stub::dataUsingEncoding_(IVar3,4);
-    //         if (IVar3 == 0) {
-    //           local_88 = 0;
-    //         }
-    //         else {
-    //           local_88 = NSJSONSerialization::JSONObjectWithData_options_error_
-    //                                ((ID)PTR__OBJC_CLASS___NSJSONSerialization_001418c8,IVar3,0,0);
-    //           local_58 = local_88;
-    //         }
-    //         uVar1 = (*(code *)PTR__objc_retain_00124190)(local_88);
-    //         if (IVar3 != 0) {
-    //           (*(code *)PTR__objc_release_00124188)(local_58);
-    //         }
-    //         uVar4 = _objc_opt_class(PTR__OBJC_CLASS___NSDictionary_00141748);
-    //         uVar2 = _objc_opt_isKindOfClass(uVar1,uVar4);
-    //         if ((uVar2 & 1) != 0) {
-    //           IVar3 = (*(code *)PTR__objc_retain_00124190)(uVar1);
-    //           return IVar3;
-    //         }
-    //       }
-    //       local_18 = 0;
-    //     }
-    //     else {
-    //       local_18 = (*(code *)PTR__objc_retain_00124190)(IVar3);
-    //     }
-    //   }
-    //   return local_18;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpOrchardTaobaoData_.c）
+    // AFP33 M | -[AntForestManager afpOrchardTaobaoData:] | evidence: .../afpOrchardTaobaoData_.c
+    // 原文: 递归找 'taobaoData'；字典直接返回，字符串按 UTF-8 -> NSJSONSerialization 再试字典。
+    if (![a0 isKindOfClass:[NSDictionary class]]) return nil;
+    id v = [self afpFindValueForKey:@"taobaoData" inObject:a0 depth:0];
+    if ([v isKindOfClass:[NSDictionary class]]) return v;
+    if ([v isKindOfClass:[NSString class]]) {
+        NSData *data = [(NSString *)v dataUsingEncoding:NSUTF8StringEncoding];
+        if (data) {
+            id obj = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
+            if ([obj isKindOfClass:[NSDictionary class]]) return obj;
+        }
+    }
+    return nil;
 }
 
 #pragma mark - L3-引用 | afpPickWuaFromProbe_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpPickWuaFromProbe_.c
 #pragma mark - L3-引用 | afpPickWuaFromProbe_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpPickWuaFromProbe_.c
-- (id)afpPickWuaFromProbe:(id)a0 {
-    // L3 引用：108 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\afpPickWuaFromProbe_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
-}
+
 
 #pragma mark - L3-引用 | afpProbeWuaFromNativeClasses | 0x64f6c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpProbeWuaFromNativeClasses.c
 #pragma mark - L3-引用 | afpProbeWuaFromNativeClasses | 0x64f6c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\afpProbeWuaFromNativeClasses.c
 - (id)afpProbeWuaFromNativeClasses {
-    // L3 引用：215 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\afpProbeWuaFromNativeClasses.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager afpProbeWuaFromNativeClasses] | evidence: .../afpProbeWuaFromNativeClasses.c
+    // 类名表 0x1393d0、SEL 表 0x1393e8、工厂 SEL 表 0x139400 均由 __objc_arrayobj 精确还原。
+    // 原文: 先对类对象直接调用 6 个 wua getter；未命中则通过 sharedInstance/shared/
+    //       defaultManager 取实例再调用同一组 getter；NSString 且长度 >=16 即返回。
+    for (NSString *className in AFP33WuaClassNames()) {
+        Class cls = NSClassFromString(className);
+        if (!cls) continue;
+        for (NSString *selName in AFP33WuaSelectors()) {
+            SEL sel = NSSelectorFromString(selName);
+            if (![cls respondsToSelector:sel]) continue;
+            id value = ((id (*)(id, SEL))objc_msgSend)(cls, sel);
+            if ([value isKindOfClass:[NSString class]] && [(NSString *)value length] >= 16)
+                return value;
+        }
+        for (NSString *factoryName in AFP33WuaFactorySelectors()) {
+            SEL fsel = NSSelectorFromString(factoryName);
+            if (![cls respondsToSelector:fsel]) continue;
+            id instance = ((id (*)(id, SEL))objc_msgSend)(cls, fsel);
+            if (!instance) continue;
+            for (NSString *selName in AFP33WuaSelectors()) {
+                SEL sel = NSSelectorFromString(selName);
+                if (![instance respondsToSelector:sel]) continue;
+                id value = ((id (*)(id, SEL))objc_msgSend)(instance, sel);
+                if ([value isKindOfClass:[NSString class]] && [(NSString *)value length] >= 16)
+                    return value;
+            }
+        }
+    }
+    return nil;
 }
 
 #pragma mark - L1-精确 | aiFishBridge | 0xd5d84
@@ -8742,30 +8733,17 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | doAwardCenter | 0x66070
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\doAwardCenter.c
 - (id)doAwardCenter {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // void AntForestManager::doAwardCenter(ID self,SEL param_2)
-    // {
-    //   bool bVar1;
-    //   ID IVar2;
-    //   double extraout_d0;
-    //   bVar1 = enableAutoFarmTasks(self);
-    //   if ((bVar1 & 1) != 0) {
-    //     IVar2 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //     NSDate::timeIntervalSince1970(IVar2);
-    //     (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     if (300.0 <= extraout_d0 - _doAwardCenter_lastAwardTime) {
-    //       _doAwardCenter_lastAwardTime = extraout_d0;
-    //       IVar2 = (*(code *)PTR__objc_retain_00124190)(&::cf__);
-    //       executeFarmScriptOnWebView_(self,IVar2);
-    //     }
-    //   }
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\doAwardCenter.c）
+    // AFP33 M | -[AntForestManager doAwardCenter] | evidence: .../doAwardCenter.c
+    // 原文: enableAutoFarmTasks && (now - _doAwardCenter_lastAwardTime) >= 300.0
+    //       -> 更新时间戳; executeFarmScriptOnWebView:(0x12d278 的 JS 常量)。
+    if (![self enableAutoFarmTasks]) return nil;
+    static NSTimeInterval lastAwardTime = 0;
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (now - lastAwardTime >= 300.0) {
+        lastAwardTime = now;
+        [self executeFarmScriptOnWebView:@"(function(){try{if(window.__afpAwardRun)return;window.__afpAwardRun=1;var B=window.AlipayJSBridge;if(!B||!B.call)return;var H={'source':'chInfo_ch_appcenter__chsub_9patch','ags-source':'chInfo_ch_appcenter__chsub_9patch'};B.call('rpc',{operationType:'alipay.antfarm.award.queryListV2',requestData:[{tabList:['MEDIA'],pageSize:20}],headers:H,getResponse:true},function(r){try{var j=(r&&(r.response||r.data||r))||{};var L=j.awardTemplateList||(j.data&&j.data.awardTemplateList)||[];if(!L.length){console.log('[AFX] 无可领奖励');return}var i=0;function next(){if(i>=L.length)return;var a=L[i++];var id=a.awardTemplateId||a.templateId;if(!id){next();return}B.call('rpc',{operationType:'alipay.antfarm.award.obtainAward',requestData:[{awardTemplateId:id}],headers:H,getResponse:true},function(r2){console.log('[AFX] obtainAward',id,JSON.stringify(r2));setTimeout(next,800)});}next();}catch(e){}});}catch(e){}})()"];
+    }
+    return nil;
 }
 
 #pragma mark - L3-引用 | doManorFarmTaskWithBizKey_ | 0x94370
@@ -8773,66 +8751,26 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | doOrchardChangeSeed | 0x65944
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\doOrchardChangeSeed.c
 - (id)doOrchardChangeSeed {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Restarted to delay deadcode elimination for space: ram */
-    // void AntForestManager::doOrchardChangeSeed(ID self,SEL param_2)
-    // {
-    //   undefined *self;
-    //   bool bVar1;
-    //   ID IVar2;
-    //   ID IVar3;
-    //   ID IVar4;
-    //   double extraout_d0;
-    //   ID local_98;
-    //   ID local_48;
-    //   bVar1 = enableAutoFarmTasks(self);
-    //   if ((bVar1 & 1) != 0) {
-    //     IVar2 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //     NSDate::timeIntervalSince1970(IVar2);
-    //     (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     if (120.0 <= extraout_d0 - _doOrchardChangeSeed_lastSeedTime) {
-    //       _doOrchardChangeSeed_lastSeedTime = extraout_d0;
-    //       IVar2 = farmBridge(self);
-    //       if (IVar2 == 0) {
-    //         local_98 = jsBridge(self);
-    //         local_48 = local_98;
-    //       }
-    //       else {
-    //         local_98 = IVar2;
-    //       }
-    //       IVar3 = (*(code *)PTR__objc_retain_00124190)(local_98);
-    //       if (IVar2 == 0) {
-    //         (*(code *)PTR__objc_release_00124188)(local_48);
-    //       }
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       if (IVar3 == 0) {
-    //         IVar2 = (*(code *)PTR__objc_retain_00124190)(&::cf__);
-    //         executeFarmScriptOnWebView_(self,IVar2);
-    //         recordStage_(self,0x12d1f8);
-    //       }
-    //       else {
-    //         NSString::stringWithFormat_((ID)PTR__OBJC_CLASS___NSString_001416d0,&cf__ld);
-    //         self = PTR__OBJC_CLASS___NSString_001416d0;
-    //         IVar2 = getNumberRandom_((ID)PTR_AntForestManager_001416e8,0xf);
-    //         IVar4 = NSString::stringWithFormat_
-    //                           ((ID)self,&
-    //                                     cf____handlerName___rpc___data____operationType___com_alipay_antfarm_orchardSeedList___showError__false__showLoading__false__headers____source___chInfo_ch_appcenter__chsub_9patch___ags_source___chInfo_ch_appcenter__chsub_9patch____requestData_____from___SEED_LIST___page__0____getResponse__true___callbackId___rpc_______seedl___
-    //                           );
-    //         (*(code *)PTR__objc_release_00124188)(IVar2);
-    //         IVar2 = effectiveUrlForBridge_(self,IVar3);
-    //         safeFlushBridge_message_url_(self,IVar3,IVar4,IVar2);
-    //         (*(code *)PTR__objc_release_00124188)(IVar2);
-    //         recordStage_(self,0x12d1b8);
-    //       }
-    //     }
-    //   }
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\doOrchardChangeSeed.c）
+    // AFP33 M | -[AntForestManager doOrchardChangeSeed] | evidence: .../doOrchardChangeSeed.c
+    // 原文: 120s 节流；无 Bridge 走 JS 自动换种脚本并记 '果园扩展...'；
+    //       有 Bridge 则 ObjC 直发 orchardSeedList 并记 '已发起种子列表查询'。
+    if (![self enableAutoFarmTasks]) return nil;
+    static NSTimeInterval lastSeedTime = 0;
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (now - lastSeedTime < 120.0) return nil;
+    lastSeedTime = now;
+    id bridge = [self farmBridge] ?: [self jsBridge];
+    if (!bridge) {
+        [self executeFarmScriptOnWebView:@"(function(){try{if(window.__afpSeedRun)return;window.__afpSeedRun=1;var B=window.AlipayJSBridge;if(!B||!B.call)return;var H={'source':'chInfo_ch_appcenter__chsub_9patch','ags-source':'chInfo_ch_appcenter__chsub_9patch'};B.call('rpc',{operationType:'com.alipay.antfarm.orchardSeedList',requestData:[{from:'SEED_LIST',page:0}],headers:H,getResponse:true},function(r){try{var j=(r&&(r.response||r.data||r))||{};var L=j.seedList||(j.data&&j.data.seedList)||[];if(!L.length){console.log('[AFX] seedList 空');return}var cur=j.currentSeedCode||(j.data&&j.data.currentSeedCode);var best=null;for(var i=0;i<L.length;i++){var s=L[i];if(!s||!s.seedCode||s.seedCode===cur)continue;if(s.goodsStatus!==undefined&&s.goodsStatus===0)continue;var lv=s.level||s.seedLevel||0;if(lv<1)continue;if(!best||lv>best.lv)best={c:s.seedCode,lv:lv}}if(!best){console.log('[AFX] 无可换种子');return}B.call('rpc',{operationType:'com.alipay.antfarm.orchardSelectSeed',requestData:[{supplyUpgrade:false,seedCode:best.c}],headers:H,getResponse:true},function(r2){console.log('[AFX] selectSeed ->',best.c,JSON.stringify(r2))});}catch(e){console.log('[AFX] err',e)}});}catch(e){}})()"];
+        [self recordStage:@"果园扩展：已发起种子列表查询（自动换种）"];
+        return nil;
+    }
+    NSString *ts = [NSString stringWithFormat:@"%ld", (long)(now * 1000.0)];
+    NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSeedList\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"from\":\"SEED_LIST\",\"page\":0}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_seedl\"}]", ts,
+                     [AntForestManager getNumberRandom:15]];
+    [self safeFlushBridge:bridge message:msg url:[self effectiveUrlForBridge:bridge]];
+    [self recordStage:@"果园：已发起种子列表查询（ObjC 直发）"];
+    return nil;
 }
 
 #pragma mark - L2-结构 | doTreasureBox | 0x65f80
@@ -8840,30 +8778,16 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | doTreasureBox | 0x65f80
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\doTreasureBox.c
 - (id)doTreasureBox {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // void AntForestManager::doTreasureBox(ID self,SEL param_2)
-    // {
-    //   bool bVar1;
-    //   ID IVar2;
-    //   double extraout_d0;
-    //   bVar1 = enableAutoFarmTasks(self);
-    //   if ((bVar1 & 1) != 0) {
-    //     IVar2 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //     NSDate::timeIntervalSince1970(IVar2);
-    //     (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     if (180.0 <= extraout_d0 - _doTreasureBox_lastBoxTime) {
-    //       _doTreasureBox_lastBoxTime = extraout_d0;
-    //       IVar2 = (*(code *)PTR__objc_retain_00124190)(&::cf__);
-    //       executeFarmScriptOnWebView_(self,IVar2);
-    //     }
-    //   }
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\doTreasureBox.c）
+    // AFP33 M | -[AntForestManager doTreasureBox] | evidence: .../doTreasureBox.c
+    // 原文: 与 doAwardCenter 同构，节流 180.0 秒，JS 常量 @0x12d258。
+    if (![self enableAutoFarmTasks]) return nil;
+    static NSTimeInterval lastBoxTime = 0;
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (now - lastBoxTime >= 180.0) {
+        lastBoxTime = now;
+        [self executeFarmScriptOnWebView:@"(function(){try{if(window.__afpBoxRun)return;window.__afpBoxRun=1;var B=window.AlipayJSBridge;if(!B||!B.call)return;var H={'source':'chInfo_ch_appcenter__chsub_9patch','ags-source':'chInfo_ch_appcenter__chsub_9patch'};B.call('rpc',{operationType:'alipay.antfarm.point.queryTreasureBox',requestData:[{}],headers:H,getResponse:true},function(r){try{var j=(r&&(r.response||r.data||r))||{};var cd=j.countdownSeconds||(j.data&&j.data.countdownSeconds)||0;if(cd>0){console.log('[AFX] 宝箱冷却',cd);return}B.call('rpc',{operationType:'alipay.antfarm.point.openTreasureBox',requestData:[{}],headers:H,getResponse:true},function(r2){console.log('[AFX] openBox ->',JSON.stringify(r2))});}catch(e){}});}catch(e){}})()"];
+    }
+    return nil;
 }
 
 #pragma mark - L3-引用 | dumpLogSnapshot_ | 0xaf624
@@ -8871,9 +8795,54 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L3-引用 | dumpLogSnapshot_ | 0xaf624
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\dumpLogSnapshot_.c
 - (BOOL)dumpLogSnapshot:(id)a0 {
-    // L3 引用：223 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\dumpLogSnapshot_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager dumpLogSnapshot:] | evidence: .../dumpLogSnapshot_.c
+    // 原文: 空数组直接 YES；写头部 4 行 + 每条记录一行；候选目录为固定路径、
+    //       Documents/AntForestPort、NSTemporaryDirectory()/AntForestPort；
+    //       每个目录写 latest + 时间戳文件，按 compare: 排序后仅保留 5 个历史文件。
+    NSArray *logs = (NSArray *)a0;
+    if (logs.count == 0) return YES;
+    NSMutableString *text = [NSMutableString string];
+    [text appendString:@"# AntForestPort 日志（自动导出）\n"];
+    [text appendFormat:@"# 更新时间：%@\n", getCurrentDateTimeString()];
+    [text appendFormat:@"# 记录数：%lu\n", (unsigned long)logs.count];
+    [text appendString:@"# ------------------------------------------------------------\n"];
+    for (id line in logs) [text appendFormat:@"%@\n", line];
+
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSMutableArray *dirs = [NSMutableArray arrayWithObject:@"/var/mobile/Documents/AntForestPort"];
+    NSString *doc = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory,
+                        NSUserDomainMask, YES) firstObject];
+    if (doc.length) [dirs addObject:[doc stringByAppendingPathComponent:@"AntForestPort"]];
+    [dirs addObject:[NSTemporaryDirectory() stringByAppendingPathComponent:@"AntForestPort"]];
+
+    NSDateFormatter *f = [[NSDateFormatter alloc] init];
+    [f setDateFormat:@"yyyyMMdd_HHmmss"];
+    NSString *stamp = [f stringFromDate:[NSDate date]];
+    for (NSString *dir in dirs) {
+        if (dir.length == 0) continue;
+        if (![fm fileExistsAtPath:dir]) {
+            [fm createDirectoryAtPath:dir withIntermediateDirectories:YES
+                           attributes:nil error:NULL];
+        }
+        NSString *latest = [dir stringByAppendingPathComponent:@"afp_log_latest.txt"];
+        if (![text writeToFile:latest atomically:YES encoding:NSUTF8StringEncoding error:NULL])
+            continue;
+        NSString *named = [NSString stringWithFormat:@"afp_log_%@.txt", stamp];
+        [text writeToFile:[dir stringByAppendingPathComponent:named]
+               atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+        NSMutableArray *old = [NSMutableArray array];
+        for (NSString *name in [fm contentsOfDirectoryAtPath:dir error:NULL] ?: @[]) {
+            if ([name hasPrefix:@"afp_log_"] && ![name isEqualToString:@"afp_log_latest.txt"]) [old addObject:name];
+        }
+        [old sortUsingSelector:@selector(compare:)];
+        while (old.count > 5) {
+            [fm removeItemAtPath:[dir stringByAppendingPathComponent:[old firstObject]]
+                           error:NULL];
+            [old removeObjectAtIndex:0];
+        }
+        return YES;
+    }
+    return NO;
 }
 
 #pragma mark - L2-结构 | dumpLogToFixedPath | 0xaf520
@@ -9109,21 +9078,13 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\enterManorFarm.c
 #pragma mark - L3-引用 | extractNameFromDictionary_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\extractNameFromDictionary_.c
-- (id)extractNameFromDictionary:(id)a0 {
-    // L3 引用：130 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\extractNameFromDictionary_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
-}
+
 
 #pragma mark - L3-引用 | extractUserIdFromDictionary_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\extractUserIdFromDictionary_.c
 #pragma mark - L3-引用 | extractUserIdFromDictionary_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\extractUserIdFromDictionary_.c
-- (id)extractUserIdFromDictionary:(id)a0 {
-    // L3 引用：139 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\extractUserIdFromDictionary_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
-}
+
 
 #pragma mark - L1-精确 | failedTimes | 0xd6758
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\failedTimes.c
@@ -9168,9 +9129,83 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L3-引用 | handleOrchardManureIndexResponse_ | 0x6296c
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\handleOrchardManureIndexResponse_.c
 - (id)handleOrchardManureIndexResponse:(id)a0 {
-    // L3 引用：308 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\handleOrchardManureIndexResponse_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager handleOrchardManureIndexResponse:] | evidence: .../handleOrchardManureIndexResponse_.c
+    // 原文: 清 indexSentAt；resultCode !=100 记录拒绝；无 taobaoData 跳过；
+    //       合并 gameInfo/accountInfo/plantInfo/seedStage 后校验剩余次数和快乐值；
+    //       wua 三级兜底 null -> native -> nowua，按当日 tried 串去重，最后发 orchardSpreadManure。
+    _manorManureIndexSentAt = 0.0;
+    NSDictionary *resp = (NSDictionary *)a0;
+    NSString *code = [NSString stringWithFormat:@"%@", resp[@"resultCode"]];
+    if (![code isEqualToString:@"100"]) {
+        NSString *desc = [NSString stringWithFormat:@"%@", resp[@"resultDesc"]];
+        [self recordStage:[NSString stringWithFormat:@"芭芭农场：施肥前置查询被拒 code=%@ desc=%@",
+                           code.length ? code : @"(空)", desc.length ? desc : @"(空)"]];
+        return nil;
+    }
+    NSDictionary *data = [self afpOrchardTaobaoData:resp];
+    if (!data) { [self recordStage:@"芭芭农场：施肥前置查询回执里没有 taobaoData，跳过施肥"]; return nil; }
+
+    NSMutableDictionary *info = [NSMutableDictionary dictionaryWithDictionary:data];
+    for (NSString *section in @[@"gameInfo", @"accountInfo", @"plantInfo", @"seedStage"]) {
+        id sub = data[section];
+        if ([sub isKindOfClass:[NSDictionary class]]) [info addEntriesFromDictionary:sub];
+    }
+    id hp = info[@"happyPoint"] ?: @"0";
+    long long happy = [hp respondsToSelector:@selector(longLongValue)] ? [hp longLongValue] : 0;
+    id costObj = info[@"wateringCost"];
+    long long cost = [costObj respondsToSelector:@selector(longLongValue)] ? [costObj longLongValue] : 0;
+    id leftObj = info[@"wateringLeftTimes"];
+    long long left = [leftObj respondsToSelector:@selector(longLongValue)] ? [leftObj longLongValue] : 0;
+    id totalObj = data[@"totalValue"];
+    long long total = [totalObj respondsToSelector:@selector(longLongValue)] ? [totalObj longLongValue] : 0;
+    _manorManureOldTotal = total;
+    [self recordStage:[NSString stringWithFormat:@"芭芭农场：施肥前置 快乐值=%ld 单次消耗=%ld 剩余次数=%ld 当前进度=%ld",
+                       (long)happy, (long)cost, (long)left, (long)total]];
+    if (left < 1) { [self recordStage:@"芭芭农场：剩余浇水次数为 0，今日不施肥"]; return nil; }
+    if (cost > 0 && happy < cost) {
+        [self recordStage:[NSString stringWithFormat:@"芭芭农场：快乐值 %ld 不够一次施肥（消耗 %ld），今日不施肥", (long)happy, (long)cost]];
+        return nil;
+    }
+
+    NSString *today = getCurrentDateString();
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+    NSString *triedKey = [NSString stringWithFormat:@"orchardManureTried_%@", today];
+    NSString *tried = [ud stringForKey:triedKey] ?: @"";
+    NSString *wua = nil, *tag = nil;
+    if (![tried containsString:@"null,"]) {
+        wua = @"null";
+        tag = @"null,";
+        [self recordStage:@"wua=\"null\"（安卓同款，farm.log 实证可过）"];
+    } else {
+        NSString *native = [self afpProbeWuaFromNativeClasses];
+        if (native.length && ![tried containsString:@"native,"]) {
+            [self recordStage:[NSString stringWithFormat:@"Native 类 wua（%lu 字符）",
+                               (unsigned long)native.length]];
+            wua = native;
+            tag = @"native,";
+        } else if (![tried containsString:@"nowua,"]) {
+            wua = nil;
+            tag = @"nowua,";
+            [self recordStage:@"useWua=false（第三级兜底）"];
+        } else {
+            [self recordStage:@"芭芭农场：施肥三条路径今日均已试过，等明天重置（看上面的回执定位哪一级能用）"];
+            return nil;
+        }
+    }
+
+    id bridge = [self farmBridge];
+    if (!bridge) return nil;
+    NSString *url = [self effectiveUrlForSceneCode:@"ORCHARD"] ?: [self effectiveUrlForBridge:bridge];
+    NSString *ts = [NSString stringWithFormat:@"%ld",
+                    (long)([[NSDate date] timeIntervalSince1970] * 1000.0)];
+    NSString *requestData = wua ? [NSString stringWithFormat:@"[{\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"useWua\":true,\"version\":\"0.1.2411251623.29\",\"wua\":\"%@\"}]", wua] : @"[{\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"useWua\":false,\"version\":\"0.1.2411251623.29\"}]";
+    NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSpreadManure\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"ch_appcenter__chsub_9patch\",\"ags-source\":\"ch_appcenter__chsub_9patch\"},\"requestData\":%@,\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_omanure\"}]", requestData, ts,
+                     [AntForestManager getNumberRandom:15]];
+    [ud setObject:[tried stringByAppendingString:tag] forKey:triedKey];
+    [self safeFlushBridge:bridge message:msg url:url];
+    _manorManureSpreadSentAt = [[NSDate date] timeIntervalSince1970];
+    [self recordStage:[NSString stringWithFormat:@"芭芭农场：已发送施肥（%@）", tag]];
+    return nil;
 }
 
 #pragma mark - L3-引用 | handleOrchardManureSpreadResponse_ | 0x63e88
@@ -9178,9 +9213,36 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L3-引用 | handleOrchardManureSpreadResponse_ | 0x63e88
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\handleOrchardManureSpreadResponse_.c
 - (id)handleOrchardManureSpreadResponse:(id)a0 {
-    // L3 引用：120 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\handleOrchardManureSpreadResponse_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager handleOrchardManureSpreadResponse:] | evidence: .../handleOrchardManureSpreadResponse_.c
+    // 原文: 清 spreadSentAt；resultCode != 100 记录拒绝原因；否则从 taobaoData 取
+    //       stageText / totalValue，算与 manorManureOldTotal 的增量；增量 <=1 时写今日完成日期。
+    _manorManureSpreadSentAt = 0.0;
+    NSDictionary *resp = (NSDictionary *)a0;
+    NSString *code = [NSString stringWithFormat:@"%@", resp[@"resultCode"]];
+    NSString *desc = [NSString stringWithFormat:@"%@", resp[@"resultDesc"]];
+    if (![code isEqualToString:@"100"]) {
+        [self recordStage:[NSString stringWithFormat:@"芭芭农场：施肥被服务端拒绝 code=%@ desc=%@（本轮换下一级 wua 重试）",
+                           code.length ? code : @"(空)", desc.length ? desc : @"(空)"]];
+        return nil;
+    }
+    NSDictionary *data = [self afpOrchardTaobaoData:resp];
+    NSString *stage = [data[@"stageText"] isKindOfClass:[NSString class]] ? data[@"stageText"] : @"(无阶段文案)";
+    id totalObj = data[@"totalValue"];
+    long long total = [totalObj respondsToSelector:@selector(longLongValue)]
+                      ? [totalObj longLongValue] : -1;
+    long long old = [self manorManureOldTotal];
+    long long delta = (total >= 0 && old >= 1) ? total - old : -1;
+    if (delta >= 0) {
+        NSString *deltaText = [NSString stringWithFormat:@"%ld", (long)delta];
+        [self recordStage:[NSString stringWithFormat:@"芭芭农场：施肥成功 %@（进度 %ld → %ld，增量 %@）", stage,
+                           (long)old, (long)total, deltaText]];
+        if (delta <= 1) {
+            [[NSUserDefaults standardUserDefaults] setObject:getCurrentDateString()
+                                                      forKey:@"orchardManureDoneDate"];
+            [self recordStage:@"芭芭农场：增量 ≤1（只加 0.01%），今日停止施肥"];
+        }
+    }
+    return nil;
 }
 
 #pragma mark - L3-引用 | handleWaterResponse_ | 0x4d204
@@ -9195,78 +9257,13 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\isManorResponse_.c
 #pragma mark - L3-引用 | isManorResponse_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\isManorResponse_.c
-- (BOOL)isManorResponse:(id)a0 {
-    // L3 引用：293 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\isManorResponse_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
-}
+
 
 #pragma mark - L2-结构 | isManorURL_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\isManorURL_.c
 #pragma mark - L2-结构 | isManorURL_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\isManorURL_.c
-- (BOOL)isManorURL:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // bool AntForestManager::isManorURL_(ID self,SEL param_2,ID param_3)
-    // {
-    //   ID IVar1;
-    //   ID self;
-    //   byte local_54;
-    //   byte local_11;
-    //   if (param_3 == 0) {
-    //     local_11 = 0;
-    //   }
-    //   else {
-    //     IVar1 = objc_stub::absoluteString(param_3);
-    //     self = objc_stub::lowercaseString(IVar1);
-    //     (*(code *)PTR__objc_release_00124188)(IVar1);
-    //     IVar1 = objc_stub::containsString_(self,&cf_180020010001247580);
-    //     if (((IVar1 & 1) == 0) &&
-    //        (IVar1 = objc_stub::containsString_(self,&cf_home_html), (IVar1 & 1) == 0)) {
-    //       IVar1 = objc_stub::containsString_(self,&cf_180020010001263018);
-    //       if (((((IVar1 & 1) == 0) &&
-    //            (IVar1 = objc_stub::containsString_(self,&cf_68687599), (IVar1 & 1) == 0)) &&
-    //           (IVar1 = objc_stub::containsString_(self,&cf_babafarm), (IVar1 & 1) == 0)) &&
-    //          (IVar1 = objc_stub::containsString_(self,&cf_alipayfarm), (IVar1 & 1) == 0)) {
-    //         IVar1 = objc_stub::containsString_(self,&cf_2021003115672468);
-    //         if (((IVar1 & 1) == 0) &&
-    //            (IVar1 = objc_stub::containsString_(self,&cf_antocean), (IVar1 & 1) == 0)) {
-    //           IVar1 = objc_stub::containsString_(self,&cf_66666674);
-    //           local_54 = 1;
-    //           if ((IVar1 & 1) == 0) {
-    //             IVar1 = objc_stub::containsString_(self,&cf_2017090512380701);
-    //             local_54 = 1;
-    //             if ((IVar1 & 1) == 0) {
-    //               IVar1 = objc_stub::containsString_(self,&cf_antfarm);
-    //               local_54 = 1;
-    //               if ((IVar1 & 1) == 0) {
-    //                 IVar1 = objc_stub::containsString_(self,&cf_ant_farm);
-    //                 local_54 = (byte)IVar1;
-    //               }
-    //             }
-    //           }
-    //           local_11 = local_54 & 1;
-    //         }
-    //         else {
-    //           local_11 = 0;
-    //         }
-    //       }
-    //       else {
-    //         local_11 = 0;
-    //       }
-    //     }
-    //     else {
-    //       local_11 = 0;
-    //     }
-    //   }
-    //   return (uint)local_11;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\isManorURL_.c）
-}
+
 
 #pragma mark - L1-精确 | isScanRunning | 0xd66cc
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\isScanRunning.c
@@ -9377,9 +9374,46 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L3-引用 | learnSceneCodesFromResponse_fallback_ | 0x743b0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\learnSceneCodesFromResponse_fallback_.c
 - (id)learnSceneCodesFromResponse:(id)a0 fallback:(id)a1 {
-    // L3 引用：231 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\learnSceneCodesFromResponse_fallback_.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager learnSceneCodesFromResponse:fallback:] | evidence: .../learnSceneCodesFromResponse_fallback_.c
+    // 原文: response + fallback 两个字典做 <=600 节点的 BFS；每节点按 sceneCode /
+    //       iepSceneCode / taskSceneCode 取场景码（长度 >2），并入 NSUserDefaults 的
+    //       afpLearnedSceneCodes，新增时记录增量与累计。
+    NSMutableSet *learned = [NSMutableSet set];
+    NSMutableArray *queue = [NSMutableArray array];
+    if ([a0 isKindOfClass:[NSDictionary class]]) [queue addObject:a0];
+    if ([a1 isKindOfClass:[NSDictionary class]] && a1 != a0) [queue addObject:a1];
+    NSUInteger visited = 0;
+    while (queue.count && visited < 600) {
+        NSDictionary *node = [queue lastObject];
+        [queue removeLastObject];
+        visited += 1;
+        if (![node isKindOfClass:[NSDictionary class]]) continue;
+        id scene = node[@"sceneCode"] ?: node[@"iepSceneCode"] ?: node[@"taskSceneCode"];
+        if ([scene isKindOfClass:[NSString class]] && [(NSString *)scene length] > 2)
+            [learned addObject:scene];
+        for (id value in [node allValues]) {
+            if ([value isKindOfClass:[NSDictionary class]]) {
+                [queue addObject:value];
+            } else if ([value isKindOfClass:[NSArray class]]) {
+                for (id item in (NSArray *)value) {
+                    if ([item isKindOfClass:[NSDictionary class]]) [queue addObject:item];
+                }
+            }
+        }
+    }
+    if (learned.count == 0) return nil;
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+    NSArray *saved = [ud arrayForKey:@"afpLearnedSceneCodes"] ?: @[];
+    NSMutableSet *all = [NSMutableSet setWithArray:saved];
+    NSUInteger before = all.count;
+    [all unionSet:learned];
+    if (all.count > before) {
+        [ud setObject:[all allObjects] forKey:@"afpLearnedSceneCodes"];
+        [self recordStage:[NSString stringWithFormat:@"任务 · 学习场景 +%lu（累计 %lu）",
+                           (unsigned long)(all.count - before),
+                           (unsigned long)all.count]];
+    }
+    return nil;
 }
 
 #pragma mark - L1-精确 | logRecord | 0xd562c
@@ -9482,44 +9516,7 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\myUserId.c
 #pragma mark - L2-结构 | noteRpcSent | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\noteRpcSent.c
-- (id)noteRpcSent {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // void AntForestManager::noteRpcSent(ID self,SEL param_2)
-    // {
-    //   undefined8 uVar1;
-    //   ID IVar2;
-    //   ID IVar3;
-    //   double extraout_d0;
-    //   uVar1 = (*(code *)PTR__objc_retain_00124190)(self);
-    //   _objc_sync_enter();
-    //   IVar2 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //   NSDate::timeIntervalSince1970(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   if (_noteRpcSent_windowStart <= 0.0) {
-    //     _noteRpcSent_windowStart = extraout_d0;
-    //     _noteRpcSent_lastReport = extraout_d0;
-    //   }
-    //   _noteRpcSent_windowCount = _noteRpcSent_windowCount + 1;
-    //   _noteRpcSent_totalCount = _noteRpcSent_totalCount + 1;
-    //   if (300.0 <= extraout_d0 - _noteRpcSent_lastReport) {
-    //     IVar2 = sharedInstance((ID)PTR_AntForestManager_001416e8);
-    //     IVar3 = NSString::stringWithFormat_((ID)PTR__OBJC_CLASS___NSString_001416d0,&cf__);
-    //     recordStage_(IVar2,IVar3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     _noteRpcSent_windowCount = 0;
-    //     _noteRpcSent_windowStart = extraout_d0;
-    //     _noteRpcSent_lastReport = extraout_d0;
-    //   }
-    //   _objc_sync_exit(uVar1);
-    //   (*(code *)PTR__objc_release_00124188)(uVar1);
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\noteRpcSent.c）
-}
+
 
 #pragma mark - L2-结构 | notifyActiveH5PageToRefresh | 0x6b330
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\notifyActiveH5PageToRefresh.c
@@ -9562,62 +9559,25 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | renewBackgroundTaskIfNeeded | 0x510c8
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\renewBackgroundTaskIfNeeded.c
 - (id)renewBackgroundTaskIfNeeded {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // void AntForestManager::renewBackgroundTaskIfNeeded(ID self,SEL param_2)
-    // {
-    //   undefined *self;
-    //   ID IVar1;
-    //   ID IVar2;
-    //   double extraout_d0;
-    //   undefined *local_60;
-    //   undefined4 local_58;
-    //   undefined4 local_54;
-    //   code *local_50;
-    //   undefined *local_48;
-    //   undefined1 auStack_40 [8];
-    //   undefined1 auStack_38 [16];
-    //   ID local_28;
-    //   SEL local_20;
-    //   ID local_18;
-    //   local_20 = param_2;
-    //   local_18 = self;
-    //   local_28 = UIApplication::sharedApplication((ID)PTR__OBJC_CLASS___UIApplication_00141890);
-    //   IVar1 = UIApplication::applicationState(local_28);
-    //   if ((IVar1 == 2) &&
-    //      (((_sBgTaskActive & 1) == 0 ||
-    //       (objc_stub::backgroundTimeRemaining(local_28), extraout_d0 <= 30.0)))) {
-    //     if ((_sBgTaskActive & 1) != 0) {
-    //       objc_stub::endBackgroundTask_(local_28,_sBgTaskId);
-    //       _sBgTaskActive = 0;
-    //     }
-    //     _objc_initWeak(auStack_38,local_18);
-    //     IVar1 = local_28;
-    //     local_60 = PTR___NSConcreteStackBlock_00124210;
-    //     local_58 = 0xc2000000;
-    //     local_54 = 0;
-    //     local_50 = ___47__AntForestManager_renewBackgroundTaskIfNeeded__block_invoke;
-    //     local_48 = &___block_descriptor_40_e8_32w_e5_v8__0l;
-    //     _objc_copyWeak(auStack_40,auStack_38);
-    //     _sBgTaskId = objc_stub::beginBackgroundTaskWithExpirationHandler_(IVar1,&local_60);
-    //     IVar1 = local_18;
-    //     self = PTR__OBJC_CLASS___NSString_001416d0;
-    //     _sBgTaskActive = _sBgTaskId != *(ID *)PTR__UIBackgroundTaskInvalid_00124050;
-    //     if ((bool)_sBgTaskActive) {
-    //       objc_stub::backgroundTimeRemaining(local_28);
-    //       IVar2 = NSString::stringWithFormat_((ID)self,&cf_TSO_m_3ugbLzSiRYO);
-    //       objc_stub::recordStage_(IVar1);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     }
-    //     _objc_destroyWeak(auStack_40);
-    //     _objc_destroyWeak(auStack_38);
-    //   }
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\renewBackgroundTaskIfNeeded.c）
+    // AFP33 M | -[AntForestManager renewBackgroundTaskIfNeeded] | evidence: .../renewBackgroundTaskIfNeeded.c
+    // 原文: 仅 UIApplicationStateBackground；未激活或剩余 <=30s 时结束旧任务并重新申请，
+    //       expirationHandler 记录到期提示，成功后记录剩余秒数。
+    UIApplication *app = [UIApplication sharedApplication];
+    if (app.applicationState != UIApplicationStateBackground) return nil;
+    static UIBackgroundTaskIdentifier taskId = 0;
+    static BOOL active = NO;
+    if (!active || app.backgroundTimeRemaining <= 30.0) {
+        if (active) [app endBackgroundTask:taskId];
+        __weak AntForestManager *weakSelf = self;
+        taskId = [app beginBackgroundTaskWithExpirationHandler:^{
+            [weakSelf recordStage:@"后台保活：系统执行窗口到期，重新申请中"];
+        }];
+        active = (taskId != UIBackgroundTaskInvalid);
+        if (active) {
+            [self recordStage:[NSString stringWithFormat:@"后台保活：已申请执行窗口（剩余 %.0f 秒）", app.backgroundTimeRemaining]];
+        }
+    }
+    return nil;
 }
 
 #pragma mark - L2-结构 | reportClickTime | 0x592ac
@@ -9649,9 +9609,35 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L3-引用 | runExtraModuleQueries | 0x73cc4
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\runExtraModuleQueries.c
 - (id)runExtraModuleQueries {
-    // L3 引用：156 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\runExtraModuleQueries.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager runExtraModuleQueries] | evidence: .../runExtraModuleQueries.c
+    // 原文: 300s 节流 -> ExtModules.shared runAllRegisteredModules -> 按 0x139478 的
+    //       4 组 [operationType, requestData] 逐条以 0.8s 间隔排入主队列。
+    if (![self enableAutoFarmTasks]) return nil;
+    static NSTimeInterval lastExtraModule = 0;
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (now - lastExtraModule < 300.0) return nil;
+    lastExtraModule = now;
+    [[AntForestExtModules shared] runAllRegisteredModules];
+    id bridge = [self rewardTaskBridge] ?: [self jsBridge];
+    if (!bridge) return nil;
+    NSString *url = [self effectiveUrlForBridge:bridge];
+    NSUInteger scheduled = 0;
+    for (NSArray *row in (NSArray *)AFP33ExtraQueries()) {
+        if (row.count < 2) continue;
+        NSString *ts = [NSString stringWithFormat:@"%ld", (long)(now * 1000.0)];
+        NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"%@\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":%@,\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_s%lu\"}]", row[0], row[1], ts,
+                         [AntForestManager getNumberRandom:15], (unsigned long)scheduled];
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW,
+                       (int64_t)(0.8 * (double)scheduled * NSEC_PER_SEC)),
+                       dispatch_get_main_queue(), ^{
+            [self safeFlushBridge:bridge message:msg url:url];
+        });
+        scheduled += 1;
+    }
+    if (scheduled) {
+        [self recordStage:[NSString stringWithFormat:@"森林域 · 补充查询已排入 %lu 条", (unsigned long)scheduled]];
+    }
+    return nil;
 }
 
 #pragma mark - L2-结构 | runManorTasks | 0x95db8
@@ -9659,9 +9645,58 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L3-引用 | runOrchardDailyExtras | 0x611b0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\runOrchardDailyExtras.c
 - (id)runOrchardDailyExtras {
-    // L3 引用：148 行伪代码，需人工逐句翻译
-    // 完整伪代码见: capture\decompiled-arm64\objc-methods\AntForestManager\runOrchardDailyExtras.c
-    // TODO: 实现（建议先用 GR 对应模块确认 RPC 语义）
+    // AFP33 M | -[AntForestManager runOrchardDailyExtras] | evidence: .../runOrchardDailyExtras.c
+    // 原文: 按 orchardSignDate / orchardFertPacketDate / orchardDrawDate 三个每日键去重，
+    //       分别在 0s / 1.5s / 3.0s 发签到、肥料包、抽奖；4.5s 后触发施肥流程。
+    if (![self enableAutoFarmTasks]) return nil;
+    id bridge = [self farmBridge];
+    if (!bridge) return nil;
+    NSString *url = [self effectiveUrlForSceneCode:@"ORCHARD"] ?: [self effectiveUrlForBridge:bridge];
+    NSString *today = getCurrentDateString();
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+
+    if (![[ud stringForKey:@"orchardSignDate"] isEqualToString:today]) {
+        NSString *ts = [NSString stringWithFormat:@"%ld",
+                        (long)([[NSDate date] timeIntervalSince1970] * 1000.0)];
+        NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSign\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"signScene\":\"ANTFARM_ORCHARD_SIGN_V2\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_osign\"}]", ts,
+                         [AntForestManager getNumberRandom:15]];
+        [self safeFlushBridge:bridge message:msg url:url];
+        [ud setObject:today forKey:@"orchardSignDate"];
+        [self recordStage:@"芭芭农场：已发送签到（ORCHARD / ANTFARM_ORCHARD_SIGN_V2）"];
+    }
+    if (![[ud stringForKey:@"orchardFertPacketDate"] isEqualToString:today]) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)),
+                       dispatch_get_main_queue(), ^{
+            NSString *day = getCurrentDateString();
+            if ([[ud stringForKey:@"orchardFertPacketDate"] isEqualToString:day]) return;
+            NSString *ts = [NSString stringWithFormat:@"%ld",
+                            (long)([[NSDate date] timeIntervalSince1970] * 1000.0)];
+            NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antorchard.extraInfoSet\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"bizCode\":\"fertilizerPacket\",\"bizParam\":{\"action\":\"queryCollectFertilizerPacket\"},\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_fertpkg\"}]", ts,
+                             [AntForestManager getNumberRandom:15]];
+            [self safeFlushBridge:bridge message:msg url:url];
+            [ud setObject:day forKey:@"orchardFertPacketDate"];
+            [self recordStage:@"芭芭农场：已发送领取肥料包（fertilizerPacket）"];
+        });
+    }
+    if (![[ud stringForKey:@"orchardDrawDate"] isEqualToString:today]) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3.0 * NSEC_PER_SEC)),
+                       dispatch_get_main_queue(), ^{
+            NSString *day = getCurrentDateString();
+            if ([[ud stringForKey:@"orchardDrawDate"] isEqualToString:day]) return;
+            NSString *ts = [NSString stringWithFormat:@"%ld",
+                            (long)([[NSDate date] timeIntervalSince1970] * 1000.0)];
+            NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antorchard.drawLottery\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"lotteryScene\":\"receiveLotteryPlus\",\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_odraw\"}]", ts,
+                             [AntForestManager getNumberRandom:15]];
+            [self safeFlushBridge:bridge message:msg url:url];
+            [ud setObject:day forKey:@"orchardDrawDate"];
+            [self recordStage:@"芭芭农场：已发送抽奖（receiveLotteryPlus）"];
+        });
+    }
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(4.5 * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{
+        [self spreadOrchardManureIfPossible];
+    });
+    return nil;
 }
 
 #pragma mark - L2-结构 | safeFlushBridge_message_url_ | 0x58120
@@ -9693,59 +9728,18 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | selectOrchardSeed_ | 0x65c88
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\selectOrchardSeed_.c
 - (id)selectOrchardSeed:(id)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // void AntForestManager::selectOrchardSeed_(ID self,SEL param_2,ID param_3)
-    // {
-    //   undefined *puVar1;
-    //   ID IVar2;
-    //   ID IVar3;
-    //   ID IVar4;
-    //   ID local_80;
-    //   ID local_50;
-    //   IVar2 = objc_stub::length(param_3);
-    //   if (IVar2 != 0) {
-    //     IVar2 = farmBridge(self);
-    //     if (IVar2 == 0) {
-    //       local_80 = jsBridge(self);
-    //       local_50 = local_80;
-    //     }
-    //     else {
-    //       local_80 = IVar2;
-    //     }
-    //     IVar3 = (*(code *)PTR__objc_retain_00124190)(local_80);
-    //     if (IVar2 == 0) {
-    //       (*(code *)PTR__objc_release_00124188)(local_50);
-    //     }
-    //     (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     puVar1 = PTR__OBJC_CLASS___NSString_001416d0;
-    //     if (IVar3 == 0) {
-    //       recordStage_(self,0x12d218);
-    //     }
-    //     else {
-    //       IVar2 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //       NSDate::timeIntervalSince1970(IVar2);
-    //       NSString::stringWithFormat_((ID)puVar1,&cf__ld);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       puVar1 = PTR__OBJC_CLASS___NSString_001416d0;
-    //       IVar2 = getNumberRandom_((ID)PTR_AntForestManager_001416e8,0xf);
-    //       IVar4 = NSString::stringWithFormat_
-    //                         ((ID)puVar1,
-    //                          &
-    //                          cf____handlerName___rpc___data____operationType___com_alipay_antfarm_orchardSelectSeed___showError__false__showLoading__false__headers____source___chInfo_ch_appcenter__chsub_9patch___ags_source___chInfo_ch_appcenter__chsub_9patch____requestData_____supplyUpgrade__false__seedCode__________getResponse__true___callbackId___rpc_______seeds___
-    //                         );
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       IVar2 = effectiveUrlForBridge_(self,IVar3);
-    //       safeFlushBridge_message_url_(self,IVar3,IVar4,IVar2);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     }
-    //   }
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\selectOrchardSeed_.c）
+    // AFP33 M | -[AntForestManager selectOrchardSeed:] | evidence: .../selectOrchardSeed_.c
+    // 原文: seedCode 为空直接返回；farmBridge ?: jsBridge；无 Bridge 记录跳过原因；
+    //       否则用 %ld 毫秒时间戳 + getNumberRandom:15 拼 callbackId 后 safeFlushBridge。
+    if ([(NSString *)a0 length] == 0) return nil;
+    id bridge = [self farmBridge] ?: [self jsBridge];
+    if (!bridge) { [self recordStage:@"果园：无可用 Bridge，换种已跳过"]; return nil; }
+    NSString *ts = [NSString stringWithFormat:@"%ld",
+                    (long)([[NSDate date] timeIntervalSince1970] * 1000.0)];
+    NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSelectSeed\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"supplyUpgrade\":false,\"seedCode\":\"%@\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_seeds\"}]", a0, ts,
+                     [AntForestManager getNumberRandom:15]];
+    [self safeFlushBridge:bridge message:msg url:[self effectiveUrlForBridge:bridge]];
+    return nil;
 }
 
 
@@ -9977,41 +9971,7 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedInstance.c
 #pragma mark - L2-结构 | sharedInstance | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedInstance.c
-- (id)sharedInstance {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleaseReturnValue replaced with injection: _objc_retain_fixup
-    //     */
-    // ID AntForestManager::sharedInstance(ID self,SEL param_2)
-    // {
-    //   undefined *local_58;
-    //   undefined4 local_50;
-    //   undefined4 local_4c;
-    //   code *local_48;
-    //   undefined *local_40;
-    //   ID local_38;
-    //   SEL local_30;
-    //   ID local_28;
-    //   undefined **local_20;
-    //   undefined8 *local_18;
-    //   local_20 = &local_58;
-    //   local_58 = PTR___NSConcreteStackBlock_00124210;
-    //   local_50 = 0xc0000000;
-    //   local_4c = 0;
-    //   local_48 = ___34__AntForestManager_sharedInstance__block_invoke;
-    //   local_40 = &___block_descriptor_40_e5_v8__0l;
-    //   local_18 = &_sharedInstance_onceToken;
-    //   if (_sharedInstance_onceToken + 1 != 0) {
-    //     local_38 = self;
-    //     local_30 = param_2;
-    //     local_28 = self;
-    //     _dispatch_once(_sharedInstance_onceToken + 1,&_sharedInstance_onceToken,local_20);
-    //   }
-    //   return _afm;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedInstance.c）
-}
+
 
 #pragma mark - L2-结构 | sharedLock | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\sharedLock.c
@@ -10032,68 +9992,24 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | spreadOrchardManureIfPossible | 0x61e10
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\spreadOrchardManureIfPossible.c
 - (id)spreadOrchardManureIfPossible {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // void AntForestManager::spreadOrchardManureIfPossible(ID self,SEL param_2)
-    // {
-    //   undefined *puVar1;
-    //   bool bVar2;
-    //   ID IVar3;
-    //   undefined8 uVar4;
-    //   ID IVar5;
-    //   ID IVar6;
-    //   ID IVar7;
-    //   double extraout_d0;
-    //   ID local_a0;
-    //   ID local_60;
-    //   bVar2 = enableAutoFarmTasks(self);
-    //   if (((bVar2 & 1) != 0) && (IVar3 = farmBridge(self), IVar3 != 0)) {
-    //     uVar4 = _getCurrentDateString();
-    //     IVar5 = NSUserDefaults::standardUserDefaults((ID)PTR__OBJC_CLASS___NSUserDefaults_001416c8);
-    //     IVar5 = NSUserDefaults::stringForKey_(IVar5,&cf_orchardManureDoneDate);
-    //     IVar6 = NSUserDefaults::isEqualToString_(IVar5,uVar4);
-    //     (*(code *)PTR__objc_release_00124188)(IVar5);
-    //     if ((IVar6 & 1) == 0) {
-    //       IVar5 = effectiveUrlForSceneCode_(self,0x128198);
-    //       if (IVar5 == 0) {
-    //         local_a0 = effectiveUrlForBridge_(self,IVar3);
-    //         local_60 = local_a0;
-    //       }
-    //       else {
-    //         local_a0 = IVar5;
-    //       }
-    //       IVar6 = (*(code *)PTR__objc_retain_00124190)(local_a0);
-    //       if (IVar5 == 0) {
-    //         (*(code *)PTR__objc_release_00124188)(local_60);
-    //       }
-    //       (*(code *)PTR__objc_release_00124188)(IVar5);
-    //       puVar1 = PTR__OBJC_CLASS___NSString_001416d0;
-    //       IVar5 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //       NSDate::timeIntervalSince1970(IVar5);
-    //       NSString::stringWithFormat_((ID)puVar1,&cf__ld);
-    //       (*(code *)PTR__objc_release_00124188)(IVar5);
-    //       puVar1 = PTR__OBJC_CLASS___NSString_001416d0;
-    //       IVar5 = getNumberRandom_((ID)PTR_AntForestManager_001416e8,0xf);
-    //       IVar7 = NSString::stringWithFormat_
-    //                         ((ID)puVar1,
-    //                          &
-    //                          cf____handlerName___rpc___data____operationType___com_alipay_antfarm_orchardIndex___showError__false__showLoading__false__headers____source___ch_appcenter__chsub_9patch___ags_source___ch_appcenter__chsub_9patch____requestData_____inHomepage___true___requestType___NORMAL___sceneCode___ORCHARD___source___ch_appcenter__chsub_9patch___version___0_1_2411251623_29_____getResponse__true___callbackId___rpc_______oidx___
-    //                         );
-    //       (*(code *)PTR__objc_release_00124188)(IVar5);
-    //       safeFlushBridge_message_url_(self,IVar3,IVar7,IVar6);
-    //       IVar3 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //       NSDate::timeIntervalSince1970(IVar3);
-    //       setManorManureIndexSentAt_(self,extraout_d0);
-    //       (*(code *)PTR__objc_release_00124188)(IVar3);
-    //       recordStage_(self,0x12ca58);
-    //     }
-    //   }
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\spreadOrchardManureIfPossible.c）
+    // AFP33 M | -[AntForestManager spreadOrchardManureIfPossible] | evidence: .../spreadOrchardManureIfPossible.c
+    // 原文: 今日已施肥则跳过；effectiveUrlForSceneCode('ORCHARD') ?: effectiveUrlForBridge；
+    //       发 orchardIndex 查询前置条件并记录时间戳/阶段。
+    if (![self enableAutoFarmTasks]) return nil;
+    id bridge = [self farmBridge];
+    if (!bridge) return nil;
+    NSString *today = getCurrentDateString();
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+    if ([[ud stringForKey:@"orchardManureDoneDate"] isEqualToString:today]) return nil;
+    NSString *url = [self effectiveUrlForSceneCode:@"ORCHARD"] ?: [self effectiveUrlForBridge:bridge];
+    NSString *ts = [NSString stringWithFormat:@"%ld",
+                    (long)([[NSDate date] timeIntervalSince1970] * 1000.0)];
+    NSString *msg = [NSString stringWithFormat:@"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardIndex\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"ch_appcenter__chsub_9patch\",\"ags-source\":\"ch_appcenter__chsub_9patch\"},\"requestData\":[{\"inHomepage\":\"true\",\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_oidx\"}]", ts,
+                     [AntForestManager getNumberRandom:15]];
+    [self safeFlushBridge:bridge message:msg url:url];
+    _manorManureIndexSentAt = [[NSDate date] timeIntervalSince1970];
+    [self recordStage:@"芭芭农场：施肥流程启动（先查 orchardIndex 取前置条件）"];
+    return nil;
 }
 
 #pragma mark - L2-结构 | startAutoCollectTimerWithInterval_ | 0x51b9c
@@ -10147,4 +10063,60 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L3-引用 | waterSendRPC_body_ | 0x4b8f8
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\waterSendRPC_body_.c
 
+
++ (void)noteRpcSent {
+    // AFP33 M | +[AntForestManager noteRpcSent] | evidence: .../noteRpcSent.c
+    // 原文: @synchronized(self) 下累加 windowCount/totalCount；距 lastReport >= 300s
+    //       时用 0x12a... 的模板向 sharedInstance recordStage，并重置窗口。
+    static NSTimeInterval windowStart = 0.0, lastReport = 0.0;
+    static unsigned long windowCount = 0, totalCount = 0;
+    @synchronized (self) {
+        NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+        if (windowStart <= 0.0) { windowStart = now; lastReport = now; }
+        windowCount += 1;
+        totalCount += 1;
+        if (now - lastReport >= 300.0) {
+            NSString *line = [NSString stringWithFormat:@"统计 · 近 %ld 分钟发出 RPC %lu 条（累计 %lu 条）",
+                              (long)((now - windowStart) / 60.0),
+                              windowCount, totalCount];
+            [[AntForestManager sharedInstance] recordStage:line];
+            windowCount = 0;
+            windowStart = now;
+            lastReport = now;
+        }
+    }
+}
+
++ (id)afpDescribeProbe:(id)a0 {
+    // AFP33 M | +[AntForestManager afpDescribeProbe:] | evidence: .../afpDescribeProbe_.c
+    // 原文: 按 '\\n' 拆行；每行取 '=' 之前的键，最多收集 3 个；用 ',' 拼接，空则回落 '未知'。
+    NSArray *lines = [(NSString *)a0 componentsSeparatedByString:@"\n"];
+    NSMutableArray *keys = [NSMutableArray array];
+    for (NSString *line in lines) {
+        NSRange r = [line rangeOfString:@"="];
+        if (r.location != NSNotFound) [keys addObject:[line substringToIndex:r.location]];
+        if (keys.count > 2) break;
+    }
+    if (keys.count == 0) return @"未知";
+    return [keys componentsJoinedByString:@","];
+}
+
++ (id)afpPickWuaFromProbe:(id)a0 {
+    // AFP33 M | +[AntForestManager afpPickWuaFromProbe:] | evidence: .../afpPickWuaFromProbe_.c
+    // 原文: 按 '\\n' 拆行、'=' 分键值；值长 >=16 且键(小写)含 'wua' 时取最长者，
+    //       否则回落全局最长值（local_e8）。
+    if ([(NSString *)a0 length] == 0) return nil;
+    NSString *bestWua = nil, *longest = nil;
+    for (NSString *line in [(NSString *)a0 componentsSeparatedByString:@"\n"]) {
+        NSRange r = [line rangeOfString:@"="];
+        if (r.location == NSNotFound) continue;
+        NSString *key = [line substringToIndex:r.location];
+        NSString *val = [line substringFromIndex:r.location + 1];
+        if (val.length < 16) continue;
+        if ([[key lowercaseString] containsString:@"wua"] && val.length > bestWua.length)
+            bestWua = val;
+        if (val.length > longest.length) longest = val;
+    }
+    return bestWua ?: longest;
+}
 @end

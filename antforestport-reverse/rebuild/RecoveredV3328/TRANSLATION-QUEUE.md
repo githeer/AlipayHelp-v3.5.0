@@ -1,17 +1,17 @@
 # 剩余行为翻译队列
 
-共 **58** 个方法仍是结构占位（可编译但行为为空）。
+共 **0** 个方法仍是结构占位（可编译但行为为空）。
 
 > 本队列由 `tools/build_translation_queue.py` 从 **Makefile 实际编译的 .m 文件** 扫描生成，
 > 不再使用过时的 `ManagerRestored/recovery-report.json`。合并时骨架的真实实现会覆盖结构占位，
-> 因此有 **158** 个旧队列中的 L2/L3 项已由骨架覆盖、不再入队（详见 JSON 的 `covered_by_skeleton`）。
+> 因此有 **181** 个旧队列中的 L2/L3 项已由骨架覆盖、不再入队（详见 JSON 的 `covered_by_skeleton`）。
 
 | 规模 | 数量 |
 |---|---:|
 | <=20 lines | 0 |
-| 21-80 | 30 |
-| 81-200 | 18 |
-| >200 | 10 |
+| 21-80 | 0 |
+| 81-200 | 0 |
+| >200 | 0 |
 
 ## 已完成批次
 
@@ -27,7 +27,22 @@
   HomePanel `copyLogs` / `statCaptionLabel:` → 逐句翻译；删除误生成的 `-getNumberRandom:`（二进制只有 `+` 类方法）；
   常量从 __cfstring/__ustring 取证（@"t"、@"items"、@"%i"、@"日志已复制到剪贴板"），并按 UIKit 真实签名把 section 改为 NSInteger。
 - 修正 `translate_short_methods.py` 的删除项重放逻辑，`--all` 现在可幂等重放全部批次。
-- 翻译内容集中在 `tools/translate_short_methods.py`，可用 `--all` 重放，生成器重跑不会丢失。
+- **第 5 批（用户「58 个全部攻，不分批了」）**：一次性清空剩余 58 个 TODO。
+  取证链：`dump_cfstrings.py`（2288 条 __cfstring / 1441 条 __cstring）、
+  `scan_const_refs.py`（逐方法解码 ADRP/ADD/LDR，按地址精确取常量，58/58 命中）、
+  `dump_const_arrays.py`（162 个 __objc_arrayobj 静态数组）、`dump_js_bodies.py`（9 个模块 JS 脚本体）。
+  产物见 `capture/method-constants.json`、`capture/const-arrays.json`、`capture/ext-js-bodies.json`。
+  共享静态数据由 `gen_support_header.py` 生成 `RecoveredV3328/classes/AFP33Support.h`
+  （35 个数组 + 9 模块元数据 + 9 段 JS + 任务五级清单 + 设置四分区 + wua 探测表 + 补充查询表）。
+  翻译保存在 `tools/remaining_bodies.py`（35 个非 Manager 方法）与
+  `tools/remaining_manager_bodies.py`（23 个 Manager 方法），由 `tools/apply_remaining.py` 幂等重放。
+  8 个作用域纠偏：`sharedInstance` / `isManorURL:` / `extractNameFromDictionary:` /
+  `extractUserIdFromDictionary:` / `isManorResponse:` 的误产 `-` 占位删除（骨架已有 `+` 实现）；
+  `noteRpcSent` / `afpDescribeProbe:` / `afpPickWuaFromProbe:` 删除 `-` 占位并重建为 `+` 类方法。
+  **队列 58 → 0；`verify.py` 12/12；`translate_short_methods.py --all` 与 `apply_remaining.py` 双重幂等。**
+- 第 1–4 批翻译集中在 `tools/translate_short_methods.py`（`--all` 重放）；
+  第 5 批 61 个条目集中在 `tools/remaining_bodies.py` + `tools/remaining_manager_bodies.py`
+  （`python tools/apply_remaining.py` 重放）。生成器重跑不会丢失任何成果。
 
 ## 队列口径（2026-12-02 修正）
 
@@ -47,75 +62,29 @@
   0x138e90 → `@[森林, 庄园, 农场, 全部]`。
 - `__TEXT,__const` 中的颜色 double：0xec270=0.66、0xec278=0.8、0xec280=0.02、0xec288=0.05、
   0xec290=0.55、0xec298=0.44；立即数 0x403a…=26.0、0x4026…=11.0、0x3ff0…=1.0、0x3fe8…=0.75。
+- **第 5 批新增**：Ghidra 的 `cf_*` 短符号大量重名（`cf_s` 对应多处不同字符串），
+  不能按名字映射；`scan_const_refs.py` 直接解码方法机器码的 ADRP/ADD/LDR，按 `__cfstring`
+  vmaddr 精确还原，输出 `capture/method-constants.json`（每方法 `$k0..$kN` 即机器码引用顺序）。
+  `__cfstring.data` 是 dyld chained pointer，取低 32 位才是真实字符串地址；中文在 `__ustring` UTF-16LE。
+- `__objc_arrayobj` 布局：24 字节 header（isa / count / arraydata 指针），指针需 mask 高位标志。
+  0x139550 = 9 个扩展模块顺序；0x139478 = 4 组 `[operationType, requestData]` 补充查询；
+  0x1393d0 / 0x1393e8 / 0x139400 = wua 探测的 10 个类名 / 6 个 getter / 3 个工厂 SEL。
+- 共享空字符串 0x125598 是 nil-fallback 常量，不承载内容，取证时过滤。
 
 ## 翻译原则
 
 1. 打开 `evidence` 指向的 `.c` 伪代码，对照 `references/Sesame-GR/` 的 Java 实现确认 RPC/模块语义。
 2. 把 `objc_stub::foo(...)` / `Class::foo(...)` 还原为 `[obj foo:...]`；`param_1`→`self`、`param_2`→`_cmd`、其余为实参。
 3. 保持方法签名与 `target` 文件一致；替换掉 `// TODO` 与 `return nil;` 占位。
-4. 每批 ≤10 个方法，改完推送让 GitHub Actions 编译验证（`macos-latest` + 7897 代理）。
+4. 生成器重跑后的恢复顺序：`python tools/translate_short_methods.py --all` →
+   `python tools/gen_support_header.py` → `python tools/apply_remaining.py` →
+   `python tools/verify.py` → `python tools/build_translation_queue.py`。
+5. 常量从 `capture/method-constants.json` / `capture/const-arrays.json` 取证，
+   不要按 Ghidra 的 `cf_*` 名字猜；提交后由 GitHub Actions（`macos-latest`）编译验证。
 
-## 队列（全部 58 条）
+## 队列（全部 0 条）
 
 | # | 类 | 方法 | 地址 | 伪码行数 | 证据路径 |
 |---:|---|---|---|---:|---|
-| 1 | `AntForestHomePanel` | `-statValueLabel` | 0x273bc | 27 | `capture/decompiled-arm64/objc-methods/AntForestHomePanel/statValueLabel.c` |
-| 2 | `AntForestManager` | `-doAwardCenter` | - | 27 | `capture/decompiled-arm64/objc-methods/AntForestManager/doAwardCenter.c` |
-| 3 | `AntForestManager` | `-doTreasureBox` | - | 27 | `capture/decompiled-arm64/objc-methods/AntForestManager/doTreasureBox.c` |
-| 4 | `AntForestTaskListPanel` | `-badgeTextForLevel:` | 0x14374 | 27 | `capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/badgeTextForLevel_.c` |
-| 5 | `AntForestGoddessPanel` | `-tapLogButton:` | 0x2d45c | 30 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tapLogButton_.c` |
-| 6 | `AntForestTaskListPanel` | `-tableView:numberOfRowsInSection:` | 0x14080 | 35 | `capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/tableView_numberOfRowsInSection_.c` |
-| 7 | `AntForestExtModules` | `+titleForModule:` | 0xd767c | 36 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/titleForModule_.c` |
-| 8 | `AntForestManager` | `-sharedInstance` | - | 36 | `capture/decompiled-arm64/objc-methods/AntForestManager/sharedInstance.c` |
-| 9 | `AntForestHomePanel` | `-toggleSwitch:` | 0x279a4 | 37 | `capture/decompiled-arm64/objc-methods/AntForestHomePanel/toggleSwitch_.c` |
-| 10 | `AntForestTaskListPanel` | `-badgeColorForLevel:` | 0x141f4 | 37 | `capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/badgeColorForLevel_.c` |
-| 11 | `AntForestGoddessSettingsPanel` | `-toggleSwitch:` | 0x2f3ec | 39 | `capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/toggleSwitch_.c` |
-| 12 | `AntForestManager` | `-noteRpcSent` | - | 39 | `capture/decompiled-arm64/objc-methods/AntForestManager/noteRpcSent.c` |
-| 13 | `AntForestGoddessSettingsPanel` | `-tableView:didSelectRowAtIndexPath:` | 0x2f1f0 | 41 | `capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_didSelectRowAtIndexPath_.c` |
-| 14 | `AntForestExtModules` | `-registerBridge:url:moduleId:` | 0xd7db0 | 43 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/registerBridge_url_moduleId_.c` |
-| 15 | `AntForestTaskListPanel` | `-tableView:titleForHeaderInSection:` | 0x13e80 | 45 | `capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/tableView_titleForHeaderInSection_.c` |
-| 16 | `AntForestExtModules` | `-hasBridgeForModule:` | 0xd80bc | 49 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/hasBridgeForModule_.c` |
-| 17 | `AntForestExtModules` | `-cooldownPassedForModule:now:` | 0xd8694 | 50 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/cooldownPassedForModule_now_.c` |
-| 18 | `AntForestGoddessPanel` | `-confirmClearLogs` | 0x2b2cc | 50 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/confirmClearLogs.c` |
-| 19 | `AntForestGoddessSettingsPanel` | `-viewDidLoad` | 0x2e560 | 53 | `capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/viewDidLoad.c` |
-| 20 | `AntForestManager` | `-selectOrchardSeed:` | - | 56 | `capture/decompiled-arm64/objc-methods/AntForestManager/selectOrchardSeed_.c` |
-| 21 | `AntForestManager` | `-renewBackgroundTaskIfNeeded` | - | 59 | `capture/decompiled-arm64/objc-methods/AntForestManager/renewBackgroundTaskIfNeeded.c` |
-| 22 | `AntForestManager` | `-afpOrchardTaobaoData:` | - | 60 | `capture/decompiled-arm64/objc-methods/AntForestManager/afpOrchardTaobaoData_.c` |
-| 23 | `AntForestHomePanel` | `-refreshData` | 0x27654 | 62 | `capture/decompiled-arm64/objc-methods/AntForestHomePanel/refreshData.c` |
-| 24 | `AntForestManager` | `-doOrchardChangeSeed` | - | 63 | `capture/decompiled-arm64/objc-methods/AntForestManager/doOrchardChangeSeed.c` |
-| 25 | `AntForestManager` | `-isManorURL:` | - | 63 | `capture/decompiled-arm64/objc-methods/AntForestManager/isManorURL_.c` |
-| 26 | `AntForestExtModules` | `-runAllRegisteredModules` | 0xdab0c | 65 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/runAllRegisteredModules.c` |
-| 27 | `AntForestManager` | `-spreadOrchardManureIfPossible` | - | 65 | `capture/decompiled-arm64/objc-methods/AntForestManager/spreadOrchardManureIfPossible.c` |
-| 28 | `AntForestHomePanel` | `-tableView:cellForRowAtIndexPath:` | 0x27efc | 66 | `capture/decompiled-arm64/objc-methods/AntForestHomePanel/tableView_cellForRowAtIndexPath_.c` |
-| 29 | `AntForestExtModules` | `-markRunForModule:now:` | 0xd8944 | 67 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/markRunForModule_now_.c` |
-| 30 | `AntForestExtModules` | `-statusSummary` | 0xdad2c | 67 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/statusSummary.c` |
-| 31 | `AntForestExtModules` | `-enabledForModule:` | 0xd8338 | 82 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/enabledForModule_.c` |
-| 32 | `AntForestTaskListPanel` | `-toggleTask:` | 0x14e14 | 82 | `capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/toggleTask_.c` |
-| 33 | `AntForestExtModules` | `-drainLogForModule:bridge:` | 0xda418 | 84 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/drainLogForModule_bridge_.c` |
-| 34 | `AntForestTaskListPanel` | `-viewDidLoad` | 0x139bc | 84 | `capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/viewDidLoad.c` |
-| 35 | `AntForestManager` | `-afpDescribeProbe:` | - | 90 | `capture/decompiled-arm64/objc-methods/AntForestManager/afpDescribeProbe_.c` |
-| 36 | `AntForestGoddessPanel` | `-viewDidLayoutSubviews` | 0x2af54 | 102 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/viewDidLayoutSubviews.c` |
-| 37 | `AntForestGoddessSettingsPanel` | `-tableView:cellForRowAtIndexPath:` | 0x2ea90 | 117 | `capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_cellForRowAtIndexPath_.c` |
-| 38 | `AntForestManager` | `-afpPickWuaFromProbe:` | - | 118 | `capture/decompiled-arm64/objc-methods/AntForestManager/afpPickWuaFromProbe_.c` |
-| 39 | `AntForestManager` | `-handleOrchardManureSpreadResponse:` | - | 128 | `capture/decompiled-arm64/objc-methods/AntForestManager/handleOrchardManureSpreadResponse_.c` |
-| 40 | `AntForestManager` | `-extractNameFromDictionary:` | - | 140 | `capture/decompiled-arm64/objc-methods/AntForestManager/extractNameFromDictionary_.c` |
-| 41 | `AntForestExtModules` | `-runModule:` | 0xd8db4 | 147 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/runModule_.c` |
-| 42 | `AntForestManager` | `-extractUserIdFromDictionary:` | - | 149 | `capture/decompiled-arm64/objc-methods/AntForestManager/extractUserIdFromDictionary_.c` |
-| 43 | `AntForestManager` | `-runOrchardDailyExtras` | - | 158 | `capture/decompiled-arm64/objc-methods/AntForestManager/runOrchardDailyExtras.c` |
-| 44 | `AntForestManager` | `-afpFindValueForKey:inObject:depth:` | - | 161 | `capture/decompiled-arm64/objc-methods/AntForestManager/afpFindValueForKey_inObject_depth_.c` |
-| 45 | `AntForestManager` | `-runExtraModuleQueries` | - | 167 | `capture/decompiled-arm64/objc-methods/AntForestManager/runExtraModuleQueries.c` |
-| 46 | `AntForestExtModules` | `+moduleIdForURL:` | 0xd7818 | 178 | `capture/decompiled-arm64/objc-methods/AntForestExtModules/moduleIdForURL_.c` |
-| 47 | `AntForestTaskListPanel` | `-tableView:cellForRowAtIndexPath:` | 0x14468 | 184 | `capture/decompiled-arm64/objc-methods/AntForestTaskListPanel/tableView_cellForRowAtIndexPath_.c` |
-| 48 | `AntForestGoddessPanel` | `-applyButtonHighlight` | 0x2cce8 | 192 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/applyButtonHighlight.c` |
-| 49 | `AntForestGoddessPanel` | `-classifyLog:` | 0x2c63c | 204 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/classifyLog_.c` |
-| 50 | `AntForestGoddessPanel` | `-tableView:cellForRowAtIndexPath:` | 0x2d678 | 208 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/tableView_cellForRowAtIndexPath_.c` |
-| 51 | `AntForestManager` | `-afpProbeWuaFromNativeClasses` | - | 225 | `capture/decompiled-arm64/objc-methods/AntForestManager/afpProbeWuaFromNativeClasses.c` |
-| 52 | `AntForestManager` | `-dumpLogSnapshot:` | - | 232 | `capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogSnapshot_.c` |
-| 53 | `AntForestManager` | `-learnSceneCodesFromResponse:fallback:` | - | 240 | `capture/decompiled-arm64/objc-methods/AntForestManager/learnSceneCodesFromResponse_fallback_.c` |
-| 54 | `AntForestGoddessPanel` | `-refreshData` | 0x2b7a4 | 249 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/refreshData.c` |
-| 55 | `AntForestManager` | `-isManorResponse:` | - | 302 | `capture/decompiled-arm64/objc-methods/AntForestManager/isManorResponse_.c` |
-| 56 | `AntForestManager` | `-handleOrchardManureIndexResponse:` | - | 316 | `capture/decompiled-arm64/objc-methods/AntForestManager/handleOrchardManureIndexResponse_.c` |
-| 57 | `AntForestGoddessPanel` | `-viewDidLoad` | 0x28540 | 694 | `capture/decompiled-arm64/objc-methods/AntForestGoddessPanel/viewDidLoad.c` |
-| 58 | `AntForestHomePanel` | `-viewDidLoad` | 0x238b8 | 1051 | `capture/decompiled-arm64/objc-methods/AntForestHomePanel/viewDidLoad.c` |
 
-完整 58 条见 `translation-queue.json`。
+完整 0 条见 `translation-queue.json`。

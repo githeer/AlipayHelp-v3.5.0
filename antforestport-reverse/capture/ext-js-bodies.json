@@ -1,0 +1,62 @@
+{
+ "prelude": {
+  "text": "(function(){\nvar M='';\nwindow.__afxExt = window.__afxExt || {log:[], run:{}, uid:'', allowTrigger:false};\nwindow.__afxExt.uid = 'window.__afxExt.allowTrigger = falsetrue;\nvar LOG = window.__afxExt.log;\nfunction L(s){ try{ LOG.push('['+M+'] '+s); if(LOG.length>120) LOG.splice(0, LOG.length-120); }catch(e){} }\nif (window.__afxExt.run[M]) { L('本页已跑过，跳过'); return; }\nwindow.__afxExt.run[M] = 1;\nvar B = window.AlipayJSBridge;\nif (!B || typeof B.call !== 'function') { L('页面无 AlipayJSBridge，跳过'); return; }\nvar H = {'source':'chInfo_ch_appcenter__chsub_9patch','ags-source':'chInfo_ch_appcenter__chsub_9patch'};\nvar Q = [], IDX = 0, GAP = 1500, MAXQ = 10, STARTED = 0;\nfunction walk(o, key, out, d){\n  if (o == null || d > 6) return out;\n  if (Object.prototype.toString.call(o) === '[object Array]') { for (var i=0;i<o.length;i++) walk(o[i], key, out, d+1); return out; }\n  if (typeof o !== 'object') return out;\n  for (var k in o) { if (!Object.prototype.hasOwnProperty.call(o,k)) continue; if (k === key) out.push(o[k]); walk(o[k], key, out, d+1); }\n  return out;\n}\nfunction all(o,key){ return walk(o,key,[],0); }\nfunction first(o,key,def){ var a=all(o,key); return a.length?a[0]:def; }\nfunction strs(o,key,lim){ var a=all(o,key), r=[], seen={}; for(var i=0;i<a.length;i++){ var v=a[i]; if(typeof v!=='string'||!v||v.length>120) continue; if(seen[v]) continue; seen[v]=1; r.push(v); if(lim&&r.length>=lim) break; } return r; }\nfunction push(op, req, on){ if (Q.length >= MAXQ) { L('队列已满，丢弃 '+op); return; } Q.push({op:op, req:req, on:on}); }\nfunction rpc(op, req, cb){ try { B.call('rpc', {operationType:op, requestData:req, headers:H, getResponse:true}, function(r){ try{ cb(r||{}) }catch(e){ L('回调异常 '+op+' :: '+e) } }); } catch(e){ L('调用异常 '+op+' :: '+e); try{ cb({}) }catch(_){} } }\nfunction next(){\n  if (IDX >= Q.length) { L('完成，共发 '+STARTED+' 条'); return; }\n  var t = Q[IDX++]; STARTED++;\n  var brief = String(t.op).split('.').slice(-2).join('.');\n  L('#'+IDX+' '+brief);\n  rpc(t.op, t.req, function(r){ if (t.on) { try{ t.on(r) }catch(e){ L('解析异常 '+t.op+' :: '+e) } } setTimeout(next, GAP); });\nfunction run(){ next(); }\n",
+  "fragments": 36,
+  "missing": []
+ },
+ "epilogue": {
+  "text": "})();扩展 · %@ 注入失败（无 WebView）",
+  "fragments": 2,
+  "missing": []
+ },
+ "drain": {
+  "text": "(function(){try{var a=(window.__afxExt&&window.__afxExt.log)||[];if(window.__afxExt)window.__afxExt.log=[];return a.join('\\n');}catch(e){return '';}})()\n",
+  "fragments": 2,
+  "missing": []
+ },
+ "goldenbean": {
+  "text": "rpc('com.alipay.goldenbean.index', [{bizType:'MASTER',darwinSceneList:['indexLayoutTwo','indexPreRequestCacheAB','taskFlowHandGuide'],source:'babafarm',version:'20260803.01'}], function(r){\n  L('index 返回');\n  var sk = first(r,'signKey','');\n  var signed = first(r,'signed',null);\n  if (signed === null) signed = first(r,'signStatus',null);\n  if (signed === null) signed = first(r,'todaySigned',null);\n  if (sk && !signed) push('com.alipay.goldenbean.sign', [{bizType:'MASTER',signKey:String(sk),source:'babafarm',version:'20260803.01'}]);\n  var aids = strs(r,'assetId',20);\n  if (aids.length) push('com.alipay.goldenbean.collect', [{assetIds:aids,bizType:'MASTER',source:'babafarm',version:'20260803.01'}], function(r2){ L('collect '+aids.length+' 项'); });\n  if (window.__afxExt.allowTrigger) {\n    var tids = strs(r,'taskId',5);\n    for (var i=0;i<tids.length;i++) push('com.alipay.goldenbean.trigger', [{bizType:'MASTER',source:'babafarm',taskId:tids[i],triggerType:'FINISH',version:'20260803.01'}]);\n  }\n  run();\n});\n",
+  "fragments": 15,
+  "missing": []
+ },
+ "antstall": {
+  "text": "var V='0.1.2409191354.26', S='ch_appcenter__chsub_9patch';\nrpc('com.alipay.antstall.sign.today', [{source:S,systemType:'android',version:V}], function(){\n  L('签到已发');\n  rpc('com.alipay.antstall.task.list', [{source:S,systemType:'android',version:V}], function(r2){\n    var types = strs(r2,'taskType',8);\n    L('任务 '+types.length+' 个');\n    for (var i=0;i<types.length;i++) {\n      (function(t){\n        push('com.alipay.antstall.task.finish', [{source:S,systemType:'android',taskType:t,version:V}], function(r3){\n          var pid = first(r3,'prizeId',''); var amt = first(r3,'amount',0); if (!amt) amt = first(r3,'prizeAmount',0);\n          if (pid) push('com.alipay.antstall.task.award', [{amount:String(amt||1),prizeId:String(pid),source:S,systemType:'android',taskType:t,version:V}]);\n        });\n      })(types[i]);\n    }\n    push('com.alipay.antstall.manure.collectManure', [{source:S,systemType:'android',version:V}]);\n    run();\n  });\n});\n",
+  "fragments": 18,
+  "missing": []
+ },
+ "sports": {
+  "text": "var uid = window.__afxExt.uid || '';\nvar PH={'apiVersion':'energy','canAddHome':false,'chInfo':'medical_health','clientAuthStatus':'not_support','clientOS':'android','features':['DAILY_STEPS_RANK_V2','STEP_BATTLE','CLUB_HOME_CARD','NEW_HOME_PAGE_STATIC','CLOUD_SDK_AUTH','STAY_ON_COMPLETE','EXTRA_TREASURE_BOX','SUPPORT_AI'],'source':'chInfo_ch_appcenter__chsub_9patch','userId':uid};\nrpc('com.alipay.sportshealth.biz.rpc.SportsHealthCoinTaskRpc.queryCoinTaskPanel', [PH], function(r){\n  L('coinTaskPanel 返回');\n  push('com.alipay.sportshealth.biz.rpc.SportsHealthCoinTaskRpc.signInCoinTask', [{operatorType:'signIn'}], function(r2){ L('signIn 已发'); });\n  if (window.__afxExt.allowTrigger) {\n    var tids = strs(r,'taskId',4);\n    for (var i=0;i<tids.length;i++) push('com.alipay.sportshealth.biz.rpc.SportsHealthCoinTaskRpc.completeTask', [{taskId:tids[i],taskAction:'RECEIVE'}]);\n  }\n  run();\n});\n",
+  "fragments": 11,
+  "missing": []
+ },
+ "neverland": {
+  "text": "rpc('com.alipay.neverland.biz.rpc.queryBaseinfo', [{}], function(){\n  L('baseinfo 返回');\n  rpc('com.alipay.neverland.biz.rpc.querySign', [{source:'jkdprizesign'}], function(r2){\n    var signed = first(r2,'signed',null);\n    if (signed === null) signed = first(r2,'signStatus',null);\n    if (signed === null) signed = first(r2,'hasSign',null);\n    L('签到状态 '+(signed===null?'未知':signed));\n    if (signed === null || signed === false || signed === 0 || signed === 'false') push('com.alipay.neverland.biz.rpc.takeSign', [{signType:3,source:'jkdprizesign'}]);\n    rpc('com.alipay.neverland.biz.rpc.queryTaskCenter', [{isAdvertisement:true}], function(r3){\n      var ids = strs(r3,'medEnergyBallInfoRecordId',12);\n      if (ids.length) push('com.alipay.neverland.biz.rpc.pickBubbleTaskEnergy', [{medEnergyBallInfoRecordIds:ids,pickAllEnergyBall:false}]);\n      else push('com.alipay.neverland.biz.rpc.pickBubbleTaskEnergy', [{pickAllEnergyBall:true}]);\n      run();\n    });\n  });\n});\n",
+  "fragments": 16,
+  "missing": []
+ },
+ "loanpromo": {
+  "text": "rpc('com.alipay.loanpromoweb.promo.signin.query', [{cycleCount:7,cycleType:'d',extInfo:{},needContinuous:1,sceneId:'loanpromo'}], function(r){\n  L('signin.query 返回');\n  var signed = first(r,'signed',null);\n  if (signed === null) signed = first(r,'todaySigned',null);\n  L('签到状态 '+(signed===null?'未知':signed));\n  if (window.__afxExt.allowTrigger && (signed === false || signed === 0 || signed === 'false')) push('com.alipay.loanpromoweb.promo.signin.trigger', [{}]);\n  run();\n});\n",
+  "fragments": 8,
+  "missing": []
+ },
+ "reading": {
+  "text": "var C='ch_appcenter__chsub_9patch', MC='1.0.0', YV='1.0.1397';\nrpc('com.alipay.antbookpromo.taskcenter.queryTaskCenterPage', [{bannerId:'',chInfo:C,hasAddHome:false,miniClientVersion:MC,supportFeatures:['prize_task_20230831'],yuyanVersion:YV}], function(r){\n  L('taskCenter 返回');\n  var tids = strs(r,'taskId',6), tts = strs(r,'taskType',6);\n  var n = Math.min(tids.length, tts.length);\n  L('可做任务 '+n+' 个');\n  for (var i=0;i<n;i++) {\n    (function(tid,tt){\n      push('com.alipay.antbookpromo.taskcenter.taskFinish', [{chInfo:C,miniClientVersion:MC,taskId:tid,taskType:tt,yuyanVersion:YV}], function(){\n        push('com.alipay.antbookpromo.taskcenter.collectTaskPrize', [{chInfo:C,miniClientVersion:MC,taskId:tid,taskType:tt,yuyanVersion:YV}]);\n      });\n    })(tids[i], tts[i]);\n  }\n  push('com.alipay.antbookpromo.taskcenter.queryTreasureBox', [{chInfo:C,miniClientVersion:MC,yuyanVersion:YV}], function(r2){\n    var cd = first(r2,'countdownSeconds',0);\n    L('宝箱冷却 '+cd+'s');\n    if (!cd || Number(cd) <= 0) push('com.alipay.antbookpromo.taskcenter.openTreasureBox', [{chInfo:C,miniClientVersion:MC,yuyanVersion:YV}]);\n  });\n  run();\n});\n",
+  "fragments": 20,
+  "missing": []
+ },
+ "manor_game": {
+  "text": "var V='1.8.2302070202.46';\nrpc('com.alipay.charitygamecenter.queryGameList', [{bizType:'ANTFARM',commonDegradeFilterRequest:{deviceLevel:'high',platform:'Android',unityDeviceLevel:'high'},recentAppRecordList:[],requestType:'NORMAL',sceneCode:'ANTFARM',source:'H5',version:V}], function(){\n  L('gameList 返回');\n  rpc('com.alipay.charitygamecenter.queryOptionalPlay', [{bizType:'ANTFARM',commonDegradeFilterRequest:{appMode:'normal',deviceLevel:'high',initialized:true,platform:'Android',unityDeviceLevel:'high'},playTypeList:['TASK_TRIGGER','TOP_UP_COUPON'],recentAppRecordList:[],requestType:'NORMAL',sceneCode:'ANTFARM_COMMON',source:'H5',version:V}], function(r2){\n    var times = Number(first(r2,'drawTimes',0) || first(r2,'remainDrawTimes',0) || 0);\n    L('可抽次数 '+times);\n    if (times > 0) push('com.alipay.charitygamecenter.drawGameCenterAward', [{drawTimes:1,requestType:'NORMAL',sceneCode:'ANTFARM',source:'H5',version:V}], function(){ L('抽奖已发'); });\n    run();\n  });\n});\n",
+  "fragments": 10,
+  "missing": []
+ },
+ "dodo": {
+  "text": "rpc('alipay.antdodo.rpc.h5.taskList', [{version:'20241203'}], function(r){\n  L('taskList 返回');\n  var scenes = strs(r,'sceneCode',3); var types = strs(r,'taskType',6);\n  var sc = scenes.length ? scenes[0] : 'ANTFOREST_VITALITY_TASK';\n  var uid = window.__afxExt.uid || '';\n  L('场景 '+sc+' 任务 '+types.length);\n  for (var i=0;i<types.length;i++) {\n    (function(t){\n      var obn = 'dodo_' + t + '_' + Date.now();\n      push('com.alipay.antiep.finishTask', [{outBizNo:obn,requestType:'rpc',sceneCode:sc,source:'af-biodiversity',taskType:t,uniqueId:uid}], function(){\n        push('com.alipay.antiep.receiveTaskAward', [{ignoreLimit:0,requestType:'rpc',sceneCode:sc,source:'af-biodiversity',taskType:t}]);\n      });\n    })(types[i]);\n  }\n  run();\n});\n",
+  "fragments": 16,
+  "missing": []
+ },
+ "sesame": {
+  "text": "rpc('com.antgroup.zmxy.zmmemberop.biz.rpc.AlchemyRpcManager.queryHome', [{}], function(){\n  L('炼金首页返回');\n  push('com.antgroup.zmxy.zmmemberop.biz.rpc.AlchemyRpcManager.alchemy', [{outerNewHand:false}]);\n  push('com.antgroup.zmxy.zmmemberop.biz.rpc.AlchemyRpcManager.claimAward', [{}]);\n  rpc('com.antgroup.zmxy.zmmemberop.biz.rpc.PointHomeRpcManager.queryTreasureBox', [{}], function(r2){\n    var cd = first(r2,'countdownSeconds',0);\n    L('宝箱冷却 '+cd+'s');\n    if (!cd || Number(cd) <= 0) push('com.antgroup.zmxy.zmmemberop.biz.rpc.PointHomeRpcManager.openTreasureBox', [{}]);\n    run();\n  });\n});\n",
+  "fragments": 11,
+  "missing": []
+ }
+}

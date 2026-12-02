@@ -45,3 +45,9 @@
 - `references/GR-XR-ASSESSMENT.md` GR/XR 上游评估：GR 端点重合 87%，XQuickEnergy 零新增贡献
 - `references/Sesame-GR/`、`references/XQuickEnergy-*/` 上游源码（取证用，GPLv3 / Apache-2.0）
 - `tools/translate_manager.py` + `tools/manual_overrides.py` Manager 翻译生成器（可复跑）
+- `tools/remaining_bodies.py` + `tools/remaining_manager_bodies.py` + `tools/apply_remaining.py`
+  第 5 批 61 个证据支撑的逐句翻译（含 8 个作用域纠偏），幂等重放
+- `rebuild/RecoveredV3328/classes/AFP33Support.h` 由 `tools/gen_support_header.py` 从
+  `__objc_arrayobj` / `__cfstring` 还原的共享静态数据（35 数组 + 9 模块 JS + UI 清单）
+- `capture/method-constants.json` / `const-arrays.json` / `ext-js-bodies.json` 逐方法常量取证
+- `rebuild/RecoveredV3328/TRANSLATION-QUEUE.md` 剩余行为翻译队列：**0 条**（58 个 TODO 已清空）

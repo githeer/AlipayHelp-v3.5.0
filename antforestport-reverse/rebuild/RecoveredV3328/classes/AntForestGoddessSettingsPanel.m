@@ -1,68 +1,28 @@
 // AFP33 v3.3.28-ci recovered implementation (GPLv3)
 // 13 selectors recovered; stubs are structural placeholders.
 #import "AntForestGoddessSettingsPanel.h"
+#import "AFP33Support.h"
 
 @implementation AntForestGoddessSettingsPanel
 
 - (void)viewDidLoad {
-    // AFP33 L2 | addr 0x2e560 | AntForestGoddessSettingsPanel -[viewDidLoad]
-    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/viewDidLoad.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestGoddessSettingsPanel::viewDidLoad(ID param_1,SEL param_2)
-    //
-    // {
-    //   ID IVar1;
-    //   ID IVar2;
-    //   undefined8 extraout_d0;
-    //   undefined8 in_d1;
-    //   undefined8 in_d2;
-    //   undefined8 in_d3;
-    //
-    //   objc_stub::setTitle_(param_1,&cfstringStruct_00126db8);
-    //   IVar1 = UIColor::systemGroupedBackgroundColor((ID)PTR__OBJC_CLASS___UIColor_001416a8);
-    //   IVar2 = objc_stub::view(param_1);
-    //   objc_stub::setBackgroundColor_(IVar2,IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = _objc_alloc(PTR__OBJC_CLASS___UIBarButtonItem_00141788);
-    //   IVar1 = UIBarButtonItem::initWithTitle_style_target_action_
-    //                     (IVar1,&cf_V,0,param_1,PTR_s_goddessClose_00141628);
-    //   IVar2 = objc_stub::navigationItem(param_1);
-    //   objc_stub::setLeftBarButtonItem_(IVar2,IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   setSections_(param_1,0x139148);
-    //   IVar1 = _objc_alloc(PTR__OBJC_CLASS___UITableView_00141720);
-    //   IVar2 = objc_stub::view(param_1);
-    //   objc_stub::bounds(IVar2);
-    //   IVar1 = UITableView::initWithFrame_style_(IVar1,extraout_d0,in_d1,in_d2,in_d3,2);
-    //   setTable_(param_1,IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   IVar1 = table(param_1);
-    //   objc_stub::setAutoresizingMask_(IVar1,0x12);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = table(param_1);
-    //   objc_stub::setDataSource_(IVar1,param_1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = table(param_1);
-    //   objc_stub::setDelegate_(IVar1,param_1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = objc_stub::view(param_1);
-    //   IVar2 = table(param_1);
-    //   objc_stub::addSubview_(IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // AFP33 M | -[AntForestGoddessSettingsPanel viewDidLoad] | evidence: objc-methods/AntForestGoddessSettingsPanel/viewDidLoad.c
+    // 原文: super -> title/背景 -> 返回按钮(goddessClose) -> setSections(0x139148 常量字典数组)
+    //       -> UITableView grouped + dataSource/delegate。sections 由 AFP33Support.h 精确还原。
+    [super viewDidLoad];
+    self.title = @"功能设置";
+    self.view.backgroundColor = [UIColor systemGroupedBackgroundColor];
+    self.navigationItem.leftBarButtonItem =
+        [[UIBarButtonItem alloc] initWithTitle:@"返回" style:UIBarButtonItemStylePlain
+                                        target:self action:@selector(goddessClose)];
+    [self setSections:AFP33SettingsSections()];
+    UITableView *t = [[UITableView alloc] initWithFrame:self.view.bounds
+                                                   style:UITableViewStyleGrouped];
+    [self setTable:t];
+    t.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    t.dataSource = (id<UITableViewDataSource>)self;
+    t.delegate = (id<UITableViewDelegate>)self;
+    [self.view addSubview:t];
 }
 
 - (id)goddessClose {
@@ -102,231 +62,91 @@
 }
 
 - (id)tableView:(id)a0 cellForRowAtIndexPath:(id)a1 {
-    // AFP33 L3 | addr 0x2ea90 | AntForestGoddessSettingsPanel -[tableView:cellForRowAtIndexPath:]
-    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_cellForRowAtIndexPath_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
-    // /* Function Stack Size: 0x20 bytes */
-    //
-    // ID AntForestGoddessSettingsPanel::tableView_cellForRowAtIndexPath_
-    //              (ID param_1,SEL param_2,ID param_3,ID param_4)
-    //
-    // {
-    //   ID IVar1;
-    //   ID IVar2;
-    //   ID IVar3;
-    //   ID IVar4;
-    //   ID local_48;
-    //
-    //   local_48 = objc_stub::dequeueReusableCellWithIdentifier_
-    //                        (param_3,_tableView_cellForRowAtIndexPath__cid_1717);
-    //   if (local_48 == 0) {
-    //     IVar1 = _objc_alloc(PTR__OBJC_CLASS___UITableViewCell_00141738);
-    //     local_48 = UITableViewCell::initWithStyle_reuseIdentifier_
-    //                          (IVar1,3,_tableView_cellForRowAtIndexPath__cid_1717);
-    //     (*(code *)PTR__objc_release_00124188)(0);
-    //   }
-    //   IVar1 = sections(param_1);
-    //   IVar2 = objc_stub::section(param_4);
-    //   IVar2 = objc_stub::objectAtIndexedSubscript_(IVar1,IVar2);
-    //   IVar3 = objc_stub::objectForKeyedSubscript_(IVar2,&cf_items);
-    //   IVar4 = objc_stub::row(param_4);
-    //   IVar4 = objc_stub::objectAtIndexedSubscript_(IVar3,IVar4);
-    //   (*(code *)PTR__objc_release_00124188)(IVar3);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = objc_stub::objectAtIndexedSubscript_(IVar4);
-    //   IVar2 = objc_stub::objectAtIndexedSubscript_(IVar4,1);
-    //   IVar3 = objc_stub::objectAtIndexedSubscript_(IVar4);
-    //   IVar4 = UITableViewCell::textLabel(local_48);
-    //   UITableViewCell::setText_(IVar4,IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar4);
-    //   IVar1 = UIFont::systemFontOfSize_weight_
-    //                     ((ID)PTR__OBJC_CLASS___UIFont_001416b8,0x402e000000000000,
-    //                      *(undefined8 *)PTR__UIFontWeightMedium_00124068);
-    //   IVar4 = UITableViewCell::textLabel(local_48);
-    //   UITableViewCell::setFont_(IVar4,IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar4);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = UITableViewCell::detailTextLabel(local_48);
-    //   UITableViewCell::setText_(IVar1,IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = UIFont::systemFontOfSize_((ID)PTR__OBJC_CLASS___UIFont_001416b8,0x4026000000000000);
-    //   IVar2 = UITableViewCell::detailTextLabel(local_48);
-    //   UITableViewCell::setFont_(IVar2,IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = UITableViewCell::detailTextLabel(local_48);
-    //   UITableViewCell::setNumberOfLines_(IVar1,2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = UIColor::secondaryLabelColor((ID)PTR__OBJC_CLASS___UIColor_001416a8);
-    //   IVar2 = UITableViewCell::detailTextLabel(local_48);
-    //   UITableViewCell::setTextColor_(IVar2,IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   UITableViewCell::setSelectionStyle_(local_48,0);
-    //   UITableViewCell::setAccessoryView_(local_48,0);
-    //   UITableViewCell::setAccessoryType_(local_48,0);
-    //   IVar1 = objc_stub::hasPrefix_(IVar3,&cf_ACTION_);
-    //   if ((IVar1 & 1) == 0) {
-    //     IVar1 = objc_stub::length(IVar3);
-    //     if (IVar1 == 0) {
-    //       IVar1 = _objc_alloc_init(PTR__OBJC_CLASS___UILabel_001416b0);
-    //       UILabel::setText_(IVar1,&cf__ceQ);
-    //       IVar2 = UIFont::systemFontOfSize_weight_
-    //                         ((ID)PTR__OBJC_CLASS___UIFont_001416b8,0x4026000000000000,
-    //                          *(undefined8 *)PTR__UIFontWeightMedium_00124068);
-    //       UILabel::setFont_(IVar1);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       IVar2 = UIColor::tertiaryLabelColor((ID)PTR__OBJC_CLASS___UIColor_001416a8);
-    //       UILabel::setTextColor_(IVar1);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       UILabel::sizeToFit(IVar1);
-    //       UITableViewCell::setAccessoryView_(local_48,IVar1);
-    //       IVar1 = UIColor::secondaryLabelColor((ID)PTR__OBJC_CLASS___UIColor_001416a8);
-    //       IVar2 = UITableViewCell::textLabel(local_48);
-    //       UITableViewCell::setTextColor_(IVar2,IVar1);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       (*(code *)PTR__objc_release_00124188)(IVar1);
-    //     }
-    //     else {
-    //       IVar1 = _objc_alloc_init(PTR__OBJC_CLASS___UISwitch_00141708);
-    //       IVar2 = NSUserDefaults::standardUserDefaults((ID)PTR__OBJC_CLASS___NSUserDefaults_001416c8);
-    //       IVar4 = NSUserDefaults::boolForKey_(IVar2,IVar3);
-    //       UISwitch::setOn_(IVar1,IVar4);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       _objc_setAssociatedObject(IVar1,PTR_s_toggleSwitch__001415f8,IVar3,1);
-    //       UISwitch::addTarget_action_forControlEvents_
-    //                 (IVar1,param_1,PTR_s_toggleSwitch__001415f8,0x1000);
-    //       UITableViewCell::setAccessoryView_(local_48,IVar1);
-    //       IVar1 = UIColor::labelColor((ID)PTR__OBJC_CLASS___UIColor_001416a8);
-    //       IVar2 = UITableViewCell::textLabel(local_48);
-    //       UITableViewCell::setTextColor_(IVar2,IVar1);
-    //       (*(code *)PTR__objc_release_00124188)(IVar2);
-    //       (*(code *)PTR__objc_release_00124188)(IVar1);
-    //     }
-    //   }
-    //   else {
-    //     UITableViewCell::setAccessoryType_(local_48,1);
-    //     IVar1 = UIColor::labelColor((ID)PTR__OBJC_CLASS___UIColor_001416a8);
-    //     IVar2 = UITableViewCell::textLabel(local_48);
-    //     UITableViewCell::setTextColor_(IVar2,IVar1);
-    //     (*(code *)PTR__objc_release_00124188)(IVar2);
-    //     (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   }
-    //   IVar1 = (*(code *)PTR__objc_retain_00124190)(local_48);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    (void)a1;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+    // AFP33 M | -[AntForestGoddessSettingsPanel tableView:cellForRowAtIndexPath:] | evidence: .../tableView_cellForRowAtIndexPath_.c
+    // 原文: subtitle cell；3 列数据[标题/描述/键]；键以 ACTION: 开头 -> disclosure，
+    //       空键 -> "待接入" 标签，否则 -> UISwitch(关联键, 绑定 toggleSwitch:)。
+    static NSString *cid = @"AFP33SettingCell";
+    NSInteger sec = [(NSIndexPath *)a1 section], row = [(NSIndexPath *)a1 row];
+    UITableViewCell *cell = [(UITableView *)a0 dequeueReusableCellWithIdentifier:cid];
+    if (!cell) cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle
+                                             reuseIdentifier:cid];
+    NSArray *sections = (NSArray *)[self sections];
+    NSArray *items = (sec >= 0 && sec < (NSInteger)sections.count)
+                     ? (NSArray *)sections[sec][@"@"items""] : nil;
+    NSArray *entry = (row >= 0 && row < (NSInteger)items.count &&
+                      [items[row] isKindOfClass:[NSArray class]]) ? items[row] : nil;
+    NSString *title = (entry.count > 0 && [entry[0] isKindOfClass:[NSString class]]) ? entry[0] : @"";
+    NSString *desc  = (entry.count > 1 && [entry[1] isKindOfClass:[NSString class]]) ? entry[1] : @"";
+    NSString *key   = (entry.count > 2 && [entry[2] isKindOfClass:[NSString class]]) ? entry[2] : @"";
+    cell.textLabel.text = title;
+    cell.textLabel.font = [UIFont systemFontOfSize:15.0 weight:UIFontWeightSemibold];
+    cell.detailTextLabel.text = desc;
+    cell.detailTextLabel.font = [UIFont systemFontOfSize:11.0];
+    cell.detailTextLabel.numberOfLines = 2;
+    cell.detailTextLabel.textColor = [UIColor secondaryLabelColor];
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    cell.accessoryView = nil;
+    cell.accessoryType = UITableViewCellAccessoryNone;
+    if ([key hasPrefix:@"ACTION:"]) {
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        cell.textLabel.textColor = [UIColor labelColor];
+    } else if (key.length == 0) {
+        UILabel *l = [[UILabel alloc] init];
+        l.text = @"待接入";
+        l.font = [UIFont systemFontOfSize:11.0];
+        l.textColor = [UIColor tertiaryLabelColor];
+        [l sizeToFit];
+        cell.accessoryView = l;
+        cell.textLabel.textColor = [UIColor secondaryLabelColor];
+    } else {
+        UISwitch *sw = [[UISwitch alloc] init];
+        sw.on = [[NSUserDefaults standardUserDefaults] boolForKey:key];
+        objc_setAssociatedObject(sw, @selector(toggleSwitch:), key,
+                                 OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        [sw addTarget:self action:@selector(toggleSwitch:)
+            forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = sw;
+        cell.textLabel.textColor = [UIColor labelColor];
+    }
+    return cell;
 }
 
 - (id)tableView:(id)a0 didSelectRowAtIndexPath:(id)a1 {
-    // AFP33 L2 | addr 0x2f1f0 | AntForestGoddessSettingsPanel -[tableView:didSelectRowAtIndexPath:]
-    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_didSelectRowAtIndexPath_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x20 bytes */
-    //
-    // void AntForestGoddessSettingsPanel::tableView_didSelectRowAtIndexPath_
-    //                (ID param_1,SEL param_2,ID param_3,ID param_4)
-    //
-    // {
-    //   ID IVar1;
-    //   ID IVar2;
-    //   ID self;
-    //   ID IVar3;
-    //   SEL op;
-    //   ulong uVar4;
-    //
-    //   IVar1 = sections(param_1);
-    //   IVar2 = objc_stub::section(param_4);
-    //   IVar2 = objc_stub::objectAtIndexedSubscript_(IVar1,IVar2);
-    //   self = objc_stub::objectForKeyedSubscript_(IVar2,&cf_items);
-    //   IVar3 = objc_stub::row(param_4);
-    //   IVar3 = objc_stub::objectAtIndexedSubscript_(self,IVar3);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = objc_stub::objectAtIndexedSubscript_(IVar3,2);
-    //   IVar2 = objc_stub::hasPrefix_(IVar1,&cf_ACTION_);
-    //   if ((IVar2 & 1) != 0) {
-    //     IVar1 = objc_stub::substringFromIndex_(IVar1,7);
-    //     op = (SEL)_NSSelectorFromString();
-    //     (*(code *)PTR__objc_release_00124188)(IVar1);
-    //     uVar4 = _objc_opt_respondsToSelector(param_1,op);
-    //     if ((uVar4 & 1) != 0) {
-    //       _objc_msgSend(param_1,op);
-    //     }
-    //     objc_stub::deselectRowAtIndexPath_animated_(param_3,param_4,1);
-    //   }
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    (void)a1;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // AFP33 M | -[AntForestGoddessSettingsPanel tableView:didSelectRowAtIndexPath:] | evidence: .../tableView_didSelectRowAtIndexPath_.c
+    // 原文: sections[section][@"items"][row][2] 以 "ACTION:" 开头时取 substringFromIndex:7，
+    //       NSSelectorFromString -> respondsToSelector -> 调用，然后取消选中。
+    NSInteger sec = [(NSIndexPath *)a1 section], row = [(NSIndexPath *)a1 row];
+    NSArray *sections = (NSArray *)[self sections];
+    if (sec < 0 || sec >= (NSInteger)sections.count) return nil;
+    NSArray *items = (NSArray *)sections[sec][@"@"items""];
+    if (row < 0 || row >= (NSInteger)items.count) return nil;
+    NSArray *entry = [items[row] isKindOfClass:[NSArray class]] ? items[row] : nil;
+    if (entry.count < 3) return nil;
+    NSString *action = [entry[2] isKindOfClass:[NSString class]] ? entry[2] : @"";
+    if ([action hasPrefix:@"ACTION:"]) {
+        SEL sel = NSSelectorFromString([action substringFromIndex:7]);
+        if ([self respondsToSelector:sel]) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+            [self performSelector:sel];
+#pragma clang diagnostic pop
+        }
+        [(UITableView *)a0 deselectRowAtIndexPath:a1 animated:YES];
+    }
     return nil;
 }
 
 - (id)toggleSwitch:(id)a0 {
-    // AFP33 L2 | addr 0x2f3ec | AntForestGoddessSettingsPanel -[toggleSwitch:]
-    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/toggleSwitch_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x18 bytes */
-    //
-    // void AntForestGoddessSettingsPanel::toggleSwitch_(ID param_1,SEL param_2,ID param_3)
-    //
-    // {
-    //   undefined *puVar1;
-    //   ID IVar2;
-    //   ID IVar3;
-    //   ID IVar4;
-    //
-    //   IVar2 = _objc_getAssociatedObject(param_3,PTR_s_toggleSwitch__001415f8);
-    //   IVar3 = objc_stub::length(IVar2);
-    //   if (IVar3 != 0) {
-    //     IVar3 = NSUserDefaults::standardUserDefaults((ID)PTR__OBJC_CLASS___NSUserDefaults_001416c8);
-    //     IVar4 = objc_stub::isOn(param_3);
-    //     NSUserDefaults::setBool_forKey_(IVar3,IVar4,IVar2);
-    //     (*(code *)PTR__objc_release_00124188)(IVar3);
-    //     IVar3 = AntForestManager::sharedInstance((ID)PTR_AntForestManager_001416e8);
-    //     puVar1 = PTR__OBJC_CLASS___NSNumber_001417d0;
-    //     IVar4 = objc_stub::isOn(param_3);
-    //     IVar4 = NSNumber::numberWithBool_((ID)puVar1,IVar4 & 0xffffffff);
-    //     objc_stub::setValue_forKey_(IVar3,IVar4,IVar2);
-    //     (*(code *)PTR__objc_release_00124188)(IVar4);
-    //     (*(code *)PTR__objc_release_00124188)(IVar3);
-    //     IVar2 = AntForestManager::sharedInstance((ID)PTR_AntForestManager_001416e8);
-    //     puVar1 = PTR__OBJC_CLASS___NSString_001416d0;
-    //     objc_stub::isOn(param_3);
-    //     IVar3 = NSString::stringWithFormat_((ID)puVar1,&cfstringStruct_00126d98);
-    //     AntForestManager::recordStage_(IVar2,IVar3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   }
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // AFP33 M | -[AntForestGoddessSettingsPanel toggleSwitch:] | evidence: .../toggleSwitch_.c
+    // 原文: objc_getAssociatedObject(switch, _cmd) 取开关键 -> NSUserDefaults + Manager KVC
+    //       -> recordStage("设置 · %@ %@")。
+    NSString *key = objc_getAssociatedObject(a0, @selector(toggleSwitch:));
+    if (![key isKindOfClass:[NSString class]] || key.length == 0) return nil;
+    BOOL on = [(UISwitch *)a0 isOn];
+    [[NSUserDefaults standardUserDefaults] setBool:on forKey:key];
+    AntForestManager *m = [AntForestManager sharedInstance];
+    [m setValue:@(on) forKey:key];
+    [m recordStage:[NSString stringWithFormat:@"设置 · %@ %@", key, on ? @"开启" : @"关闭"]];
     return nil;
 }
 

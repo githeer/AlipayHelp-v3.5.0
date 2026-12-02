@@ -95,5 +95,40 @@
 python tools/analyze_all_targets.py      # 符号冲突分析 -> capture/full-recovery-plan.json
 python tools/translate_all.py            # ObjC 全量 -> RecoveredV3328/classes + merged 文件
 python tools/translate_c_functions.py    # C 全量    -> RecoveredV3328/c-functions
+python tools/gen_support_header.py       # 静态常量   -> classes/AFP33Support.h
+python tools/translate_short_methods.py --all   # 第 1–4 批逐句翻译（幂等）
+python tools/apply_remaining.py                # 第 5 批 61 个条目（幂等）
 cd rebuild && make                       # macOS + Xcode
 ```
+
+## 第 5 批：58 个结构占位全部清空（2026-12-02）
+
+用户「58 个全部攻，不分批了」。此前队列里的 L2/L3 方法体只是「逐行伪代码注释 + TODO」，
+本轮把它们全部换成有证据支撑的 ObjC 实现，`translation-queue.json` 归零。
+
+| 类别 | 数量 | 主要依据 |
+|---|---:|---|
+| ExtModules | 11 | `AFXExtOrder` / `AFXExtMeta` / 9 段 JS body（0x139550 等常量数组 + `__cfstring` 片段） |
+| HomePanel | 5 | 4 个开关 key、4 个按钮标题/图标、日志 cell 与布局常量 |
+| TaskListPanel | 7 | 5 级覆盖清单（0x1388f0…）、5 档 badge 文案与颜色 |
+| GoddessSettingsPanel | 4 | 4 个 `@{t, items}` 分区（0x139640…）与 ACTION 行 |
+| GoddessPanel | 8 | 日志分类关键字、Tab 标题/图标、Toast、表格与自动布局 |
+| Manager | 23 | 逐方法机器码常量引用 + RPC 模板 + 节流/回执/日志导出逻辑 |
+
+取证与重放工具：`tools/dump_cfstrings.py`、`tools/scan_const_refs.py`、
+`tools/dump_const_arrays.py`、`tools/dump_js_bodies.py`、`tools/slim_decomp.py`、
+`tools/gen_support_header.py`、`tools/remaining_bodies.py`、
+`tools/remaining_manager_bodies.py`、`tools/apply_remaining.py`。
+证据产物：`capture/constants-arm64.json`、`capture/method-constants.json`、
+`capture/const-arrays.json`、`capture/ext-js-bodies.json`、`capture/decompiled-arm64/slim/`。
+
+8 个 `AntForestManager` 方法在二进制里只有 `+` 类方法：5 个删掉误产的实例占位
+（骨架已实现 `+` 版本），3 个（`noteRpcSent`、`afpDescribeProbe:`、`afpPickWuaFromProbe:`）
+重建为真正的 `+` 实现并补私有声明。`apply_remaining.py` 同时把 BOOL / void / NSInteger /
+NSTimeInterval 签名同步回 `.h`，并补齐所需 `#import`。
+
+### 诚实边界
+- 这些实现是**对 Ghidra 伪代码的逐句语义还原**，不是原作者源码；伪代码里被 ARC 优化掉的
+  retain/release、寄存器复用导致的可变参数丢失，按最合理的调用链补齐并在注释中标注。
+- UI 精确样式、RPC 的服务端语义、动态 Hook 时机仍需动态取证。
+- 融合 GR 的部分按 GPLv3；骨架 MIT。
