@@ -34,6 +34,11 @@ jobs:
             grep -a -E 'error:|fatal error:|make: \*\*\*|warning:' build.log | head -80 || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          # Also emit workflow annotations, which are readable on the public run page.
+          grep -a -E 'error:|fatal error:|make: \*\*\*' build.log | head -20 | while IFS= read -r line; do
+            esc=$(printf '%s' "$line" | sed -e 's/%/%25/g' -e 's/\r/%0D/g')
+            echo "::error::${esc}"
+          done
 
       - name: Upload dylib
         uses: actions/upload-artifact@v4
