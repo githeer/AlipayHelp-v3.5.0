@@ -56,6 +56,11 @@ def add(target, sign, sel, tpl, consts=()):
     if missing:
         raise ValueError(f"{sign}[{sel}] references missing constants {missing} "
                          f"(available 0..{len(kw) - 1})")
+    # $k<N> already renders as a complete @"..." literal.  Wrapping it in
+    # another pair of quotes produces @"@"text"" and breaks the parser.
+    wrapped = re.findall(r'@?"\$k\d+', tpl)
+    if wrapped:
+        raise ValueError(f"{sign}[{sel}] wraps a constant placeholder in quotes: {wrapped}")
     BODIES[(target, sign, sel)] = Template(tpl).substitute(kw)
 
 
@@ -83,13 +88,13 @@ add(EXT, "+", "moduleIdForURL:", r"""+ (id)moduleIdForURL:(id)a0 {
     if (!a0) return nil;
     NSString *s = [[(NSURL *)a0 absoluteString] lowercaseString];
     if (s.length == 0) return nil;
-    for (NSString *x in @["$k0", "$k1", "$k2", "$k3", "$k4", "$k5"]) {
+    for (NSString *x in @[$k0, $k1, $k2, $k3, $k4, $k5]) {
         if ([s containsString:x]) return nil;
     }
     if ([AntForestManager isManorURL:(NSURL *)a0]) return nil;
     NSDictionary *meta = AFP33ExtMeta();
     for (NSString *mid in AFP33ExtOrder()) {
-        for (NSString *key in (NSArray *)meta[mid][@"$k6"]) {
+        for (NSString *key in (NSArray *)meta[mid][$k6]) {
             NSString *lower = [key lowercaseString];
             if (lower.length && [s containsString:lower]) return mid;
         }
@@ -136,11 +141,11 @@ add(EXT, "-", "enabledForModule:", r"""- (BOOL)enabledForModule:(id)a0 {
     static NSDictionary *map = nil;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        map = @{ @"$k0": @"enableModuleGoldenbean", @"$k1": @"enableModuleAntstall",
-                 @"$k2": @"enableModuleSports",     @"$k3": @"enableModuleNeverland",
-                 @"$k4": @"enableModuleLoanpromo",  @"$k5": @"enableModuleReading",
-                 @"$k6": @"enableModuleDodo",       @"$k7": @"enableModuleSesame",
-                 @"$k8": @"enableAutoManor" };
+        map = @{ $k0: @"enableModuleGoldenbean", $k1: @"enableModuleAntstall",
+                 $k2: @"enableModuleSports",     $k3: @"enableModuleNeverland",
+                 $k4: @"enableModuleLoanpromo",  $k5: @"enableModuleReading",
+                 $k6: @"enableModuleDodo",       $k7: @"enableModuleSesame",
+                 $k8: @"enableAutoManor" };
     });
     NSString *key = map[(NSString *)a0];
     if (!key) return NO;
@@ -158,8 +163,8 @@ add(EXT, "-", "cooldownPassedForModule:now:", r"""- (BOOL)cooldownPassedForModul
     if (!last) return YES;
     if (a1 - [(NSNumber *)last doubleValue] < 1800.0) return NO;
     NSDictionary *d = [(NSMutableDictionary *)[self daily] objectForKey:a0];
-    if ([d[@"$k0"] isEqualToString:[self todayKey]]) {
-        return [d[@"$k1"] integerValue] <= 11;
+    if ([d[$k0] isEqualToString:[self todayKey]]) {
+        return [d[$k1] integerValue] <= 11;
     }
     return YES;
 }""", K("-", "AntForestExtModules", "cooldownPassedForModule:now:"))
@@ -171,9 +176,9 @@ add(EXT, "-", "markRunForModule:now:", r"""- (void)markRunForModule:(id)a0 now:(
     NSString *today = [self todayKey];
     NSDictionary *old = [(NSMutableDictionary *)[self daily] objectForKey:a0];
     NSInteger n = 1;
-    if ([old[@"$k0"] isEqualToString:today]) n = [old[@"$k1"] integerValue] + 1;
+    if ([old[$k0] isEqualToString:today]) n = [old[$k1] integerValue] + 1;
     [(NSMutableDictionary *)[self daily]
-        setObject:@{ @"$k0": today, @"$k1": @(n) } forKey:a0];
+        setObject:@{ $k0: today, $k1: @(n) } forKey:a0];
 }""", K("-", "AntForestExtModules", "markRunForModule:now:"))
 
 add(EXT, "-", "runAllRegisteredModules", r"""- (id)runAllRegisteredModules {
@@ -708,7 +713,7 @@ add(GSET, "-", "tableView:didSelectRowAtIndexPath:", r"""- (id)tableView:(id)a0 
     NSInteger sec = [(NSIndexPath *)a1 section], row = [(NSIndexPath *)a1 row];
     NSArray *sections = (NSArray *)[self sections];
     if (sec < 0 || sec >= (NSInteger)sections.count) return nil;
-    NSArray *items = (NSArray *)sections[sec][@"$k0"];
+    NSArray *items = (NSArray *)sections[sec][$k0];
     if (row < 0 || row >= (NSInteger)items.count) return nil;
     NSArray *entry = [items[row] isKindOfClass:[NSArray class]] ? items[row] : nil;
     if (entry.count < 3) return nil;
@@ -757,7 +762,7 @@ add(GSET, "-", "tableView:cellForRowAtIndexPath:", r"""- (id)tableView:(id)a0 ce
                                              reuseIdentifier:cid];
     NSArray *sections = (NSArray *)[self sections];
     NSArray *items = (sec >= 0 && sec < (NSInteger)sections.count)
-                     ? (NSArray *)sections[sec][@"$k0"] : nil;
+                     ? (NSArray *)sections[sec][$k0] : nil;
     NSArray *entry = (row >= 0 && row < (NSInteger)items.count &&
                       [items[row] isKindOfClass:[NSArray class]]) ? items[row] : nil;
     NSString *title = (entry.count > 0 && [entry[0] isKindOfClass:[NSString class]]) ? entry[0] : @"";
@@ -1032,7 +1037,8 @@ add(GOD, "-", "viewDidLoad", r"""- (void)viewDidLoad {
     [root addSubview:backdrop];
 
     UILabel *title = [[UILabel alloc] init];
-    title.text = [NSString stringWithFormat:$k0, @"v3.3.28-ci"];
+    // Evidence __cfstring is a %s format: pass a C string, not an NSString *.
+    title.text = [NSString stringWithFormat:$k0, [@"v3.3.28-ci" UTF8String]];
     title.font = [UIFont systemFontOfSize:20.0 weight:UIFontWeightBold];
     title.textColor = [UIColor whiteColor];
     title.translatesAutoresizingMaskIntoConstraints = NO;

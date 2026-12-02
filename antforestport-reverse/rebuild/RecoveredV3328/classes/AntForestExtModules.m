@@ -66,13 +66,13 @@
     if (!a0) return nil;
     NSString *s = [[(NSURL *)a0 absoluteString] lowercaseString];
     if (s.length == 0) return nil;
-    for (NSString *x in @["@"180020010001247580"", "@"60000002"", "@"antocean"", "@"2021003115672468"", "@"antforest"", "@"antmember.forest""]) {
+    for (NSString *x in @[@"180020010001247580", @"60000002", @"antocean", @"2021003115672468", @"antforest", @"antmember.forest"]) {
         if ([s containsString:x]) return nil;
     }
     if ([AntForestManager isManorURL:(NSURL *)a0]) return nil;
     NSDictionary *meta = AFP33ExtMeta();
     for (NSString *mid in AFP33ExtOrder()) {
-        for (NSString *key in (NSArray *)meta[mid][@"@"urlKeys""]) {
+        for (NSString *key in (NSArray *)meta[mid][@"urlKeys"]) {
             NSString *lower = [key lowercaseString];
             if (lower.length && [s containsString:lower]) return mid;
         }
@@ -132,11 +132,11 @@
     static NSDictionary *map = nil;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        map = @{ @"@"goldenbean"": @"enableModuleGoldenbean", @"@"antstall"": @"enableModuleAntstall",
-                 @"@"sports"": @"enableModuleSports",     @"@"neverland"": @"enableModuleNeverland",
-                 @"@"loanpromo"": @"enableModuleLoanpromo",  @"@"reading"": @"enableModuleReading",
-                 @"@"dodo"": @"enableModuleDodo",       @"@"sesame"": @"enableModuleSesame",
-                 @"@"manor_game"": @"enableAutoManor" };
+        map = @{ @"goldenbean": @"enableModuleGoldenbean", @"antstall": @"enableModuleAntstall",
+                 @"sports": @"enableModuleSports",     @"neverland": @"enableModuleNeverland",
+                 @"loanpromo": @"enableModuleLoanpromo",  @"reading": @"enableModuleReading",
+                 @"dodo": @"enableModuleDodo",       @"sesame": @"enableModuleSesame",
+                 @"manor_game": @"enableAutoManor" };
     });
     NSString *key = map[(NSString *)a0];
     if (!key) return NO;
@@ -164,8 +164,8 @@
     if (!last) return YES;
     if (a1 - [(NSNumber *)last doubleValue] < 1800.0) return NO;
     NSDictionary *d = [(NSMutableDictionary *)[self daily] objectForKey:a0];
-    if ([d[@"@"day""] isEqualToString:[self todayKey]]) {
-        return [d[@"@"count""] integerValue] <= 11;
+    if ([d[@"day"] isEqualToString:[self todayKey]]) {
+        return [d[@"count"] integerValue] <= 11;
     }
     return YES;
 }
@@ -177,9 +177,9 @@
     NSString *today = [self todayKey];
     NSDictionary *old = [(NSMutableDictionary *)[self daily] objectForKey:a0];
     NSInteger n = 1;
-    if ([old[@"@"day""] isEqualToString:today]) n = [old[@"@"count""] integerValue] + 1;
+    if ([old[@"day"] isEqualToString:today]) n = [old[@"count"] integerValue] + 1;
     [(NSMutableDictionary *)[self daily]
-        setObject:@{ @"@"day"": today, @"@"count"": @(n) } forKey:a0];
+        setObject:@{ @"day": today, @"count": @(n) } forKey:a0];
 }
 
 - (id)resetCooldownForModule:(id)a0 {

@@ -4,6 +4,7 @@
 #import "AntForestTaskListPanel.h"
 #import "AntForestManager.h"
 #import "AFP33Support.h"
+#import <QuartzCore/QuartzCore.h>
 
 @implementation AntForestHomePanel
 

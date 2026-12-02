@@ -40,6 +40,10 @@ for _f in ("AntForestExtModules.m", "AntForestHomePanel.m",
 PREAMBLE[MGR] += ['#import "AFP33Support.h"', '#import "AntForestExtModules.h"']
 PREAMBLE[f"{CLASSES}/AntForestExtModules.m"].append('#import <objc/message.h>')
 PREAMBLE[f"{CLASSES}/AntForestGoddessPanel.m"].append('#import "UIView+Toast.h"')
+# CAGradientLayer / CALayer are QuartzCore symbols; UIKit's umbrella header does
+# not guarantee their declarations, so import the framework explicitly.
+for _f in ("AntForestHomePanel.m", "AntForestGoddessPanel.m"):
+    PREAMBLE[f"{CLASSES}/{_f}"].append('#import <QuartzCore/QuartzCore.h>')
 
 # The old generator emitted three untyped file-scope statics for noteRpcSent.
 # The real method uses function-local typed statics, so these are stale.
@@ -111,7 +115,7 @@ def sync_header(rel, signature_changes, check=False):
     return count
 
 
-def apply_file(rel, entries, check=False):
+def apply_file(rel, entries, check=False, force=False):
     p = REBUILD / rel
     lines = p.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
     changed_preamble = ensure_preamble(rel, lines)
@@ -134,7 +138,7 @@ def apply_file(rel, entries, check=False):
             continue
         end = method_span(lines, hit)
         old = "".join(lines[hit:end + 1])
-        if "AFP33 M" in old:
+        if "AFP33 M" in old and not force:
             print(f"  skip (already translated) {rel} {sign}{sel}")
             continue
         jobs.append((hit, end, sign, sel, key, body))
@@ -169,9 +173,34 @@ def apply_file(rel, entries, check=False):
     return len(jobs) + len(appends)
 
 
+BAD_LITERAL = re.compile(r'@"@"|"@"')
+UNRESOLVED = re.compile(r'\$k\d+')
+
+
+def validate_written_files(targets):
+    """Regression gate for the bug that broke CI run 46836676742.
+
+    `$k<N>` placeholders render as *complete* ObjC string literals; wrapping
+    one in another pair of quotes yields `@"@"text""` and a cascade of parse
+    errors.  Only the files this replayer writes are scanned — the untouched
+    skeleton legitimately contains `@"@"` (XMLReader.m).
+    """
+    bad = []
+    for rel in sorted(targets):
+        text = (REBUILD / rel).read_text(encoding="utf-8", errors="ignore")
+        for n, line in enumerate(text.splitlines(), 1):
+            if BAD_LITERAL.search(line) or UNRESOLVED.search(line):
+                bad.append(f"{rel}:{n}: {line.strip()[:100]}")
+    if bad:
+        raise RuntimeError("malformed ObjC literals / unresolved constant placeholders:\n  "
+                           + "\n  ".join(bad[:20]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="re-apply every body even if it is already translated")
     a = ap.parse_args()
     by_file = defaultdict(list)
     for (rel, sign, sel), body in BODIES.items():
@@ -181,9 +210,12 @@ def main():
         print(f"=== {rel} ({len(by_file[rel])} entries)")
         if a.check and not (REBUILD / rel).exists():
             raise RuntimeError(f"missing target {rel}")
-        total += apply_file(rel, by_file[rel], check=a.check)
+        total += apply_file(rel, by_file[rel], check=a.check, force=a.force)
     print(f"{'would change' if a.check else 'changed'}: {total} method blocks; "
           f"BODIES={len(BODIES)}")
+    if not a.check:
+        validate_written_files(by_file)
+        print("literal gate: clean (no nested literals, no unresolved $k placeholders)")
 
 
 if __name__ == "__main__":

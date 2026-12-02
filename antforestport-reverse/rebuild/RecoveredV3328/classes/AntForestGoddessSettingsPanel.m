@@ -72,7 +72,7 @@
                                              reuseIdentifier:cid];
     NSArray *sections = (NSArray *)[self sections];
     NSArray *items = (sec >= 0 && sec < (NSInteger)sections.count)
-                     ? (NSArray *)sections[sec][@"@"items""] : nil;
+                     ? (NSArray *)sections[sec][@"items"] : nil;
     NSArray *entry = (row >= 0 && row < (NSInteger)items.count &&
                       [items[row] isKindOfClass:[NSArray class]]) ? items[row] : nil;
     NSString *title = (entry.count > 0 && [entry[0] isKindOfClass:[NSString class]]) ? entry[0] : @"";
@@ -118,7 +118,7 @@
     NSInteger sec = [(NSIndexPath *)a1 section], row = [(NSIndexPath *)a1 row];
     NSArray *sections = (NSArray *)[self sections];
     if (sec < 0 || sec >= (NSInteger)sections.count) return nil;
-    NSArray *items = (NSArray *)sections[sec][@"@"items""];
+    NSArray *items = (NSArray *)sections[sec][@"items"];
     if (row < 0 || row >= (NSInteger)items.count) return nil;
     NSArray *entry = [items[row] isKindOfClass:[NSArray class]] ? items[row] : nil;
     if (entry.count < 3) return nil;

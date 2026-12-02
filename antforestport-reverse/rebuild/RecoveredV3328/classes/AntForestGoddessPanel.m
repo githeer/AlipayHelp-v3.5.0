@@ -4,6 +4,7 @@
 #import "AntForestGoddessSettingsPanel.h"
 #import "AFP33Support.h"
 #import "UIView+Toast.h"
+#import <QuartzCore/QuartzCore.h>
 
 @implementation AntForestGoddessPanel
 
@@ -26,7 +27,8 @@
     [root addSubview:backdrop];
 
     UILabel *title = [[UILabel alloc] init];
-    title.text = [NSString stringWithFormat:@"支付宝小助手 %s", @"v3.3.28-ci"];
+    // Evidence __cfstring is a %s format: pass a C string, not an NSString *.
+    title.text = [NSString stringWithFormat:@"支付宝小助手 %s", [@"v3.3.28-ci" UTF8String]];
     title.font = [UIFont systemFontOfSize:20.0 weight:UIFontWeightBold];
     title.textColor = [UIColor whiteColor];
     title.translatesAutoresizingMaskIntoConstraints = NO;
