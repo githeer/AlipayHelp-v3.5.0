@@ -36,6 +36,18 @@
 - 证据路径同时支持 `evidence:` 与 `完整伪代码见:`（含 Windows 反斜杠），伪码行数按真实文件统计；
   此前 13 个 Manager L3 方法（80–308 行伪码）被误算成 3–7 行，现归入相应规模档。
 
+## 已取证常量（供后续批次复用）
+
+- `__cfstring` 表条目为 32 字节：isa / flags / data(低 32 位为 vmaddr，高位为 chained-pointer 标志) / length。
+  中文字符串在 `__ustring`（UTF-16LE），英文在 `__cstring`（UTF-8）。
+- `cf_yyyy_MM_dd`=@"yyyy-MM-dd" (0x128c78)、`cf_t`=@"t" (0x128618)、`cf_items`=@"items" (0x128638)、
+  `cf__i`=@"%i" (0x12bb78)、`cf_newline_s_`=@"\n" (0x127d38)、0x127d58=@"日志已复制到剪贴板"。
+- 0x126d98=@"设置 · %@ %@"；`__objc_arrayobj` 常量数组（isa/count/arraydata 指针）可取元素：
+  0x138de8 → `@[enableAutoCollect, enableAutoRain, enableAutoWater, enableAutoManor]`，
+  0x138e90 → `@[森林, 庄园, 农场, 全部]`。
+- `__TEXT,__const` 中的颜色 double：0xec270=0.66、0xec278=0.8、0xec280=0.02、0xec288=0.05、
+  0xec290=0.55、0xec298=0.44；立即数 0x403a…=26.0、0x4026…=11.0、0x3ff0…=1.0、0x3fe8…=0.75。
+
 ## 翻译原则
 
 1. 打开 `evidence` 指向的 `.c` 伪代码，对照 `references/Sesame-GR/` 的 Java 实现确认 RPC/模块语义。
