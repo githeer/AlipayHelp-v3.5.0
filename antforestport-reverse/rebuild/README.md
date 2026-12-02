@@ -1,4 +1,9 @@
-# AntForest TrollFools Port
+# AntForest TrollFools Port（骨架原版说明）
+
+> **本项目当前发布身份：`alipayHelp 3.5.0`。** 本页是 `AntForestTrollFools-main` 骨架自带的
+> 原始说明（含其 v3.2.8 历史版本描述），保留作为来源与许可证记录。当前构建请用
+> `make`，产物为 `build/alipayHelp-3.5.0.dylib` 与 `build/alipayHelp-3.5.0-iOS14.dylib`；
+> 下方关于 `AntForestPort-v3.2.8.dylib` 的说明不适用于本交付。
 
 基于iOS巨魔插件的支付宝蚂蚁森林能量自动收取插件，支持巨魔商店 TrollStore + 巨魔注入器 TrollFools 。它不依赖 MobileSubstrate、Theos 或 CaptainHook，使用 Objective-C Runtime Hook 构建为 `arm64 + arm64e` 通用 dylib。
 

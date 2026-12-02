@@ -1039,8 +1039,9 @@ add(GOD, "-", "viewDidLoad", r"""- (void)viewDidLoad {
     [root addSubview:backdrop];
 
     UILabel *title = [[UILabel alloc] init];
-    // Evidence __cfstring is a %s format: pass a C string, not an NSString *.
-    title.text = [NSString stringWithFormat:$k0, [@"v3.3.28-ci" UTF8String]];
+    // Evidence __cfstring is @"支付宝小助手 %s" (a %s format, hence UTF8String).
+    // Product identity override: this rebuild ships as alipayHelp 3.5.0.
+    title.text = [NSString stringWithFormat:@"alipayHelp %s", [@"3.5.0" UTF8String]];
     title.font = [UIFont systemFontOfSize:20.0 weight:UIFontWeightBold];
     title.textColor = [UIColor whiteColor];
     title.translatesAutoresizingMaskIntoConstraints = NO;

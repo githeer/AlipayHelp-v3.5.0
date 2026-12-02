@@ -1,4 +1,8 @@
-# v3.3.28-ci 全量还原产物（GPLv3）
+# alipayHelp 3.5.0 · 全量还原产物（GPLv3）
+
+> 取证来源是 `AntForestPort-v3.3.28-ci.dylib`；标题中的 `3.5.0` 是**本交付项目的发布版本**。
+> 目录名 `RecoveredV3328/` 与生成文件头注释里的 `v3.3.28-ci` 仍指该来源二进制，刻意保留。
+> 产品身份（面板标题 / 版本 / 日志标签）由 `tools/apply_remaining.py` 在重放链最后一步统一写入。
 
 按用户「没有优先，全部攻」决策，把 arm64 符号表里的**全部** ObjC 方法与 C 函数
 落地成可编译源码。骨架仍然是 `AntForestTrollFools-main`（main），未使用 3.3.1。

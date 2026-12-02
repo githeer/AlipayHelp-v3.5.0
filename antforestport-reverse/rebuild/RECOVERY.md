@@ -167,3 +167,30 @@ rebuild/
   比第 4 批的 1.77 MB 更大，对应 58 个方法体由空壳换成真实实现）。
   第 5 批「58 个全部攻」至此完成：队列 0、本地 12/12、云端 iOS15/iOS14 × arm64/arm64e 四份
   dylib 全部编译成功。
+
+## 项目重命名：alipayHelp 3.5.0（2026-12-02 第十一轮）
+
+用户要求「项目名称改为 alipayHelp，版本号为 3.5.0」。按**产品身份改、取证证据不改**的边界执行：
+
+- **单一事实来源**：`rebuild/Makefile` 新增 `PRODUCT := alipayHelp`、`VERSION := 3.5.0`；
+  目标改为 `build/alipayHelp-3.5.0.dylib` / `build/alipayHelp-3.5.0-iOS14.dylib`，
+  4 个中间 slice 产物也改用 `$(PRODUCT)` 前缀。CI workflow 改名 `build-alipayhelp`，
+  artifact 改名 `alipayHelp-3.5.0`。
+- **运行时可见标识**：`AntForestGoddessPanel -viewDidLoad` 标题由证据常量
+  `@"支付宝小助手 %s"` 改为 `@"alipayHelp %s"`，版本实参 `@"v3.3.28-ci"` → `@"3.5.0"`
+  （保留 `%s` 格式与 `UTF8String`，注释里注明证据原文）；两个 merged 编译源里的
+  `NSLog(@"[AntForestPort]…")` / JS `console.log('[AntForestPort]…')`、
+  `# AntForestPort 日志`、`AntForestPort-Ocean 收取日志` 统一改为 `alipayHelp`。
+- **可重放**：品牌替换作为 `tools/apply_remaining.py` 的最后一步 `apply_product_brand()`
+  （幂等），与 `validate_written_files()` 一起执行；`remaining_bodies.py` 管面板标题。
+  重跑 `translate_all.py` / `integrate_manager.py` 后再执行 `apply_remaining.py` 即可恢复身份。
+- **刻意保留**（否则破坏证据链或既有数据）：`capture/` 取证产物、`analysis.md` /
+  `evidence-ledger.md` / `diff.md` 等证据文档中的 `v3.3.28-ci`；生成文件头的
+  「AFP33 v3.3.28-ci recovered」注释；运行时数据目录
+  `/var/mobile/Documents/AntForestPort` 与 `afp_log_latest.txt`；骨架原文件
+  `PortEntry.m` / `AntForestManager.m`（保持「骨架未改动」的诚实边界）；
+  本地顶层目录名 `antforestport-reverse/`（`.gitignore`、CI `working-directory` 与
+  13+ 个取证脚本的硬编码绝对路径依赖它）。
+- 用户在浏览器侧同步把 GitHub 仓库重命名为 **`githeer/AlipayHelp-v3.5.0`**；
+  本地 `origin` 已更新为新 URL，旧路径由 GitHub 301 重定向。CI workflow 位于仓库根
+  `.github/workflows/build.yml`，不受仓库改名影响。

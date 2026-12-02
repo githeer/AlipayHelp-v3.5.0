@@ -1,10 +1,31 @@
-# antforestport-reverse — 逆向交付
+# alipayHelp 3.5.0 — 逆向还原交付
 
-- 目标: `AntForestPort-v3.3.28-ci.dylib`（3,011,384 字节，fat arm64 + arm64e，未加密）
-- 骨架: `AntForestTrollFools-main`（用户指定，未使用 3.3.1）
-- 交付: ① 静态分析报告 ② 源码骨架还原（可编译占位 + class-dump 等价头文件）③ **Ghidra 批量反编译的方法体 C 伪代码**
-- 还原程度: 符号/字符串证据完整恢复；**方法体已用 Ghidra 反编译**（692 个 ObjC 方法 + 1543 个 C 函数伪代码）。仍是 C 伪代码而非可直接编译的 ObjC 源码，需人工翻译。
-- **编译约束**: iOS dylib 只能在 macOS + Xcode 编译，本机 Windows 无法编译；用户已确认本阶段只做反编译产物。
+## 项目身份
+
+| 项 | 值 |
+|---|---|
+| 项目名称 | `alipayHelp` |
+| 发布版本 | `3.5.0` |
+| 构建产物 | `alipayHelp-3.5.0.dylib`、`alipayHelp-3.5.0-iOS14.dylib`（arm64 + arm64e） |
+| CI artifact | `alipayHelp-3.5.0` |
+| GitHub 仓库 | `githeer/AlipayHelp-v3.5.0` |
+| 逆向依据（取证来源） | `AntForestPort-v3.3.28-ci.dylib`（3,011,384 字节，fat arm64 + arm64e，未加密） |
+| 骨架 | `AntForestTrollFools-main`（用户指定，未使用 3.3.1） |
+
+> **版本口径**：`v3.3.28-ci` 是**被逆向的原始二进制版本**，只保留在 `capture/` 取证产物、
+> `analysis.md` / `evidence-ledger.md` / `diff.md` 等证据文档，以及「据 v3.3.28-ci 还原」
+> 一类注释里，不随本项目发布版本变更。本项目自身的面板显示、`NSLog` 标签、
+> 日志导出标题、dylib 文件名与 CI artifact 统一为 `alipayHelp` / `3.5.0`。
+>
+> **仓库已改名**：GitHub 仓库由用户重命名为 `githeer/AlipayHelp-v3.5.0`。
+> **刻意未改名的部分**：本地顶层目录仍是 `antforestport-reverse/`（`.gitignore`、
+> CI `working-directory` 与 13+ 个取证脚本里的硬编码绝对路径依赖它）；
+> 运行时数据目录 `/var/mobile/Documents/AntForestPort` 也保留（取证到的真实路径，
+> 兼容既有日志）。三者都不影响产品身份与构建产物名。
+
+- 交付: ① 静态分析报告 ② 源码骨架还原 + 全量方法体逐句翻译（翻译队列已清零）③ **Ghidra 批量反编译的方法体 C 伪代码**
+- 还原程度: 符号/字符串证据完整恢复；**方法体已用 Ghidra 反编译**（692 个 ObjC 方法 + 1543 个 C 函数伪代码）。
+- **编译约束**: iOS dylib 只能在 macOS + Xcode 编译，本机 Windows 无法编译；由 GitHub Actions `macos-latest` 云端验证（编译结果见 `rebuild/RECOVERY.md`）。
 - 安全检测: 未执行（无 Docker daemon，且目标非上线服务），见 security.md。
 
 ## 快速结论
@@ -18,7 +39,7 @@
 - **方法体伪代码在 `capture/decompiled-arm64/`**：`objc-methods/<类>/<方法>.c` 和 `c-functions/`。见该目录 `README.md`。
 - 工具环境（JDK 25 + Ghidra 12.2，含下载地址/校验/复现命令）见 `tools/ENVIRONMENT.md`。
 - 继续还原流程：查 `capture/decompiled-arm64/objc-methods/` 对应方法体 → 对照 `analysis.md`/`evidence-ledger.md` 确认证据 → 人工翻译成 ObjC → 移植到 `rebuild/`。
-- 编译（需在 Mac 上）：进入 `rebuild/` 执行 `make`（arm64+arm64e 通用 dylib）；`make test` 跑骨架测试。
+- 编译（需在 Mac 上）：进入 `rebuild/` 执行 `make`，产出 `build/alipayHelp-3.5.0.dylib` 与 `build/alipayHelp-3.5.0-iOS14.dylib`（均为 arm64+arm64e 通用 dylib）；`make test` 跑骨架测试。版本/产品名集中在 Makefile 的 `PRODUCT` / `VERSION`。
 
 ## 证据边界（没有证据所以未还原）
 - 方法体伪代码是 **C 语言**（Ghidra 产出），不是原始 ObjC 源码；参数/返回类型为 Ghidra 推测（`int param_1`、`ID IVar2`）。
@@ -48,8 +69,8 @@
 - `tools/remaining_bodies.py` + `tools/remaining_manager_bodies.py` + `tools/apply_remaining.py`
   第 5 批 61 个证据支撑的逐句翻译（含 8 个作用域纠偏），幂等重放；
   `--force` 用于模板改动后重放，`add()` 带 `$k` 越界/引号守卫，写出后有字面量回归门禁
-- `../.github/workflows/build.yml` macOS CI（`xcrun --sdk iphoneos`）；失败时把 `build.log`
-  写进 job summary 并发出 `::error::` 注解，未登录态可从 check-run annotations 读编译错误
+- `../.github/workflows/build.yml` macOS CI（`build-alipayhelp` / artifact `alipayHelp-3.5.0`）；
+  失败时把 `build.log` 写进 job summary 并发出 `::error::` 注解，未登录态可从 check-run annotations 读编译错误
 - `rebuild/RecoveredV3328/classes/AFP33Support.h` 由 `tools/gen_support_header.py` 从
   `__objc_arrayobj` / `__cfstring` 还原的共享静态数据（35 数组 + 9 模块 JS + UI 清单）
 - `capture/method-constants.json` / `const-arrays.json` / `ext-js-bodies.json` 逐方法常量取证

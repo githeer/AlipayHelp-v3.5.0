@@ -196,6 +196,35 @@ def validate_written_files(targets):
                            + "\n  ".join(bad[:20]))
 
 
+# Product identity for THIS rebuilt project.  Applied here, in the final pass of
+# the documented replay chain, so re-running translate_all.py / integrate_manager.py
+# cannot silently restore the source binary's log tags.  Evidence-derived data
+# paths (/var/mobile/Documents/AntForestPort, afp_log_latest.txt) and evidence
+# comments stay untouched on purpose: they describe the binary we reverse-engineered.
+BRAND_FILES = (MGR, "PortEntryV3328Merged.m")
+BRAND_MAP = (
+    ("[AntForestPort]", "[alipayHelp]"),
+    ("# AntForestPort 日志", "# alipayHelp 日志"),
+    ("AntForestPort-Ocean 收取日志", "alipayHelp 收取日志"),
+)
+
+
+def apply_product_brand():
+    touched = 0
+    for rel in BRAND_FILES:
+        p = REBUILD / rel
+        if not p.exists():
+            continue
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        new = text
+        for old, repl in BRAND_MAP:
+            new = new.replace(old, repl)
+        if new != text:
+            p.write_text(new, encoding="utf-8")
+            touched += 1
+    return touched
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -214,7 +243,9 @@ def main():
     print(f"{'would change' if a.check else 'changed'}: {total} method blocks; "
           f"BODIES={len(BODIES)}")
     if not a.check:
+        branded = apply_product_brand()
         validate_written_files(by_file)
+        print(f"product brand: alipayHelp 3.5.0 ({branded} files updated)")
         print("literal gate: clean (no nested literals, no unresolved $k placeholders)")
 
 

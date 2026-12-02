@@ -48,11 +48,14 @@ JAVA_HOME="E:/Downloads/AntForestTrollFools-main/main/antforestport-reverse/tool
 
 ## 编译方案（已解决）
 - iOS dylib 仍必须在 macOS + Xcode + iPhoneOS SDK 编译，本机 Windows 无法直接完成。
-- 已改为 **GitHub Actions `macos-latest` runner** 云端编译：`.github/workflows/build.yml`，
-  推送 `main` 自动 `make` 并上传 `arm64 + arm64e` Artifact。用户身边无 macOS 设备也可用。
+- 已改为 **GitHub Actions `macos-latest` runner** 云端编译：`.github/workflows/build.yml`
+  （`build-alipayhelp`），推送 `main` 自动 `make` 并上传 `arm64 + arm64e` Artifact
+  `alipayHelp-3.5.0`（产物为 `alipayHelp-3.5.0.dylib` / `alipayHelp-3.5.0-iOS14.dylib`）。
+  用户身边无 macOS 设备也可用。
 - 注意：`macos-14` 标签在该账号下会被立即 cancelled，必须用 `macos-latest`。
 - 推送需走本机代理：`git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push`。
 
 ## 仍未解决
 - 反编译产出的是 C 伪代码 + 函数边界；全量还原产物（`rebuild/RecoveredV3328/`）已做到
-  符号全覆盖且可编译，但绝大多数新增方法仍是结构占位，需人工逐句翻译才能「能跑」。
+  符号全覆盖、结构占位队列清零（见 `TRANSLATION-QUEUE.md`）并通过 macOS 云端编译，
+  但 UI 精确样式、RPC 服务端语义、动态 Hook 时机仍需动态取证，不等同于原作者源码。
