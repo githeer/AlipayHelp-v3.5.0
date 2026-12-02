@@ -337,35 +337,15 @@
 }
 
 - (id)unregisterModule:(id)a0 {
-    // AFP33 L2 | addr 0xd7fec | AntForestExtModules -[unregisterModule:]
+    // AFP33 M | addr 0xd7fec | -[AntForestExtModules unregisterModule:]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/unregisterModule_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x18 bytes */
-    //
-    // void AntForestExtModules::unregisterModule_(ID param_1,SEL param_2,ID param_3)
-    //
-    // {
-    //   ID IVar1;
-    //
-    //   IVar1 = objc_stub::length(param_3);
-    //   if (IVar1 != 0) {
-    //     IVar1 = bridges(param_1);
-    //     objc_stub::removeObjectForKey_(IVar1,param_3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar1);
-    //     IVar1 = urls(param_1);
-    //     objc_stub::removeObjectForKey_(IVar1,param_3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   }
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: if (length(param_3) != 0) { removeObjectForKey_(bridges(self), param_3);
+    //                                  removeObjectForKey_(urls(self), param_3); }
+    // bridges 是 +0x10 的 NSMapTable，urls 是 +0x18 的 NSMutableDictionary。
+    if ([(NSString *)a0 length] != 0) {
+        [(NSMapTable *)[self bridges] removeObjectForKey:a0];
+        [(NSMutableDictionary *)[self urls] removeObjectForKey:a0];
+    }
     return nil;
 }
 
@@ -521,33 +501,13 @@
 }
 
 - (id)todayKey {
-    // AFP33 L2 | addr 0xd85e4 | AntForestExtModules -[todayKey]
+    // AFP33 M | addr 0xd85e4 | -[AntForestExtModules todayKey]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/todayKey.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // ID AntForestExtModules::todayKey(ID param_1,SEL param_2)
-    //
-    // {
-    //   ID IVar1;
-    //   ID IVar2;
-    //
-    //   IVar1 = _objc_alloc_init(PTR__OBJC_CLASS___NSDateFormatter_00141728);
-    //   NSDateFormatter::setDateFormat_(IVar1,&cf_yyyy_MM_dd);
-    //   IVar2 = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //   IVar1 = NSDateFormatter::stringFromDate_(IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+    // 原文: NSDateFormatter alloc/init -> setDateFormat_(cf_yyyy_MM_dd)
+    //       -> stringFromDate_(NSDate.date);  ARC 负责中间的 retain/release。
+    NSDateFormatter *f = [[NSDateFormatter alloc] init];
+    [f setDateFormat:@"yyyy-MM-dd"];
+    return [f stringFromDate:[NSDate date]];
 }
 
 - (id)cooldownPassedForModule:(id)a0 now:(id)a1 {
@@ -690,35 +650,14 @@
 }
 
 - (id)resetCooldownForModule:(id)a0 {
-    // AFP33 L2 | addr 0xd8c64 | AntForestExtModules -[resetCooldownForModule:]
+    // AFP33 M | addr 0xd8c64 | -[AntForestExtModules resetCooldownForModule:]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/resetCooldownForModule_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x18 bytes */
-    //
-    // void AntForestExtModules::resetCooldownForModule_(ID param_1,SEL param_2,ID param_3)
-    //
-    // {
-    //   ID IVar1;
-    //
-    //   IVar1 = objc_stub::length(param_3);
-    //   if (IVar1 != 0) {
-    //     IVar1 = lastRun(param_1);
-    //     objc_stub::removeObjectForKey_(IVar1,param_3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar1);
-    //     IVar1 = daily(param_1);
-    //     objc_stub::removeObjectForKey_(IVar1,param_3);
-    //     (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   }
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: if (length(param_3) != 0) { removeObjectForKey_(lastRun(self), param_3);
+    //                                  removeObjectForKey_(daily(self), param_3); }
+    if ([(NSString *)a0 length] != 0) {
+        [(NSMutableDictionary *)[self lastRun] removeObjectForKey:a0];
+        [(NSMutableDictionary *)[self daily] removeObjectForKey:a0];
+    }
     return nil;
 }
 

@@ -2,6 +2,7 @@
 // 24 selectors recovered; stubs are structural placeholders.
 #import "AntForestHomePanel.h"
 #import "AntForestTaskListPanel.h"
+#import "AntForestManager.h"
 
 @implementation AntForestHomePanel
 
@@ -1101,40 +1102,18 @@
 }
 
 - (id)statCaptionLabel:(id)a0 {
-    // AFP33 L2 | addr 0x274b8 | AntForestHomePanel -[statCaptionLabel:]
+    // AFP33 M | addr 0x274b8 | -[AntForestHomePanel statCaptionLabel:]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/statCaptionLabel_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
-    // /* Function Stack Size: 0x18 bytes */
-    //
-    // ID AntForestHomePanel::statCaptionLabel_(ID param_1,SEL param_2,ID param_3)
-    //
-    // {
-    //   ID IVar1;
-    //   ID IVar2;
-    //
-    //   IVar1 = _objc_alloc_init(PTR__OBJC_CLASS___UILabel_001416b0);
-    //   UILabel::setText_(IVar1,param_3);
-    //   IVar2 = UIFont::systemFontOfSize_((ID)PTR__OBJC_CLASS___UIFont_001416b8,0x4026000000000000);
-    //   UILabel::setFont_(IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   IVar2 = UIColor::colorWithWhite_alpha_
-    //                     ((ID)PTR__OBJC_CLASS___UIColor_001416a8,0x3ff0000000000000,0x3fe8000000000000);
-    //   UILabel::setTextColor_(IVar1);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   UILabel::setTranslatesAutoresizingMaskIntoConstraints_(IVar1,0);
-    //   IVar1 = (*(code *)PTR__objc_retain_00124190)(IVar1);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+    // 原文: UILabel alloc/init -> setText_(param_3)
+    //       -> setFont_(UIFont.systemFontOfSize_(11.0))   [0x4026000000000000]
+    //       -> setTextColor_(UIColor.colorWithWhite_alpha_(1.0, 0.75)) [0x3ff0.../0x3fe8...]
+    //       -> setTranslatesAutoresizingMaskIntoConstraints_(0)
+    UILabel *label = [[UILabel alloc] init];
+    label.text = (NSString *)a0;
+    label.font = [UIFont systemFontOfSize:11.0];
+    label.textColor = [UIColor colorWithWhite:1.0 alpha:0.75];
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    return label;
 }
 
 - (id)closeSelf {
@@ -1294,36 +1273,16 @@
 }
 
 - (id)copyLogs {
-    // AFP33 L2 | addr 0x27d80 | AntForestHomePanel -[copyLogs]
+    // AFP33 M | addr 0x27d80 | -[AntForestHomePanel copyLogs]
     // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/copyLogs.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x10 bytes */
-    //
-    // void AntForestHomePanel::copyLogs(ID param_1,SEL param_2)
-    //
-    // {
-    //   ID IVar1;
-    //   ID IVar2;
-    //   ID self;
-    //
-    //   IVar1 = logs(param_1);
-    //   IVar2 = objc_stub::componentsJoinedByString_(IVar1,&cf_newline_s_);
-    //   self = UIPasteboard::generalPasteboard((ID)PTR__OBJC_CLASS___UIPasteboard_001417e8);
-    //   UIPasteboard::setString_(self,IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   (*(code *)PTR__objc_release_00124188)(IVar2);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   IVar1 = AntForestManager::sharedInstance((ID)PTR_AntForestManager_001416e8);
-    //   AntForestManager::recordStage_(IVar1,0x127d58);
-    //   (*(code *)PTR__objc_release_00124188)(IVar1);
-    //   return;
-    // }
-    //
-    // ---- end pseudocode ----
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
+    // 原文: text = componentsJoinedByString_(logs(self), cf_newline_s_);
+    //       UIPasteboard.generalPasteboard.string = text;   cf_newline_s_ = @"\n" @0x127d38
+    //       [AntForestManager.sharedInstance recordStage:(0x127d58)];
+    // 0x127d58 是 __ustring 常量 @"日志已复制到剪贴板"（9 字符，已从 __cfstring 表解码）。
+    NSArray *logs = (NSArray *)[self logs];
+    NSString *text = [logs componentsJoinedByString:@"\n"];
+    [[UIPasteboard generalPasteboard] setString:text];
+    [[AntForestManager sharedInstance] recordStage:@"日志已复制到剪贴板"];
     return nil;
 }
 

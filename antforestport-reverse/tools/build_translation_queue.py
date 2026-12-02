@@ -30,7 +30,11 @@ COMPLETED = [
     "- 第 3 批（修正队列后的 10 个 ≤20 行短方法）：Goddess/Home 面板 `closeSelf`、`openSettings`、",
     "  `openTaskList`，四个 tableView 的 `numberOfSections` / `numberOfRows`，`ExtModules.resetAllCooldowns`",
     "  → 逐句翻译；补跨类 `#import`，`AntForestSettingsPanel` 用 `NSClassFromString` 解析（实现在 PortEntryV3328Merged.m）。",
-    "- 修正 `translate_short_methods.py` 的删除项重放逻辑，`--all` 现在可幂等重放全部 3 批。",
+    "- 第 4 批（21–80 行档前 10 项）：ExtModules `todayKey` / `resetCooldownForModule:` / `unregisterModule:`，",
+    "  Manager `queryVitalityTaskListThrottled` / `dumpLogToFixedPath`，GoddessSettings 两个 tableView 方法，",
+    "  HomePanel `copyLogs` / `statCaptionLabel:` → 逐句翻译；删除误生成的 `-getNumberRandom:`（二进制只有 `+` 类方法）；",
+    "  常量从 __cfstring/__ustring 取证（@\"t\"、@\"items\"、@\"%i\"、@\"日志已复制到剪贴板\"），并按 UIKit 真实签名把 section 改为 NSInteger。",
+    "- 修正 `translate_short_methods.py` 的删除项重放逻辑，`--all` 现在可幂等重放全部批次。",
 ]
 
 

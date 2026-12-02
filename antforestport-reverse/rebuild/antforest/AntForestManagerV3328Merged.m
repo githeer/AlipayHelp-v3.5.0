@@ -8881,29 +8881,16 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | dumpLogToFixedPath | 0xaf520
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\dumpLogToFixedPath.c
 - (BOOL)dumpLogToFixedPath {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // bool AntForestManager::dumpLogToFixedPath(ID self,SEL param_2)
-    // {
-    //   bool bVar1;
-    //   undefined8 uVar2;
-    //   ID self;
-    //   ID IVar3;
-    //   uVar2 = (*(code *)PTR__objc_retain_00124190)(self);
-    //   _objc_sync_enter();
-    //   self = logRecord(self);
-    //   IVar3 = objc_stub::copy(self);
-    //   (*(code *)PTR__objc_release_00124188)(0);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   _objc_sync_exit(uVar2);
-    //   (*(code *)PTR__objc_release_00124188)(uVar2);
-    //   bVar1 = dumpLogSnapshot_(self,IVar3);
-    //   return bVar1;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\dumpLogToFixedPath.c）
+    // AFP33 M | addr 0xaf520 | -[AntForestManager dumpLogToFixedPath]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogToFixedPath.c
+    // 原文: @synchronized(self) { snapshot = copy(logRecord(self)); }
+    //       return dumpLogSnapshot_(self, snapshot);
+    // dumpLogSnapshot: 目前仍是 L3 结构占位（223 行伪码），此处忠实还原调用链。
+    id snapshot = nil;
+    @synchronized (self) {
+        snapshot = [[self logRecord] copy];
+    }
+    return [self dumpLogSnapshot:snapshot];
 }
 
 #pragma mark - L3-引用 | effectiveUrlForBridge_ | 0x5b3b8
@@ -9174,30 +9161,7 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\friendsName.c
 #pragma mark - L2-结构 | getNumberRandom_ | 0x0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\getNumberRandom_.c
-- (id)getNumberRandom:(int)a0 {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
-    // ID AntForestManager::getNumberRandom_(ID self,SEL param_2,int param_3)
-    // {
-    //   ID IVar1;
-    //   int local_34;
-    //   ID local_30;
-    //   local_30 = (*(code *)PTR__objc_retain_00124190)(&cf___);
-    //   for (local_34 = 0; local_34 < (int)param_3; local_34 = local_34 + 1) {
-    //     _arc4random();
-    //     IVar1 = objc_stub::stringByAppendingFormat_(local_30,&cf__i);
-    //     (*(code *)PTR__objc_release_00124188)(local_30);
-    //     local_30 = IVar1;
-    //   }
-    //   IVar1 = (*(code *)PTR__objc_retain_00124190)(local_30);
-    //   return IVar1;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\getNumberRandom_.c）
-}
+
 
 #pragma mark - L2-结构 | getUserName_ | 0xaf398
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\getUserName_.c
@@ -9578,24 +9542,18 @@ static id _signFarmDailyWithKey__lastSignKey = nil;  // TODO: 类型待确认
 #pragma mark - L2-结构 | queryVitalityTaskListThrottled | 0x5d3b0
 // 证据: capture\decompiled-arm64\objc-methods\AntForestManager\queryVitalityTaskListThrottled.c
 - (id)queryVitalityTaskListThrottled {
-    // L2 结构翻译：控制流来自 Ghidra，调用语义待 GR 对照确认
-    // 原始伪代码:
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // void AntForestManager::queryVitalityTaskListThrottled(ID self,SEL param_2)
-    // {
-    //   ID self;
-    //   double extraout_d0;
-    //   self = NSDate::date((ID)PTR__OBJC_CLASS___NSDate_00141768);
-    //   NSDate::timeIntervalSince1970(self);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   if (60.0 <= extraout_d0 - _queryVitalityTaskListThrottled_lastThrottledQuery) {
-    //     _queryVitalityTaskListThrottled_lastThrottledQuery = extraout_d0;
-    //     queryVitalityTaskListWithForce_(self,1);
-    //   }
-    //   return;
-    // }
-    // TODO: 翻译成 ObjC 语句（证据: capture\decompiled-arm64\objc-methods\AntForestManager\queryVitalityTaskListThrottled.c）
+    // AFP33 M | addr 0x5d3b0 | -[AntForestManager queryVitalityTaskListThrottled]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskListThrottled.c
+    // 原文: now = NSDate.date.timeIntervalSince1970;
+    //       if (60.0 <= now - _lastThrottledQuery) { _lastThrottledQuery = now; queryVitalityTaskListWithForce_(self, 1); }
+    // 静态变量原为文件级全局，这里用函数内 static 保持相同的跨调用生命周期。
+    static NSTimeInterval lastThrottledQuery = 0;
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (now - lastThrottledQuery >= 60.0) {
+        lastThrottledQuery = now;
+        [self queryVitalityTaskListWithForce:YES];
+    }
+    return nil;
 }
 
 

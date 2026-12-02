@@ -10,8 +10,8 @@
 - (void)viewDidLoad;
 - (id)goddessClose;
 - (NSInteger)numberOfSectionsInTableView:(id)a0;
-- (id)tableView:(id)a0 titleForHeaderInSection:(id)a1;
-- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1;
+- (id)tableView:(id)a0 titleForHeaderInSection:(NSInteger)a1;
+- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(NSInteger)a1;
 - (id)tableView:(id)a0 cellForRowAtIndexPath:(id)a1;
 - (id)tableView:(id)a0 didSelectRowAtIndexPath:(id)a1;
 - (id)toggleSwitch:(id)a0;

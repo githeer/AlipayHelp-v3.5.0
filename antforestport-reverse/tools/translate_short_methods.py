@@ -256,14 +256,154 @@ BATCH3 = [
 }"""),
 ]
 
-# Extra imports needed by batch 3.  Applied idempotently so a generator re-run
-# followed by `--all` restores a buildable tree.
-PREAMBLE = {
-    GODPANEL: ['#import "AntForestGoddessSettingsPanel.h"'],
-    HOMEPANEL: ['#import "AntForestTaskListPanel.h"'],
+# ---------------------------------------------------------------------------
+# Batch 4 — next 10 queue items (9 real translations + 1 spurious-stub removal).
+# Constants were recovered from the dylib __cfstring / __ustring sections:
+#   cf_yyyy_MM_dd = @"yyyy-MM-dd" (0x128c78), cf_t = @"t" (0x128618),
+#   cf_items = @"items" (0x128638), cf__i = @"%i" (0x12bb78),
+#   cf_newline_s_ = @"\n" (0x127d38), 0x127d58 = @"日志已复制到剪贴板".
+# ---------------------------------------------------------------------------
+BATCH4 = [
+    (EXT_R, "-", "todayKey", """- (id)todayKey {
+    // AFP33 M | addr 0xd85e4 | -[AntForestExtModules todayKey]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/todayKey.c
+    // 原文: NSDateFormatter alloc/init -> setDateFormat_(cf_yyyy_MM_dd)
+    //       -> stringFromDate_(NSDate.date);  ARC 负责中间的 retain/release。
+    NSDateFormatter *f = [[NSDateFormatter alloc] init];
+    [f setDateFormat:@"yyyy-MM-dd"];
+    return [f stringFromDate:[NSDate date]];
+}"""),
+
+    (MGR, "-", "queryVitalityTaskListThrottled", """- (id)queryVitalityTaskListThrottled {
+    // AFP33 M | addr 0x5d3b0 | -[AntForestManager queryVitalityTaskListThrottled]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskListThrottled.c
+    // 原文: now = NSDate.date.timeIntervalSince1970;
+    //       if (60.0 <= now - _lastThrottledQuery) { _lastThrottledQuery = now; queryVitalityTaskListWithForce_(self, 1); }
+    // 静态变量原为文件级全局，这里用函数内 static 保持相同的跨调用生命周期。
+    static NSTimeInterval lastThrottledQuery = 0;
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (now - lastThrottledQuery >= 60.0) {
+        lastThrottledQuery = now;
+        [self queryVitalityTaskListWithForce:YES];
+    }
+    return nil;
+}"""),
+
+    (EXT_R, "-", "resetCooldownForModule:", """- (id)resetCooldownForModule:(id)a0 {
+    // AFP33 M | addr 0xd8c64 | -[AntForestExtModules resetCooldownForModule:]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/resetCooldownForModule_.c
+    // 原文: if (length(param_3) != 0) { removeObjectForKey_(lastRun(self), param_3);
+    //                                  removeObjectForKey_(daily(self), param_3); }
+    if ([(NSString *)a0 length] != 0) {
+        [(NSMutableDictionary *)[self lastRun] removeObjectForKey:a0];
+        [(NSMutableDictionary *)[self daily] removeObjectForKey:a0];
+    }
+    return nil;
+}"""),
+
+    (EXT_R, "-", "unregisterModule:", """- (id)unregisterModule:(id)a0 {
+    // AFP33 M | addr 0xd7fec | -[AntForestExtModules unregisterModule:]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestExtModules/unregisterModule_.c
+    // 原文: if (length(param_3) != 0) { removeObjectForKey_(bridges(self), param_3);
+    //                                  removeObjectForKey_(urls(self), param_3); }
+    // bridges 是 +0x10 的 NSMapTable，urls 是 +0x18 的 NSMutableDictionary。
+    if ([(NSString *)a0 length] != 0) {
+        [(NSMapTable *)[self bridges] removeObjectForKey:a0];
+        [(NSMutableDictionary *)[self urls] removeObjectForKey:a0];
+    }
+    return nil;
+}"""),
+
+    (GODSETTINGS, "-", "tableView:titleForHeaderInSection:", """- (id)tableView:(id)a0 titleForHeaderInSection:(NSInteger)a1 {
+    // AFP33 M | addr 0x2e8dc | -[AntForestGoddessSettingsPanel tableView:titleForHeaderInSection:]
+    // evidence: .../AntForestGoddessSettingsPanel/tableView_titleForHeaderInSection_.c
+    // 原文: sections = sections(self); section = objectAtIndexedSubscript_(sections, param_4);
+    //       return objectForKeyedSubscript_(section, cf_t);   cf_t = @"t" @0x128618
+    // 原生成签名的 section 参数是 (id) 占位，这里按 UIKit 真实签名修正为 NSInteger（同步改 .h）。
+    NSArray *sections = (NSArray *)[self sections];
+    if ((NSUInteger)a1 >= sections.count) return nil;
+    return sections[a1][@"t"];
+}"""),
+
+    (GODSETTINGS, "-", "tableView:numberOfRowsInSection:", """- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(NSInteger)a1 {
+    // AFP33 M | addr 0x2e9a8 | -[AntForestGoddessSettingsPanel tableView:numberOfRowsInSection:]
+    // evidence: .../AntForestGoddessSettingsPanel/tableView_numberOfRowsInSection_.c
+    // 原文: section = objectAtIndexedSubscript_(sections(self), param_4);
+    //       return count(objectForKeyedSubscript_(section, cf_items));  cf_items = @"items" @0x128638
+    NSArray *sections = (NSArray *)[self sections];
+    if ((NSUInteger)a1 >= sections.count) return 0;
+    return [(NSArray *)sections[a1][@"items"] count];
+}"""),
+
+    (HOMEPANEL, "-", "copyLogs", """- (id)copyLogs {
+    // AFP33 M | addr 0x27d80 | -[AntForestHomePanel copyLogs]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/copyLogs.c
+    // 原文: text = componentsJoinedByString_(logs(self), cf_newline_s_);
+    //       UIPasteboard.generalPasteboard.string = text;   cf_newline_s_ = @"\\n" @0x127d38
+    //       [AntForestManager.sharedInstance recordStage:(0x127d58)];
+    // 0x127d58 是 __ustring 常量 @"日志已复制到剪贴板"（9 字符，已从 __cfstring 表解码）。
+    NSArray *logs = (NSArray *)[self logs];
+    NSString *text = [logs componentsJoinedByString:@"\\n"];
+    [[UIPasteboard generalPasteboard] setString:text];
+    [[AntForestManager sharedInstance] recordStage:@"日志已复制到剪贴板"];
+    return nil;
+}"""),
+
+    (MGR, "-", "dumpLogToFixedPath", """- (BOOL)dumpLogToFixedPath {
+    // AFP33 M | addr 0xaf520 | -[AntForestManager dumpLogToFixedPath]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogToFixedPath.c
+    // 原文: @synchronized(self) { snapshot = copy(logRecord(self)); }
+    //       return dumpLogSnapshot_(self, snapshot);
+    // dumpLogSnapshot: 目前仍是 L3 结构占位（223 行伪码），此处忠实还原调用链。
+    id snapshot = nil;
+    @synchronized (self) {
+        snapshot = [[self logRecord] copy];
+    }
+    return [self dumpLogSnapshot:snapshot];
+}"""),
+
+    (HOMEPANEL, "-", "statCaptionLabel:", """- (id)statCaptionLabel:(id)a0 {
+    // AFP33 M | addr 0x274b8 | -[AntForestHomePanel statCaptionLabel:]
+    // evidence: capture/decompiled-arm64/objc-methods/AntForestHomePanel/statCaptionLabel_.c
+    // 原文: UILabel alloc/init -> setText_(param_3)
+    //       -> setFont_(UIFont.systemFontOfSize_(11.0))   [0x4026000000000000]
+    //       -> setTextColor_(UIColor.colorWithWhite_alpha_(1.0, 0.75)) [0x3ff0.../0x3fe8...]
+    //       -> setTranslatesAutoresizingMaskIntoConstraints_(0)
+    UILabel *label = [[UILabel alloc] init];
+    label.text = (NSString *)a0;
+    label.font = [UIFont systemFontOfSize:11.0];
+    label.textColor = [UIColor colorWithWhite:1.0 alpha:0.75];
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    return label;
+}"""),
+
+    # 二进制只有 +[AntForestManager getNumberRandom:] (0x544e0)；骨架已实现
+    # +(NSString*)getNumberRandom:，且逐句与伪码一致（@"" + "%i" + arc4random()%9）。
+    # 生成器误产的实例方法占位应删除，而不是再翻译一遍。
+    (MGR, "-", "getNumberRandom:", None),
+]
+
+# Signature corrections that must be mirrored into the generated headers.
+# (The generated headers declare the section parameter as `id`; UIKit passes an NSInteger.)
+HEADER_FIXES_BY_BATCH = {
+    4: [
+        ("RecoveredV3328/classes/AntForestGoddessSettingsPanel.h",
+         "- (id)tableView:(id)a0 titleForHeaderInSection:(id)a1;",
+         "- (id)tableView:(id)a0 titleForHeaderInSection:(NSInteger)a1;"),
+        ("RecoveredV3328/classes/AntForestGoddessSettingsPanel.h",
+         "- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1;",
+         "- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(NSInteger)a1;"),
+    ],
 }
 
-BATCHES = {1: BATCH1, 2: BATCH2, 3: BATCH3}
+# Extra imports needed by the batches.  Applied idempotently so a generator
+# re-run followed by `--all` restores a buildable tree.
+PREAMBLE = {
+    GODPANEL: ['#import "AntForestGoddessSettingsPanel.h"'],
+    HOMEPANEL: ['#import "AntForestTaskListPanel.h"', '#import "AntForestManager.h"'],
+}
+
+BATCHES = {1: BATCH1, 2: BATCH2, 3: BATCH3, 4: BATCH4}
 
 
 # ---------------------------------------------------------------------------
@@ -313,8 +453,18 @@ def ensure_preamble(rel, lines):
         lines.insert(pos + 1, imp + "\n")
 
 
+def apply_header_fixes(n: int):
+    for rel, old, new in HEADER_FIXES_BY_BATCH.get(n, []):
+        p = REBUILD / rel
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        if old in text:
+            p.write_text(text.replace(old, new), encoding="utf-8")
+            print(f"  header fix  {rel}: {old.strip()} -> {new.strip()}")
+
+
 def apply_batch(n: int):
     total = 0
+    apply_header_fixes(n)
     by_file = {}
     for target, sign, sel, body in BATCHES[n]:
         by_file.setdefault(target, []).append((sign, sel, body))

@@ -80,74 +80,25 @@
     return [(NSArray *)[self sections] count];
 }
 
-- (id)tableView:(id)a0 titleForHeaderInSection:(id)a1 {
-    // AFP33 L2 | addr 0x2e8dc | AntForestGoddessSettingsPanel -[tableView:titleForHeaderInSection:]
-    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_titleForHeaderInSection_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
-    // /* Function Stack Size: 0x20 bytes */
-    //
-    // ID AntForestGoddessSettingsPanel::tableView_titleForHeaderInSection_
-    //              (ID param_1,SEL param_2,ID param_3,long_long param_4)
-    //
-    // {
-    //   ID self;
-    //   ID self_00;
-    //   ID IVar1;
-    //
-    //   self = sections(param_1);
-    //   self_00 = objc_stub::objectAtIndexedSubscript_(self,param_4);
-    //   IVar1 = objc_stub::objectForKeyedSubscript_(self_00,&cf_t);
-    //   (*(code *)PTR__objc_release_00124188)(self_00);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    (void)a1;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return nil;
+- (id)tableView:(id)a0 titleForHeaderInSection:(NSInteger)a1 {
+    // AFP33 M | addr 0x2e8dc | -[AntForestGoddessSettingsPanel tableView:titleForHeaderInSection:]
+    // evidence: .../AntForestGoddessSettingsPanel/tableView_titleForHeaderInSection_.c
+    // 原文: sections = sections(self); section = objectAtIndexedSubscript_(sections, param_4);
+    //       return objectForKeyedSubscript_(section, cf_t);   cf_t = @"t" @0x128618
+    // 原生成签名的 section 参数是 (id) 占位，这里按 UIKit 真实签名修正为 NSInteger（同步改 .h）。
+    NSArray *sections = (NSArray *)[self sections];
+    if ((NSUInteger)a1 >= sections.count) return nil;
+    return sections[a1][@"t"];
 }
 
-- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(id)a1 {
-    // AFP33 L2 | addr 0x2e9a8 | AntForestGoddessSettingsPanel -[tableView:numberOfRowsInSection:]
-    // evidence: capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_numberOfRowsInSection_.c
-    // ---- Ghidra pseudocode (verbatim) ----
-    //
-    // /* WARNING: Function: _objc_storeStrong replaced with injection: _objc_store_fixup */
-    // /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
-    //    _objc_retain_fixup */
-    // /* Function Stack Size: 0x20 bytes */
-    //
-    // long_long AntForestGoddessSettingsPanel::tableView_numberOfRowsInSection_
-    //                     (ID param_1,SEL param_2,ID param_3,long_long param_4)
-    //
-    // {
-    //   ID self;
-    //   ID self_00;
-    //   ID self_01;
-    //   ID IVar1;
-    //
-    //   self = sections(param_1);
-    //   self_00 = objc_stub::objectAtIndexedSubscript_(self,param_4);
-    //   self_01 = objc_stub::objectForKeyedSubscript_(self_00,&cf_items);
-    //   IVar1 = objc_stub::count(self_01);
-    //   (*(code *)PTR__objc_release_00124188)(self_01);
-    //   (*(code *)PTR__objc_release_00124188)(self_00);
-    //   (*(code *)PTR__objc_release_00124188)(self);
-    //   return IVar1;
-    // }
-    //
-    // ---- end pseudocode ----
-    (void)a0;
-    (void)a1;
-    // TODO: 行为未还原（结构占位，可编译）。完整伪代码见 evidence 路径。
-    return 0;
+- (NSInteger)tableView:(id)a0 numberOfRowsInSection:(NSInteger)a1 {
+    // AFP33 M | addr 0x2e9a8 | -[AntForestGoddessSettingsPanel tableView:numberOfRowsInSection:]
+    // evidence: .../AntForestGoddessSettingsPanel/tableView_numberOfRowsInSection_.c
+    // 原文: section = objectAtIndexedSubscript_(sections(self), param_4);
+    //       return count(objectForKeyedSubscript_(section, cf_items));  cf_items = @"items" @0x128638
+    NSArray *sections = (NSArray *)[self sections];
+    if ((NSUInteger)a1 >= sections.count) return 0;
+    return [(NSArray *)sections[a1][@"items"] count];
 }
 
 - (id)tableView:(id)a0 cellForRowAtIndexPath:(id)a1 {

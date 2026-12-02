@@ -1,8 +1,8 @@
 {
-  "total": 68,
+  "total": 58,
   "buckets": {
     "<=20 lines": 0,
-    "21-80": 40,
+    "21-80": 30,
     "81-200": 18,
     ">200": 10
   },
@@ -148,6 +148,11 @@
       "level": "L3-引用"
     },
     {
+      "selector": "dumpLogToFixedPath",
+      "objc": "dumpLogToFixedPath",
+      "level": "L2-结构"
+    },
+    {
       "selector": "effectiveUrlForBridge_",
       "objc": "effectiveUrlForBridge:",
       "level": "L3-引用"
@@ -236,6 +241,11 @@
       "selector": "friendsRank",
       "objc": "friendsRank",
       "level": "L3-引用"
+    },
+    {
+      "selector": "getNumberRandom_",
+      "objc": "getNumberRandom:",
+      "level": "L2-结构"
     },
     {
       "selector": "getUserName_",
@@ -435,6 +445,11 @@
     {
       "selector": "queryVitalityTaskList",
       "objc": "queryVitalityTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryVitalityTaskListThrottled",
+      "objc": "queryVitalityTaskListThrottled",
       "level": "L2-结构"
     },
     {
@@ -783,98 +798,8 @@
       "level": "L2-结构"
     }
   ],
-  "covered_count": 155,
+  "covered_count": 158,
   "items": [
-    {
-      "class": "AntForestExtModules",
-      "sign": "-",
-      "selector": "todayKey",
-      "address": "0xd85e4",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/todayKey.c",
-      "pseudocode_lines": 21,
-      "target": "RecoveredV3328/classes/AntForestExtModules.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "queryVitalityTaskListThrottled",
-      "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/queryVitalityTaskListThrottled.c",
-      "pseudocode_lines": 21,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestExtModules",
-      "sign": "-",
-      "selector": "resetCooldownForModule:",
-      "address": "0xd8c64",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/resetCooldownForModule_.c",
-      "pseudocode_lines": 23,
-      "target": "RecoveredV3328/classes/AntForestExtModules.m"
-    },
-    {
-      "class": "AntForestExtModules",
-      "sign": "-",
-      "selector": "unregisterModule:",
-      "address": "0xd7fec",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestExtModules/unregisterModule_.c",
-      "pseudocode_lines": 23,
-      "target": "RecoveredV3328/classes/AntForestExtModules.m"
-    },
-    {
-      "class": "AntForestGoddessSettingsPanel",
-      "sign": "-",
-      "selector": "tableView:titleForHeaderInSection:",
-      "address": "0x2e8dc",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_titleForHeaderInSection_.c",
-      "pseudocode_lines": 23,
-      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
-    },
-    {
-      "class": "AntForestGoddessSettingsPanel",
-      "sign": "-",
-      "selector": "tableView:numberOfRowsInSection:",
-      "address": "0x2e9a8",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestGoddessSettingsPanel/tableView_numberOfRowsInSection_.c",
-      "pseudocode_lines": 25,
-      "target": "RecoveredV3328/classes/AntForestGoddessSettingsPanel.m"
-    },
-    {
-      "class": "AntForestHomePanel",
-      "sign": "-",
-      "selector": "copyLogs",
-      "address": "0x27d80",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/copyLogs.c",
-      "pseudocode_lines": 25,
-      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "getNumberRandom:",
-      "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/getNumberRandom_.c",
-      "pseudocode_lines": 25,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestManager",
-      "sign": "-",
-      "selector": "dumpLogToFixedPath",
-      "address": "-",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestManager/dumpLogToFixedPath.c",
-      "pseudocode_lines": 26,
-      "target": "antforest/AntForestManagerV3328Merged.m"
-    },
-    {
-      "class": "AntForestHomePanel",
-      "sign": "-",
-      "selector": "statCaptionLabel:",
-      "address": "0x274b8",
-      "evidence": "capture/decompiled-arm64/objc-methods/AntForestHomePanel/statCaptionLabel_.c",
-      "pseudocode_lines": 27,
-      "target": "RecoveredV3328/classes/AntForestHomePanel.m"
-    },
     {
       "class": "AntForestHomePanel",
       "sign": "-",
