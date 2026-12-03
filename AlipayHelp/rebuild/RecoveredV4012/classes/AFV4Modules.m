@@ -249,6 +249,62 @@ static NSString *AFV4JSONString(id obj) {
     return vc;
 }
 
+// 3.5.3：dispatchResponse 曾对每个回包做 12 次**全树递归**查找（afv4_findValue:inObject:depth:），
+// 而 -[AntForestManager handleFarmResponse:] 会在森林/庄园的每个大回包上调用它；
+// 几 MB 的首页回包 × 12 遍足以把主线程卡住 3–4 秒（真机现象：支付宝前台卡死后自行恢复）。
+// 这里改成一次有界 BFS（深度 ≤4、节点上限 4000、数组每层最多看 40 个元素），
+// 语义等价于「浅层探测场景键」，代价是一次 O(4000) 遍历。
+static NSInteger const kAFV4SceneScanBudget = 4000;
+
+- (NSSet<NSString *> *)afv4_sceneKeysInResponse:(id)response {
+    static NSArray<NSString *> *sceneKeys = nil;
+    static NSSet<NSString *> *sceneKeySet = nil;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        sceneKeys = @[@"charityRecords", @"activityInfos", @"activityInfo", @"batchInfo",
+                      @"donation", @"parcelMap", @"taskDetailList", @"rewardAmount",
+                      @"minerInfo", @"awardInfo", @"supportAgriInfo", @"drawAsset", @"drawResultList"];
+        sceneKeySet = [NSSet setWithArray:sceneKeys];
+    });
+    NSMutableSet<NSString *> *found = [NSMutableSet set];
+    if (!response) return found;
+
+    NSMutableArray<NSArray *> *queue = [NSMutableArray arrayWithObject:@[response, @0]];
+    NSInteger budget = kAFV4SceneScanBudget;
+    while (queue.count > 0 && budget > 0) {
+        NSArray *item = queue.firstObject;
+        [queue removeObjectAtIndex:0];
+        id obj = item[0];
+        NSInteger depth = [item[1] integerValue];
+        budget--;
+
+        if ([obj isKindOfClass:[NSDictionary class]]) {
+            NSDictionary *d = (NSDictionary *)obj;
+            for (NSString *k in d) {
+                if ([sceneKeySet containsObject:k]) [found addObject:k];
+                if (depth >= 4) continue;
+                id v = d[k];
+                if ([v isKindOfClass:[NSDictionary class]]) {
+                    [queue addObject:@[v, @(depth + 1)]];
+                } else if ([v isKindOfClass:[NSArray class]]) {
+                    NSArray *arr = (NSArray *)v;
+                    NSUInteger limit = MIN(arr.count, (NSUInteger)40);
+                    for (NSUInteger i = 0; i < limit; i++) {
+                        [queue addObject:@[arr[i], @(depth + 1)]];
+                    }
+                }
+            }
+        } else if ([obj isKindOfClass:[NSArray class]]) {
+            NSArray *arr = (NSArray *)obj;
+            NSUInteger limit = MIN(arr.count, (NSUInteger)40);
+            for (NSUInteger i = 0; i < limit; i++) {
+                [queue addObject:@[arr[i], @(depth + 1)]];
+            }
+        }
+    }
+    return found;
+}
+
 - (void)dispatchResponse:(id)response {
     // 证据：-[AFV4Modules dispatchResponse:] @ 0xecac8
     //   1) 非 NSDictionary 直接返回；
@@ -279,23 +335,22 @@ static NSString *AFV4JSONString(id obj) {
     // 都不命中时才按 _sLastOp 处理 youthprivilege/membertangram 三段；
     // 之后是本仓库补齐的扩展分支（supportAgri / 做面包 / 厨房 / 包裹领奖 / 包裹余额），
     // 二进制里这些 handler 没有代码 caller（经 ig5_xrefs 核实），属于我方补的接线，见文档 §47。
-    if ([self afv4_findValue:@"charityRecords" inObject:dict depth:0]) scene = @"charity";
-    else if ([self afv4_findValue:@"activityInfos" inObject:dict depth:0]) scene = @"activityInfo";
-    else if ([self afv4_findValue:@"activityInfo" inObject:dict depth:0] &&
-             [self afv4_findValue:@"batchInfo" inObject:dict depth:0]) scene = @"soldby";
-    else if ([self afv4_findValue:@"donation" inObject:dict depth:0]) scene = @"donation";
-    else if ([self afv4_findValue:@"parcelMap" inObject:dict depth:0]) scene = @"donation";
-    else if ([self afv4_findValue:@"taskDetailList" inObject:dict depth:0]) scene = @"parcelList";
-    else if ([self afv4_findValue:@"rewardAmount" inObject:dict depth:0]) scene = @"parcelQuery";
-    else if ([self afv4_findValue:@"minerInfo" inObject:dict depth:0]) scene = @"minerIndex";
-    else if ([self afv4_findValue:@"awardInfo" inObject:dict depth:0]) scene = @"minerFinish";
+    NSSet<NSString *> *sceneKeys = [self afv4_sceneKeysInResponse:dict];
+    if ([sceneKeys containsObject:@"charityRecords"]) scene = @"charity";
+    else if ([sceneKeys containsObject:@"activityInfos"]) scene = @"activityInfo";
+    else if ([sceneKeys containsObject:@"activityInfo"] && [sceneKeys containsObject:@"batchInfo"]) scene = @"soldby";
+    else if ([sceneKeys containsObject:@"donation"]) scene = @"donation";
+    else if ([sceneKeys containsObject:@"parcelMap"]) scene = @"donation";
+    else if ([sceneKeys containsObject:@"taskDetailList"]) scene = @"parcelList";
+    else if ([sceneKeys containsObject:@"rewardAmount"]) scene = @"parcelQuery";
+    else if ([sceneKeys containsObject:@"minerInfo"]) scene = @"minerIndex";
+    else if ([sceneKeys containsObject:@"awardInfo"]) scene = @"minerFinish";
     else if ([sLastOp containsString:@"youthprivilege"] || [sLastOp containsString:@"membertangram"]) {
         if ([sLastOp containsString:@"checkIn"]) scene = @"youthCheckIn";
         else if ([sLastOp containsString:@"multiDrawsLottery"]) scene = @"youthDraw";
         else if ([sLastOp containsString:@"queryLotteryIndex"]) scene = @"youthIndex";
-    } else if ([self afv4_findValue:@"supportAgriInfo" inObject:dict depth:0]) scene = @"supportAgri";
-    else if ([self afv4_findValue:@"drawAsset" inObject:dict depth:0] ||
-             [self afv4_findValue:@"drawResultList" inObject:dict depth:0]) scene = @"supportAgriDraw";
+    } else if ([sceneKeys containsObject:@"supportAgriInfo"]) scene = @"supportAgri";
+    else if ([sceneKeys containsObject:@"drawAsset"] || [sceneKeys containsObject:@"drawResultList"]) scene = @"supportAgriDraw";
     else if ([sLastOp containsString:@"enterDrawActivityantorchard"] ||
              [sLastOp containsString:@"batchDrawantorchard"] ||
              [sLastOp containsString:@"drawantorchard"]) scene = @"supportAgriDraw";
@@ -307,8 +362,12 @@ static NSString *AFV4JSONString(id obj) {
     else if ([sLastOp containsString:@"queryPointAccount"]) scene = @"parcelBalance";
     else if (resData[@"snackMachineInfo"] || resData[@"foodStock"]) scene = @"kitchen";
 
-    [[AntForestManager sharedInstance] recordStage:[NSString stringWithFormat:
-        @"v4 插件 · 响应归类 scene=%@ op=%@", scene ?: @"unknown", sLastOp ?: @"unknown"]];
+    // 3.5.3：不再为每个 unknown 回包写一条日志（日志面板/磁盘写入也是主线程开销；
+    // 真机日志里 5 秒内出现 5 条 scene=unknown op=unknown 纯属噪声）。
+    if (scene.length > 0 || sLastOp.length > 0) {
+        [[AntForestManager sharedInstance] recordStage:[NSString stringWithFormat:
+            @"v4 插件 · 响应归类 scene=%@ op=%@", scene ?: @"unknown", sLastOp ?: @"unknown"]];
+    }
 
     // 分派**不**做开关判断：二进制 dispatchResponse: 里没有任何 enable* getter（反编译已确认），
     // 各场景入口（run*）已在发起点做开关门控；这里再加门控会让「开关关闭后到达的迟到回包」被丢弃，

@@ -175,3 +175,9 @@ for F in PortEntryV3328Merged.m PortEntry.m; do
   grep -qF '@"每日捐蛋"' "$F" || fail "v4 row 每日捐蛋 missing in $(basename "$F")"
   grep -qF '@"小鸡厨房 · 做面包"' "$F" || fail "v4 row 小鸡厨房 missing in $(basename "$F")"
 done
+
+# --- 3.5.3 regression: dispatchResponse must use the bounded single-pass scene scan ---
+grep -qF 'afv4_sceneKeysInResponse' RecoveredV4012/classes/AFV4Modules.m || fail "bounded scene scan missing (full-tree recursion is back)"
+if grep -qF 'afv4_findValue:@"charityRecords" inObject:dict depth:0' RecoveredV4012/classes/AFV4Modules.m; then
+  fail "dispatchResponse went back to per-key full-tree recursion"
+fi

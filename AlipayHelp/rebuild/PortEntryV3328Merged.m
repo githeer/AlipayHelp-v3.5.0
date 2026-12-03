@@ -6,6 +6,7 @@
 
 #import "antforest/AntForestManager.h"
 #import "antforest/StepSimulator.h"
+#import "antforest/BackgroundKeepAlive.h"
 #import "AntForestExtModules.h"
 #import "AFV4Modules.h"
 
@@ -1626,7 +1627,7 @@ static NSArray<NSString *> *v4SwitchKeys(void) {
     dispatch_once(&once, ^{
         keys = @[@"enableEggDonation", @"enableParcelJourney", @"enableMinerTrial", @"enableYouthPrivilege",
                  @"enableDelegatedRepoll", @"enableCloseH5AfterTask", @"enableNetCapture",
-                 @"enableSupportAgri", @"enableMakeSnack"];
+                 @"enableSupportAgri", @"enableMakeSnack", @"enableAutoOpenTaskPages"];
     });
     return keys;
 }
@@ -1707,6 +1708,7 @@ static BOOL v4SwitchOn(NSString *key) {
         @[@"抓包落盘", @"完整回包写入 afp_net_日期.log", @"doc.text.fill"],
         @[@"助农证书/刮卡", @"助农证书领取 + 刮卡（移植 GR v2.0.2）", @"seal.fill"],
         @[@"小鸡厨房 · 做面包", @"消耗多余饲料做面包，默认关，需厨房已解锁", @"fork.knife"],
+        @[@"任务页自动开页", @"农场/庄园任务页 9s/12s 自动开合；页面跳动卡顿可关闭", @"rectangle.on.rectangle"],
     ];
     NSArray<NSString *> *v4Keys = v4SwitchKeys();
     for (NSUInteger v4Index = 0; v4Index < v4Rows.count && v4Index < v4Keys.count; v4Index++) {
@@ -2256,7 +2258,7 @@ static BOOL v4SwitchOn(NSString *key) {
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
-    versionLabel.text = @"当前版本：v3.5.2";
+    versionLabel.text = @"当前版本：v3.5.3";
     versionLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
     versionLabel.textColor = [UIColor systemGray2Color];
     versionLabel.textAlignment = NSTextAlignmentCenter;
@@ -2461,6 +2463,7 @@ static BOOL v4SwitchOn(NSString *key) {
     [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableBackgroundLoop"];
     [manager recordStage:[NSString stringWithFormat:@"收取 · 后台循环已%@", sender.on ? @"开启" : @"关闭"]];
     if (sender.on && manager.enableAutoCollect) [manager startAutoCollectTimerWithInterval:manager.collectInterval ?: 300]; else [manager stopAutoCollectTimer];
+    [[AFBackgroundKeepAlive sharedInstance] refresh];
 }
 
 - (void)toggleScheduledCollect:(UISwitch *)sender {
@@ -3681,6 +3684,7 @@ static void installHooks(void) {
         }
         if (!shouldInstall) return;
         initializeManager();
+        [[AFBackgroundKeepAlive sharedInstance] start];
         [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:NSOperationQueue.mainQueue usingBlock:^(__unused NSNotification *notification) {
             shouldRevealLeafOnNextForestAppearance = YES;
             [[AFStepSimulator shared] installAvailableHooks];

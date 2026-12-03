@@ -1626,7 +1626,7 @@ static NSArray<NSString *> *v4SwitchKeys(void) {
     dispatch_once(&once, ^{
         keys = @[@"enableEggDonation", @"enableParcelJourney", @"enableMinerTrial", @"enableYouthPrivilege",
                  @"enableDelegatedRepoll", @"enableCloseH5AfterTask", @"enableNetCapture",
-                 @"enableSupportAgri", @"enableMakeSnack"];
+                 @"enableSupportAgri", @"enableMakeSnack", @"enableAutoOpenTaskPages"];
     });
     return keys;
 }
@@ -1707,6 +1707,7 @@ static BOOL v4SwitchOn(NSString *key) {
         @[@"抓包落盘", @"完整回包写入 afp_net_日期.log", @"doc.text.fill"],
         @[@"助农证书/刮卡", @"助农证书领取 + 刮卡（移植 GR v2.0.2）", @"seal.fill"],
         @[@"小鸡厨房 · 做面包", @"消耗多余饲料做面包，默认关，需厨房已解锁", @"fork.knife"],
+        @[@"任务页自动开页", @"农场/庄园任务页 9s/12s 自动开合；页面跳动卡顿可关闭", @"rectangle.on.rectangle"],
     ];
     NSArray<NSString *> *v4Keys = v4SwitchKeys();
     for (NSUInteger v4Index = 0; v4Index < v4Rows.count && v4Index < v4Keys.count; v4Index++) {
@@ -2030,7 +2031,7 @@ static BOOL v4SwitchOn(NSString *key) {
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
-    versionLabel.text = @"当前版本：v3.5.2";
+    versionLabel.text = @"当前版本：v3.5.3";
     versionLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
     versionLabel.textColor = [UIColor systemGray2Color];
     versionLabel.textAlignment = NSTextAlignmentCenter;

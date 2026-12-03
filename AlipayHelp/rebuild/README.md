@@ -1,8 +1,8 @@
 # AntForest TrollFools Port（骨架原版说明）
 
-> **本项目当前发布身份：`alipayHelp 3.5.2`。** 本页是 `AntForestTrollFools-main` 骨架自带的
+> **本项目当前发布身份：`alipayHelp 3.5.3`。** 本页是 `AntForestTrollFools-main` 骨架自带的
 > 原始说明（含其 v3.2.8 历史版本描述），保留作为来源与许可证记录。当前构建请用
-> `make`，产物为 `build/alipayHelp-3.5.2.dylib` 与 `build/alipayHelp-3.5.2-iOS14.dylib`；
+> `make`，产物为 `build/alipayHelp-3.5.3.dylib` 与 `build/alipayHelp-3.5.3-iOS14.dylib`；
 > 下方关于 `AntForestPort-v3.2.8.dylib` 的说明不适用于本交付。
 
 ## 版本号规则
@@ -10,7 +10,7 @@
 - 每次改动都递增一个版本号（`3.5.1` → `3.5.2` → …），**版本号同时体现在产物文件名里**：
   `build/alipayHelp-<版本>.dylib`、`build/alipayHelp-<版本>-iOS14.dylib`、CI artifact `<版本>`。
 - 唯一来源是 `rebuild/Makefile` 的 `VERSION`；改完记得同步 `.github/workflows/build.yml` 的 artifact 名与本节上方的发布身份。
-- 当前 `3.5.2` 的主要内容：设置面板补齐 v4「v4 新移植」9 行开关（3.5.1 之前这些行只写进了未展示的 Goddess 面板，实际设置界面是 `AntForestSettingsPanel`）；其余同 3.5.1 —— 能量雨采集器 v2（多 canvas / `bufferData` / 合成 UITouch / 网格兜底 / 2s 入口延迟 + 两帧确认）与 v4.0.12 融合层（见下）。
+- 当前 `3.5.3` 的主要内容：把 `dispatchResponse:` 的 12 次全树递归查找改成一次有界 BFS（深度 ≤4、节点 ≤4000），修掉真机上「森林/庄园回包后主线程卡 3–4 秒」；并停止对 unknown 回包逐条写日志。其余同 3.5.2 —— 设置面板补齐 v4「v4 新移植」10 行开关（3.5.1 之前这些行只写进了未展示的 Goddess 面板，实际设置界面是 `AntForestSettingsPanel`）；其余同 3.5.1 —— 能量雨采集器 v2（多 canvas / `bufferData` / 合成 UITouch / 网格兜底 / 2s 入口延迟 + 两帧确认）与 v4.0.12 融合层（见下）。
 
 ## v4.0.12 融合层（本仓库增量）
 
@@ -65,7 +65,7 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 - 收取自己能量：独立开关；开启后每轮优先查询并提交自己的成熟能量收取，再继续扫描好友能量。
 - 自动能量雨：可独立开关；开启后进入能量雨并点击“立即开启”，插件会自动点击屏幕内正在下降的能量。
 - 自动赚能量（打地鼠玩法）：在“功能设置”独立开关；手动进入并开启活动后，自动识别活动 Canvas 内出现的好友头像并点击；仅在活动专用页面生效，不影响森林首页收取。
-- 循环收取（面板中显示为“后台循环”）：可独立开关；支持设置 1～60 分钟间隔，默认 5 分钟；当前以森林首页前台运行作为可靠使用条件。
+- 循环收取（面板中显示为“后台循环”）：可独立开关；支持设置 1～60 分钟间隔，默认 5 分钟；v3.5.2 起内置保活可在退到桌面后继续运行，但仍受支付宝 H5/WebView 后台限制。
 - 定时收取：在“功能设置”独立开关；在设置的时间点触发整点秒级收取。
 - 步数模拟：独立开关；自定义每日步数区间与随机步数，同步上传至支付宝运动。
 - 好友浇水：支持手动、定时与打开蚂蚁森林自动浇水三种模式；可配置每位好友浇水克数（10g / 18g / 33g / 66g）与目标好友列表。
@@ -99,7 +99,7 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 
 ## 使用限制
 
-- 退到桌面后不保证 H5/RPC 回包及实际收取；回到蚂蚁森林首页时会立即尝试补跑一次。
+- 退到桌面后不保证 H5/RPC 回包及实际收取；回到蚂蚁森林首页时会立即尝试补跑一次。v3.5.2 的内置保活说明见下文“内置后台保活”。
 
 ## iOS 14 独立版本
 
@@ -109,7 +109,7 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 
 ## 使用说明
 
-1. 使用巨魔注入器 TrollFools 注入 [`AntForestPort-v3.2.8.dylib`](build/AntForestPort-v3.2.8.dylib) 到支付宝。
+1. 使用巨魔注入器 TrollFools 注入 `alipayHelp-3.5.2.dylib`（构建产物见 [build/](build/)）；iOS 14 使用 `alipayHelp-3.5.2-iOS14.dylib`。
 2. 注入前移除旧的 `AntForestProbe.dylib` 或旧版插件，避免两个 dylib 同时 Hook 同一方法。
 3. 完全杀掉并重开支付宝，进入蚂蚁森林。
 4. 点击右侧叶子按钮；需要调整位置时，直接拖动叶子图标。静置约 2 秒后叶子会自动贴边缩小；左侧向右滑、右侧向左滑可再次展开。
@@ -127,33 +127,40 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 [AntForestPort] installed: view=1 appearance=1 response=1
 ```
 
-## 巨魔真后台（可选）
+## 内置后台保活（v3.5.2）
 
-`AntForestPort` 自身不提供 iOS 后台保活。可配合
-[ImmortalizerJailed](https://github.com/sergealagon/ImmortalizerJailed) 尽量减少支付宝进程被系统挂起或终止的情况，但不能保证支付宝 H5/WebView 在退到桌面后继续处理 RPC 回包。
+从 v3.5.2 起，`alipayHelp` 自带一个轻量保活模块（`antforest/BackgroundKeepAlive.m`），**不再需要注入 ImmortalizerJailed**。
 
-### 为什么无法保证真后台运行？
+> ⚠️ 如果你曾同时注入 ImmortalizerJailed：请先在 TrollFools 中移除它，再只保留 `alipayHelp`。ImmortalizerJailed 会丢弃 `FBSWorkspaceScenesClient` 的 scene 更新和 completion，在支付宝 12.12.38 / iOS 17 上可能导致整机（连同状态栏）卡住约一分钟；本模块不 Hook 场景、不伪造 `applicationState`、不创建浮窗，因此不会复现该问题。
 
-iOS 不像 Android 一样允许用户为第三方工具授予“无障碍服务”权限，以读取其他 App 的界面节点、执行手势点击或提供跨 App 悬浮控制。对普通 App 而言，iOS 不开放跨 App 的界面层级读取、全局点击/手势注入和持续后台执行权限。
+### 保活原理
 
-TrollStore 与 TrollFools 解决的是安装、签名绕过和向目标 App 注入 dylib 的问题，并不会自动获得这些系统级权限。因此，即使支付宝进程和插件定时器仍被保活，系统仍可能暂停离屏 H5/WebView 的网络回包与页面执行；这也是退到桌面后无法承诺稳定收取的根本原因。
+1. 进程启动时读取支付宝自己的 `Info.plist` 中的 `UIBackgroundModes`。
+2. 如果声明了 `audio`：进入后台前启动一个循环播放的空白 CAF（音量 0、`Playback + MixWithOthers`），用系统允许的后台音频让进程继续运行；回到前台立即停止并释放音频会话。
+3. 如果没有 `audio`：退化为有限次 `beginBackgroundTask` 续期（约 20 分钟），并在日志中明确提示“无 audio 后台模式”，不会假装能永久保活。
+4. 跟随收取面板的“后台循环”开关：关闭开关会立即停止保活。
 
-后台使用步骤：
+### 使用步骤
 
-1. 使用 TrollFools 同时向支付宝注入 `AntForestPort-v3.2.8.dylib` 和 `ImmortalizerJailed.dylib`。
-2. 完全杀掉并重新打开支付宝，进入蚂蚁森林首页。
-3. 点击叶子按钮，在收取记录面板中开启“自动收取”。
-4. 点击 ImmortalizerJailed 的浮动按钮启用保活。
-5. 保持蚂蚁森林首页为当前页面；需要离开时可退到桌面，但不要从多任务界面划掉支付宝。
+1. 使用 TrollFools **只注入** `alipayHelp` 的 dylib（不要同时注入 ImmortalizerJailed）。
+2. 完全杀掉并重开支付宝，进入蚂蚁森林首页。
+3. 在收取记录面板开启“自动收取”和“后台循环”。
+4. 退到桌面即可，不要从多任务界面划掉支付宝。
+
+### 如何确认是否生效
+
+- 收取记录面板会出现 `保活 · ...` 日志；第一次切后台后重点看：
+  - `保活 · 无声音频已启动（循环、音量 0、MixWithOthers）`：音频保活生效。
+  - `保活 · 警告：支付宝 Info.plist 未声明 audio 后台模式...`：只能短时保活。
+- 也可查看文件日志：`Library/Caches/alipayhelp/keepalive.log`（通过 Filza 或“复制日志”导出）。
+- 如果日志显示没有 `audio` 模式，请在 Issue 中附上支付宝版本与这行日志；这属于支付宝自身 Info.plist 的限制，TrollFools 注入 dylib 无法修改它。
 
 注意：
 
-- 已观察到：退到桌面后，进程和循环定时器可能仍在运行，但 H5/RPC 回包可能暂停，因此不能承诺后台实际收取。
-- 目前可靠行为是：保持蚂蚁森林首页在前台；从桌面回到森林首页后，插件会在 Bridge 就绪时立即尝试补跑一次。
-- 后台循环默认间隔为 5 分钟，可调整为 1～60 分钟；首次开启开关时会立即执行一次。
+- 退到桌面后，支付宝的 H5/WebView 仍可能被系统暂停网络回包，因此不能承诺每次后台都实际收取；回到森林首页时会立即补跑一次。
+- 后台循环默认间隔为 5 分钟，可调整为 1～60 分钟。
 - 能量雨依赖可见的 WebGL 页面和触摸事件，仍需在前台进入能量雨并点击“立即开启”。
-- 真后台会持续占用 CPU、网络和电量，请根据需要启用。
-- `ImmortalizerJailed` 使用 GPL-3.0 许可证，本项目不打包或再分发该 dylib，请从其官方仓库获取并单独注入。
+- 保活会持续占用少量 CPU 与电量，请根据需要启用。
 
 ## 当前兼容范围
 
@@ -190,7 +197,8 @@ TrollStore 与 TrollFools 解决的是安装、签名绕过和向目标 App 注�
 | iOS 15.7 验证 | iPhone 13 Pro Max、支付宝 12.12.10；叶子面板可打开，自动收取的排行与好友状态查询正常 |
 | iOS 15.0.1 验证 | iPhone X（A11，`arm64`）；通用 dylib 可通过 TrollFools 注入并正常使用 |
 | iOS 14.2.1 验证 | iPhone 12 Pro Max（A14，`arm64e`）、支付宝 12.12.10；iOS 14 独立包注入及功能正常 |
-| 巨魔真后台 | iOS 16.2 下配合 ImmortalizerJailed：后台可维持周期定时器与请求发起，但 H5/RPC 回包及实际收取不保证；切回森林首页后可恢复补跑 |
+| 内置后台保活 | v3.5.2 代码已接入 `BackgroundKeepAlive`：有 `audio` 后台模式时用无声音频保活；无该模式时退化为约 20 分钟的后台任务续期。需在 macOS 上重新构建后真机验证；iOS 17.0 / 支付宝 12.12.38 尚待反馈 |
+| 巨魔真后台（旧方案） | 旧版配合 ImmortalizerJailed 可在 iOS 16.2 维持定时器，但会丢 scene 回调，支付宝 12.12.38 / iOS 17 上已出现整机卡死；v3.5.2 起不再推荐 |
 
 ## 构建
 
@@ -200,9 +208,9 @@ TrollStore 与 TrollFools 解决的是安装、签名绕过和向目标 App 注�
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer make
 ```
 
-本地 v3.2.8 正式产物位于 `build/AntForestPort-v3.2.8.dylib` 与 `build/AntForestPort-v3.2.8-iOS14.dylib`。
+本地构建产物为 `build/alipayHelp-3.5.2.dylib`（iOS 15+）与 `build/alipayHelp-3.5.2-iOS14.dylib`（iOS 14）；TrollFools 注入的是这两个新产物，不是旧的 `AntForestPort-v3.2.8.dylib`。
 
-GitHub Release 的通用 dylib 按 `AntForestPort-v3.2.8.dylib` 命名。
+GitHub Release 的通用 dylib 按 `alipayHelp-3.5.2.dylib` 命名。
 
 ## 开发分支约定
 

@@ -2078,3 +2078,32 @@ test -n "$(ls "$(dirname "$0")/../build"/AntForestPort-*-iOS14.dylib 2>/dev/null
   - `alipayHelp-3.5.0-iOS14.dylib` 3,321,928 B，同上双架构
   - 两者 sha256 不同（`713E4440…` / `A608CF9A…`），说明 iOS14 target 的 `LC_BUILD_VERSION minos` 确实不同，lipo 没有串包。
 - 至此"产物可编译"闭环；能量雨修复（源码 + 幂等 overlay + 自测 + 负向反证）与 v4.0.12 融合层都在这次编译里一并验证。
+
+## 67. 3.5.3 修复：`dispatchResponse:` 全树递归导致前台卡 3–4 秒
+
+**现象（用户真机日志 2026-12-03 11:48）**：支付宝在前台时卡死 3–4 秒后自行恢复；日志里 5 秒内出现 5 条
+`v4 插件 · 响应归类 scene=unknown op=unknown`。
+
+**根因**：`-[AntForestManager handleFarmResponse:]` 每个回包都会调 `[[AFV4Modules shared] dispatchResponse:dict]`，
+而 `dispatchResponse:` 对**同一条回包**先后做了 12 次 `afv4_findValue:inObject:depth:0`（每次都是整棵树递归：
+charityRecords / activityInfos / activityInfo / batchInfo / donation / parcelMap / taskDetailList /
+rewardAmount / minerInfo / awardInfo / supportAgriInfo / drawAsset|drawResultList）。森林首页回包带上好友与
+气泡列表，动辄几百 KB～数 MB，12 遍全树遍历在主线程上一秒级累计，正好对应「卡三四秒后恢复」。
+另外每个 unknown 回包都写一条 `recordStage`（`addLog` 会改 `logRecord` 并落盘），也是纯噪声开销。
+
+**修法**（`rebuild/RecoveredV4012/classes/AFV4Modules.m`）：
+1. 新增 `- (NSSet<NSString *> *)afv4_sceneKeysInResponse:`，一次有界 BFS：深度 ≤ 4、节点上限
+   `kAFV4SceneScanBudget = 4000`、每层数组最多展开 40 个元素；场景键集合 dispatch_once 缓存。
+2. `dispatchResponse:` 把 12 次递归查找换成 `sceneKeys` 集合成员判断，判定顺序与二进制 `find:in:` 一致。
+3. 日志改为「只有命中 scene 或 `_sLastOp` 非空才写」，unknown+unknown 不再进日志。
+
+**回归闸门**：`rebuild/tests/check_v4012_settings.sh` 断言 `AFV4Modules.m` 必须含 `afv4_sceneKeysInResponse`，
+且不得再出现 `afv4_findValue:@"charityRecords" inObject:dict depth:0`（旧的 12 连递归写法）。
+
+## 68. 3.5.3 设置面板新增第 10 行「任务页自动开页」
+
+`enableAutoOpenTaskPages`（Manager 属性，4.0.12 默认 YES）此前没有 UI 入口，而它会在奖励任务页命中时
+用 `AlipayJSBridge.pushWindow` 连续打开农场/庄园页（9s/12s 后关闭）——页面跳转本身也会造成数秒停顿。
+现在设置页「v4 新移植」分组里加了一行「任务页自动开页 / 农场、庄园任务页 9s/12s 自动开合；页面跳动卡顿可关闭」，
+用户可即时关闭（写 defaults + 置属性 + 打 `v4 插件 · …` 日志），无需重启支付宝。
+
