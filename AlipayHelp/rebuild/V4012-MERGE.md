@@ -2041,3 +2041,29 @@ fatal error: too many errors emitted, stopping now [-ferror-limit=]
 
 CI 日志的取法（本机可用）：`git credential fill` 拿 token → `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs`
 （`job_id` 就是 check-run 的 `id`）。`build.log` 在 `make` 失败时保留在 runner 上，job 日志里能直接看到 clang 行号。
+### 65 第一次真实 `make test`：product 名硬编码导致 [4/4] 断言失败（第 77 轮）
+
+编译通过后（两个 target 都出了 dylib），CI 在 `make test` 的第 4 个脚本上失败：
+
+```text
+[4/4] Checking dylib build outputs...
+make: *** [test] Error 1
+```
+
+原因：`rebuild/tests/check_manor_automation_paths.sh` 第 72/73 行的产物断言写死了**被逆向的源二进制名**：
+
+```sh
+test -n "$(ls "$(dirname "$0")/../build"/AntForestPort-*.dylib 2>/dev/null)"
+test -n "$(ls "$(dirname "$0")/../build"/AntForestPort-*-iOS14.dylib 2>/dev/null)"
+```
+
+而本项目的产物是 `alipayHelp-3.5.0.dylib` / `alipayHelp-3.5.0-iOS14.dylib`（`Makefile` 的 `PRODUCT := alipayHelp`）。
+这条断言在本机从未被执行过——本地没有 bash，`tools/run_gate.py` 只模拟 `grep`，把 `test -n "$(ls …)"` 整行跳过了。
+
+修复两件事：
+
+1. 断言改成与产品名无关：`build/*.dylib`、`build/*-iOS14.dylib`；
+2. `run_gate.py` 新增 `test -n "$(ls … 2>/dev/null)"` 的文件存在性求值（`check_glob()`），所以这类断言在本地也会被检查。
+   本地没有构建产物时打 `skip … (build/ not built locally)` 而不是假失败；CI 里 `make` 先跑，`sh` 的断言仍是权威。
+
+修完 `run_gate` 为 **283 checks / 0 failed**（原 281，新增 2 条产物断言）。

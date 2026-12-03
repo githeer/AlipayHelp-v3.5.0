@@ -9,6 +9,7 @@ Usage: python tools/run_gate.py rebuild/tests/check_v4012_settings.sh [...]
 """
 from __future__ import annotations
 
+import glob
 import io
 import re
 import shlex
@@ -52,6 +53,19 @@ def run(script: Path, cwd: Path) -> tuple[int, int, list[str]]:
     env: dict[str, str] = {}
     loops: list[tuple[str, list[str]]] = []
 
+    def check_glob(pattern: str) -> None:
+        nonlocal checks, failed
+        checks += 1
+        hits = [p for p in glob.glob(str(cwd / pattern)) if Path(p).is_file()]
+        if not hits:
+            if pattern.startswith("build/") and not (cwd / "build").exists():
+                # Local runs have no Xcode toolchain; CI runs `make` first and the
+                # real bash gate asserts the artifacts. Do not fake a failure here.
+                print(f"  skip {pattern} (build/ not built locally)")
+                return
+            failed += 1
+            failures.append(f"missing file matching {pattern}")
+
     def check(pattern: str, target_name: str, fixed: bool = False, negative: bool = False) -> None:
         nonlocal checks, failed
         checks += 1
@@ -88,13 +102,20 @@ def run(script: Path, cwd: Path) -> tuple[int, int, list[str]]:
             var, words = loops[-1]
             for word in words:
                 env[var] = word
-                handle(line, env, check)
+                handle(line, env, check, check_glob)
             continue
-        handle(line, env, check)
+        handle(line, env, check, check_glob)
     return checks, failed, failures
 
 
-def handle(line: str, env: dict[str, str], check) -> None:
+def handle(line: str, env: dict[str, str], check, check_glob) -> None:
+    m = re.match(r'test -n "\$\(ls (.+?) 2>/dev/null\)"', line)
+    if m:
+        # File-existence assertion: `test -n "$(ls "$(dirname "$0")/../build"/*.dylib 2>/dev/null)"`.
+        pattern = m.group(1)
+        pattern = pattern.replace('"$(dirname "$0")/../', "").replace('"', "").strip()
+        check_glob(pattern)
+        return
     m = re.match(r"need\(\)\s*\{.*grep -[A-Za-z]*q[A-Za-z]*\s+\"\$1\"\s+\"\$(\w+)\"", line)
     if m:
         env["_NEED_FILE"] = m.group(1)
