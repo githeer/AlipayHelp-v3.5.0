@@ -44,15 +44,15 @@ test:
 
 $(TARGET): $(SOURCES)
 	@mkdir -p build
-	$(CLANG) -target arm64-apple-ios15.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -o build/$(PRODUCT)-arm64-ios15.dylib
-	$(CLANG) -target arm64e-apple-ios15.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -o build/$(PRODUCT)-arm64e-ios15.dylib
+	$(CLANG) -target arm64-apple-ios15.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -framework CoreLocation -o build/$(PRODUCT)-arm64-ios15.dylib
+	$(CLANG) -target arm64e-apple-ios15.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -framework CoreLocation -o build/$(PRODUCT)-arm64e-ios15.dylib
 	$(LIPO) -create build/$(PRODUCT)-arm64-ios15.dylib build/$(PRODUCT)-arm64e-ios15.dylib -output $@
 	rm -f build/$(PRODUCT)-arm64-ios15.dylib build/$(PRODUCT)-arm64e-ios15.dylib
 
 $(IOS14_TARGET): $(SOURCES)
 	@mkdir -p build
-	$(CLANG) -target arm64-apple-ios14.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -o build/$(PRODUCT)-arm64-ios14.dylib
-	$(CLANG) -target arm64e-apple-ios14.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -o build/$(PRODUCT)-arm64e-ios14.dylib
+	$(CLANG) -target arm64-apple-ios14.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -framework CoreLocation -o build/$(PRODUCT)-arm64-ios14.dylib
+	$(CLANG) -target arm64e-apple-ios14.0 -isysroot $(SDK) -fobjc-arc -dynamiclib $(SOURCES) -Iantforest -Iantforest/Headers/PSDJsBridge -Iantforest/Headers/PSDJsBridge/Protocol -Iantforest/DebugTool -IRecoveredV3328/classes -IRecoveredV4012/classes -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -framework WebKit -framework AVFoundation -framework CoreLocation -o build/$(PRODUCT)-arm64e-ios14.dylib
 	$(LIPO) -create build/$(PRODUCT)-arm64-ios14.dylib build/$(PRODUCT)-arm64e-ios14.dylib -output $@
 	rm -f build/$(PRODUCT)-arm64-ios14.dylib build/$(PRODUCT)-arm64e-ios14.dylib
 
