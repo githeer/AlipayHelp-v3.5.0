@@ -108,3 +108,36 @@ if (respId.length && [respId hasPrefix:@"rpc_af_silent_"]
 - `af_silent_` 收窄后，插件自己那批 `rpc_af_silent_*` 回包仍按原逻辑改写（行为不变）；
   但若某个页面回包恰好在森林首页上下文里使用 `rpc_af_silent_` 前缀，仍会被改写——概率极低，已在 §3.1 条件里加森林首页限定。
 - 能量雨页 URL 若再次变化，识别会失效；此时靠 `RainPageBridgeKey` 的运行期标记兜底，仍不命中就需要新增 token。
+
+## v2 采集器（2026-12-03，真机反馈「不卡 loading 了，但进入后没有自动点击」）
+
+现场：页面已能正常渲染（说明 `isEnergyRain` 识别 + 回包透传已生效），但没有任何雨滴被点到。
+结论：问题在**采集器**（`installEnergyRainCollector` 注入的 JS）不再产生点击，不在 loading 修复。
+
+可能原因（按优先级，均已用 v2 覆盖）：
+1. 页面 canvas 不是 `document.querySelector('canvas')` 的第一个（多 canvas / 同源 iframe）；
+2. 游戏改用 `bufferData`（或每帧重传整块顶点）而不是 `bufferSubData`，旧 hook 收不到帧；
+3. 顶点坐标是裁剪空间（-1..1）或归一化（0..1），旧代码把数值直接当像素，`cx>10 && cx<383 && cy>80 && cy<780` 永远不成立；
+4. 游戏把 canvas 换掉/重建，旧 hook 绑在旧 canvas 上（`this.canvas===c` 不成立）；
+5. 纯 JS 合成 `TouchEvent` 不生效（部分引擎只认真实触摸 / `isTrusted`）；
+6. 引擎根本不更新顶点缓冲（纯 uniform/纹理驱动），hook 无命中。
+
+v2 脚本改动（`capture/energyrain-script-src.js`，同时注入两份 PortEntry）：
+- **多 canvas 探测**：`document` + 同源 `iframe`，优先「能取到 WebGL 上下文」的 canvas，其次面积最大者；并在 hook 里跟随实际绘制用的 canvas（`c=this.canvas`）。
+- **同时 hook** `WebGLRenderingContext` / `WebGL2RenderingContext` 的 `bufferSubData` **与** `bufferData`。
+- **坐标自动换算**：按每帧顶点幅值猜 `clip`（|v|≤1.6）/`norm`（≤2.6）/`px`，再用 `getBoundingClientRect()` 把画布坐标换成页面 CSS 坐标（含 `canvas.width` 与 `clientWidth` 缩放）。
+- **去重**：同 40px 网格 + 420ms 内不重复点同一处。
+- **兜底网格**：3.5s 内没点到任何雨滴时，按 3×3 网格（画布 28%~72% 宽、45%~75% 高）每 260ms 轮换点一次——雨滴下落必然穿过这些点。
+- **统计**：`window.__antForestRainStats = {frames,samples,rects,taps,grid,mode,canvas,css,scale}`；点击队列 `window.__antForestRainTapQueue`。
+
+native 侧改动（`PortEntryV3328Merged.m` / `PortEntry.m`）：
+- 注入成功即 `recordStage:@"能量雨 · 采集器已注入：<canvas>"`（日志面板可见）；`canvas unavailable` 仍每秒重试。
+- 新增 `afRainStartPolling:` 每 **0.3s** `evaluateJavaScript` 一次：取出队列里最多 8 个页面坐标，按 `webView.bounds / window.innerWidth` 换算后调用 `simulateNativeTapOnView:`（合成 `UITouch` + `touchesBegan/touchesEnded`，比 JS 触摸事件更接近真实手指）；同时读取 stats，`taps` 变化时打 `[AntForestRain] stats taps=… grid=… frames=… rects=… scale=… canvas=…`。
+- 轮询上限 300 tick（≈90s），webView 去重（同一 webView 只挂一个定时器）。
+
+怎么判断卡在哪一步（日志面板搜「能量雨」）：
+- 有 `能量雨 · 采集器已注入：…` → 注入成功，问题在“检测不到雨滴”，看 stats 的 `taps` 是否为 0、`grid` 是否在增长；
+- 反复 `canvas unavailable` → 页面还没建 canvas 或 canvas 在跨域 iframe 里；
+- 完全没有「能量雨」行 → `isEnergyRain(url,self)` 没命中该页，或「自动能量雨」开关没开。
+
+仍未覆盖：若引擎完全不更新顶点缓冲（第 6 类），顶点 hook 永远无命中，只能依赖网格兜底；网格兜底会点到画布内的非雨滴区域，属于「保证有点击」的取舍，不影响能量雨次数（点空不消耗）。

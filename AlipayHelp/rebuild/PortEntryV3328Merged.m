@@ -9,6 +9,8 @@
 #import "AntForestExtModules.h"
 #import "AFV4Modules.h"
 
+static void simulateNativeTapOnView(UIView *view, CGPoint point); // 能量雨采集器轮询时用合成 UITouch 点击
+
 static void (*originalViewDidLoad)(id, SEL);
 static void (*originalViewDidAppear)(id, SEL, BOOL);
 static id (*originalTransformResponseData)(id, SEL, id);
@@ -565,6 +567,78 @@ static NSURL *urlFromController(id controller) {
     return nil;
 }
 
+
+static NSString *AFRainStatsLine(id controller); // 诊断输出：把统计 JSON 压成一行
+static void afRainStartPolling(id controller, id webView);
+
+static NSMutableDictionary *AFRainPollMap(void) {
+    static NSMutableDictionary *map = nil;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ map = [NSMutableDictionary dictionary]; });
+    return map;
+}
+
+static void afRainStopPolling(id webView) {
+    if (!webView) return;
+    NSString *key = [NSString stringWithFormat:@"%p", webView];
+    id timer = AFRainPollMap()[key];
+    if ([timer isKindOfClass:NSClassFromString(@"NSTimer")]) [timer invalidate];
+    [AFRainPollMap() removeObjectForKey:key];
+}
+
+// 每 0.3s 读一次 window.__antForestRainTapQueue 与统计；把页面坐标换成 webView 坐标后
+// 用合成 UITouch 点一下（比纯 JS 触摸事件更接近真实手指，游戏侧不会因 isTrusted 过滤掉）。
+static void afRainStartPolling(id controller, id webView) {
+    if (!webView) return;
+    if (![webView respondsToSelector:@selector(evaluateJavaScript:completionHandler:)]) return;
+    NSString *key = [NSString stringWithFormat:@"%p", webView];
+    if (AFRainPollMap()[key]) return;
+    __block NSInteger ticks = 0;
+    __block NSInteger lastTaps = -1;
+    SEL evaluate = @selector(evaluateJavaScript:completionHandler:);
+    void (*runJavaScript)(id, SEL, NSString *, void (^)(id, NSError *)) = (void *)objc_msgSend;
+    NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:0.3 repeats:YES block:^(NSTimer *t) {
+        ticks++;
+        if (ticks > 300) { [t invalidate]; [AFRainPollMap() removeObjectForKey:key]; return; }
+        NSString *js = @"(function(){var q=window.__antForestRainTapQueue||[];window.__antForestRainTapQueue=[];var s=window.__antForestRainStats||{};return JSON.stringify({q:q.slice(-8),w:window.innerWidth||0,h:window.innerHeight||0,n:(s.taps||0),g:(s.grid||0),f:(s.frames||0),r:(s.rects||0),sc:(s.scale||'?'),cv:(s.canvas||'')});})()";
+        runJavaScript(webView, evaluate, js, ^(id result, NSError *error) {
+            if (error) { afRainStopPolling(webView); return; }
+            if (![result isKindOfClass:NSString.class]) return;
+            NSData *data = [(NSString *)result dataUsingEncoding:NSUTF8StringEncoding];
+            if (!data) return;
+            id obj = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
+            if (![obj isKindOfClass:NSDictionary.class]) return;
+            NSDictionary *d = (NSDictionary *)obj;
+            NSArray *q = d[@"q"];
+            CGFloat winW = [d[@"w"] doubleValue];
+            CGFloat winH = [d[@"h"] doubleValue];
+            UIView *host = (UIView *)webView;
+            CGFloat sx = (winW > 1 && host.bounds.size.width > 1) ? (host.bounds.size.width / winW) : 1.0;
+            CGFloat sy = (winH > 1 && host.bounds.size.height > 1) ? (host.bounds.size.height / winH) : 1.0;
+            NSInteger applied = 0;
+            if ([q isKindOfClass:NSArray.class]) {
+                for (id item in q) {
+                    if (![item isKindOfClass:NSArray.class] || [(NSArray *)item count] < 2) continue;
+                    CGFloat x = [item[0] doubleValue] * sx;
+                    CGFloat y = [item[1] doubleValue] * sy;
+                    if (x < 1 || y < 1 || x > host.bounds.size.width || y > host.bounds.size.height) continue;
+                    if (applied >= 4) break;
+                    simulateNativeTapOnView(host, CGPointMake(x, y));
+                    applied++;
+                }
+            }
+            NSInteger taps = [d[@"n"] integerValue];
+            if (taps != lastTaps) {
+                lastTaps = taps;
+                NSLog(@"[AntForestRain] stats taps=%ld grid=%ld frames=%ld rects=%ld scale=%@ canvas=%@",
+                      (long)taps, (long)[d[@"g"] integerValue], (long)[d[@"f"] integerValue],
+                      (long)[d[@"r"] integerValue], d[@"sc"] ?: @"?", d[@"cv"] ?: @"?");
+            }
+        });
+    }];
+    AFRainPollMap()[key] = timer;
+}
+
 static void installEnergyRainCollector(id controller) {
     static const void *collectorKey = &collectorKey;
     if (objc_getAssociatedObject(controller, collectorKey)) return;
@@ -578,11 +652,17 @@ static void installEnergyRainCollector(id controller) {
     }
     objc_setAssociatedObject(controller, collectorKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     
-    NSString *script = @"(()=>{const c=document.querySelector('canvas');if(!c)return 'canvas unavailable';if(window.__antForestRainCollectorHook)return 'already installed';window.__antForestRainCollectorHook=1;const state={frames:{}},rects=d=>{try{const b=d instanceof ArrayBuffer?d:d.buffer;if(!b)return[];const o=d.byteOffset||0;if(o%4!==0)return[];const len=Math.floor(d.byteLength/4);if(len<20)return[];const f=new Float32Array(b,o,len),a=[];for(let i=0;i+19<f.length;i+=20){const xs=[f[i],f[i+5],f[i+10],f[i+15]],ys=[f[i+1],f[i+6],f[i+11],f[i+16]];if(xs.every(Number.isFinite)&&ys.every(Number.isFinite)){const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;if(w>0&&h>0)a.push({x,y,w,h})}}return a}catch(_){return[]}},event=(type,t,active)=>{try{let e;try{const touch=new Touch(t);e=new TouchEvent(type,{bubbles:true,cancelable:true,touches:active?[touch]:[],targetTouches:active?[touch]:[],changedTouches:[touch]})}catch(_){e=new Event(type,{bubbles:true,cancelable:true});Object.defineProperties(e,{touches:{value:active?[t]:[]},targetTouches:{value:active?[t]:[]},changedTouches:{value:[t]}})}c.dispatchEvent(e)}catch(_){}},tap=(x,y)=>{const t={identifier:Date.now()%1000000,target:c,clientX:x,clientY:y,pageX:x,pageY:y,screenX:x,screenY:y};event('touchstart',t,true);setTimeout(()=>event('touchend',t,false),12)},hook=P=>{if(!P)return;const f=P.bufferSubData;if(f){P.bufferSubData=function(target,offset,data,...v){try{if(c&&this.canvas===c&&data&&data.byteLength>=80){const now=rects(data);if(now&&now.length){const key=data.byteLength+':'+now.slice(0,2).map(q=>[q.x,q.y,q.w,q.h].map(Math.round).join(',')).join('/'),old=state.frames[key],time=Date.now();if(old&&old.boxes.length===now.length){now.forEach((q,i)=>{const r=old.boxes[i],dy=q.y-r.y,cx=q.x+q.w/2,cy=q.y+q.h/2;if(Math.abs(q.x-r.x)<5&&dy>.2&&dy<30&&q.w>=25&&q.w<=180&&q.h>=25&&q.h<=180&&cx>10&&cx<383&&cy>80&&cy<780&&time-(old.taps[i]||0)>400){old.taps[i]=time;setTimeout(()=>tap(cx,cy),0)}})}state.frames[key]={boxes:now,taps:old?old.taps:{}}}}}catch(_){}return f.call(this,target,offset,data,...v)}}};hook(window.WebGLRenderingContext&&WebGLRenderingContext.prototype);hook(window.WebGL2RenderingContext&&WebGL2RenderingContext.prototype);return 'installed'})()";
+    NSString *script = @"(function(){ var D=document, W=window; function scan(doc){ var bestGL=null, bestGLArea=-1, bestAny=null, bestAnyArea=-1, cvs=[]; try { cvs=[].slice.call(doc.querySelectorAll('canvas')); } catch(_) { return; } for (var i=0;i<cvs.length;i++){ var c=cvs[i], area=(c.clientWidth||c.width||0)*(c.clientHeight||c.height||0); var gl=null; try { gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl'); } catch(_) { gl=null; } if (gl){ if (area>bestGLArea){bestGLArea=area;bestGL=c;} } if (area>bestAnyArea){bestAnyArea=area;bestAny=c;} } return bestGL||bestAny; } var c=scan(D); if(!c){ try { var fs=[].slice.call(D.querySelectorAll('iframe')); } catch(_) { fs=[]; } for (var k=0;k<fs.length;k++){ try { var cd=fs[k].contentDocument; if (cd){ c=scan(cd); if(c) break; } } catch(_) {} } } if(!c) return 'canvas unavailable'; if(W.__antForestRainV2) return 'already installed'; W.__antForestRainV2=1; var st=W.__antForestRainStats={frames:0,samples:0,rects:0,taps:0,grid:0,mode:'hook',canvas:(c.width||0)+'x'+(c.height||0),css:(c.clientWidth||0)+'x'+(c.clientHeight||0),scale:'?',started:Date.now()}; var Q=W.__antForestRainTapQueue||(W.__antForestRainTapQueue=[]); function toPage(x,y,scale){ var r=c.getBoundingClientRect(), w=c.width||1, h=c.height||1, px, py; if (scale==='clip'){ px=((x+1)/2)*w; py=((1-y)/2)*h; } else if (scale==='norm'){ px=x*w; py=y*h; } else { px=x; py=y; } return [r.left+(px/w)*r.width, r.top+(py/h)*r.height]; } function enqueue(x,y,scale){ var p=toPage(x,y,scale); if(!(p[0]>2&&p[1]>2)) return; Q.push([Math.round(p[0]*10)/10, Math.round(p[1]*10)/10, Date.now()]); if(Q.length>80) Q.splice(0, Q.length-80); } function tapAt(pageX,pageY,target){ var t={identifier:(Date.now()%1000000),target:target||c,clientX:pageX,clientY:pageY,pageX:pageX,pageY:pageY,screenX:pageX,screenY:pageY}; function ev(type,act){ var e=null, touch=null; try { touch=new Touch(t); } catch(_) { touch=null; } try { e=new TouchEvent(type,{bubbles:true,cancelable:true,touches:act&&touch?[touch]:[],targetTouches:act&&touch?[touch]:[],changedTouches:touch?[touch]:[]}); } catch(_) { e=null; } if(!e){ e=new Event(type,{bubbles:true,cancelable:true}); try { Object.defineProperties(e,{touches:{value:act?[t]:[]},targetTouches:{value:act?[t]:[]},changedTouches:{value:[t]}}); } catch(_) {} } (target||c).dispatchEvent(e); } ev('touchstart',true); setTimeout(function(){ ev('touchend',false); }, 15); } function fire(x,y,scale){ var p=toPage(x,y,scale); enqueue(x,y,scale); var el=null; try { el=D.elementFromPoint(p[0],p[1]); } catch(_) { el=null; } tapAt(p[0],p[1],c); if (el && el!==c){ try { tapAt(p[0],p[1],el); } catch(_) {} } st.taps++; } function guessScale(xs,ys){ var m=0; for (var i=0;i<xs.length;i++){ var ax=Math.abs(xs[i]), ay=Math.abs(ys[i]), v=ax>ay?ax:ay; if (v>m) m=v; } if (m<=1.6) return 'clip'; if (m<=2.6) return 'norm'; return 'px'; } function boxes(d){ try { var buf=null, off=0, len=0; if (d && d.buffer){ buf=d.buffer; off=d.byteOffset||0; len=Math.floor(d.byteLength/4); } else if (d && d.byteLength){ buf=d; off=0; len=Math.floor(d.byteLength/4); } if (!buf || len<12 || off%4) return []; var f=new Float32Array(buf,off,len), n=f.length, step=(n>600?4:2), xs=[], ys=[]; for (var i=0;i+1<n;i+=step){ var x=f[i], y=f[i+1]; if (isFinite(x)&&isFinite(y)){ xs.push(x); ys.push(y); } if (xs.length>800) break; } st.samples+=xs.length; if (xs.length<6) return []; var scale=guessScale(xs,ys); st.scale=scale; var bins={}, key, b, out=[]; for (var j=0;j<xs.length;j++){ key=Math.floor(xs[j]/48)+','+Math.floor(ys[j]/48); b=bins[key]; if(!b){ b=bins[key]={x0:xs[j],x1:xs[j],y0:ys[j],y1:ys[j],n:0}; } b.n++; if(xs[j]<b.x0)b.x0=xs[j]; if(xs[j]>b.x1)b.x1=xs[j]; if(ys[j]<b.y0)b.y0=ys[j]; if(ys[j]>b.y1)b.y1=ys[j]; } for (key in bins){ b=bins[key]; if (b.n<2) continue; out.push({x:(b.x0+b.x1)/2, y:(b.y0+b.y1)/2, w:b.x1-b.x0, h:b.y1-b.y0, scale:scale}); } st.rects=out.length; return out; } catch(_) { return []; } } var lastCell={}, lastTapAt=0; function process(list){ if(!list||!list.length) return; st.frames++; var now=Date.now(); for (var i=0;i<list.length;i++){ var q=list[i], px, py; if (q.scale==='clip'){ px=((q.x+1)/2)*(c.width||1); py=((1-q.y)/2)*(c.height||1); } else if (q.scale==='norm'){ px=q.x*(c.width||1); py=q.y*(c.height||1); } else { px=q.x; py=q.y; } if (!(px>-20 && px<(c.width||0)+20 && py>-20 && py<(c.height||0)+20)) continue; var cell=Math.round(px/40)+','+Math.round(py/40), prev=lastCell[cell]; if (prev && now-prev.t<420) continue; var moved=!prev||Math.abs(py-prev.y)>0.5; if (!moved) continue; lastCell[cell]={y:py,t:now}; lastTapAt=now; fire(q.x,q.y,q.scale); } } function hook(P){ if(!P) return; var names=['bufferSubData','bufferData']; for (var i=0;i<names.length;i++){ var name=names[i], orig=P[name]; if (!orig || orig.__afRainV2) continue; P[name]=make(name,orig); P[name].__afRainV2=1; } function make(name,orig){ return function(){ try { var data=null; if (name==='bufferSubData') data=arguments[2]; else data=arguments[1]; if (data && data.byteLength && data.byteLength>=48 && (!this || !this.canvas || !this.canvas.width || this.canvas===c || this.canvas.getContext)) { if (this && this.canvas && this.canvas.width) { c=this.canvas; st.canvas=(c.width||0)+'x'+(c.height||0); st.css=(c.clientWidth||0)+'x'+(c.clientHeight||0); } process(boxes(data)); } } catch(_) {} return orig.apply(this, arguments); }; } } hook(W.WebGLRenderingContext && W.WebGLRenderingContext.prototype); hook(W.WebGL2RenderingContext && W.WebGL2RenderingContext.prototype); var gi=0; var gridTimer=setInterval(function(){ if (Date.now()-lastTapAt<3500) return; st.mode='grid'; var r=c.getBoundingClientRect(), w=r.width||c.clientWidth||320, h=r.height||c.clientHeight||480; gi++; var ix=gi%3, iy=Math.floor(gi/3)%3; var gx=Math.round(w*0.28 + ix*w*0.22), gy=Math.round(h*0.45 + iy*h*0.15); tapAt(gx,gy,c); Q.push([gx,gy,Date.now()]); st.grid++; if (Q.length>80) Q.splice(0,Q.length-80); }, 260); W.__antForestRainStop=function(){ clearInterval(gridTimer); }; return 'installed:'+st.canvas+'/'+st.css; })()";
     
     void (*runJavaScript)(id, SEL, NSString *, void (^)(id, NSError *)) = (void *)objc_msgSend;
     runJavaScript(webView, evaluate, script, ^(id result, NSError *error) {
         NSLog(@"[AntForestRain] collector: %@%@", result ?: @"", error ? [NSString stringWithFormat:@" error=%@", error] : @"");
+        if (result && [result isKindOfClass:NSString.class] && ![(NSString *)result isEqual:@"canvas unavailable"] && ![(NSString *)result isEqual:@"already installed"]) {
+            [[AntForestManager sharedInstance] recordStage:[NSString stringWithFormat:@"能量雨 · 采集器已注入：%@", result]];
+            afRainStartPolling(controller, webView);
+        } else if ([result isEqual:@"already installed"]) {
+            afRainStartPolling(controller, webView);
+        }
         if ([result isEqual:@"canvas unavailable"]) {
             objc_setAssociatedObject(controller, collectorKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
