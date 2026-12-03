@@ -58,35 +58,35 @@ static NSString *AFV4JSONString(id obj) {
     AntForestManager *m = [AntForestManager sharedInstance];
     if (!url.length) return;
     NSString *u = url.lowercaseString;
-    BOOL isPk = [u containsString:@pvphome] || [u containsString:@pvp] || [u containsString:@pkcontest]
-        || [u containsString:@pkfind] || [u containsString:@challenge] || [u containsString:@arena]
-        || [u containsString:@listrank];
+    BOOL isPk = [u containsString:@"pvphome"] || [u containsString:@"pvp"] || [u containsString:@"pkcontest"]
+        || [u containsString:@"pkfind"] || [u containsString:@"challenge"] || [u containsString:@"arena"]
+        || [u containsString:@"listrank"];
     if (isPk) {
         m.lastPkInteractionTime = [[NSDate date] timeIntervalSince1970];
         return;
     }
-    if ([u containsString:@180020010001293606] || [u containsString:@monopoly] || [u containsString:@hsdwy]
-        || [u containsString:@patrol] || [u containsString:@guardian]) {
+    if ([u containsString:@"180020010001293606"] || [u containsString:@"monopoly"] || [u containsString:@"hsdwy"]
+        || [u containsString:@"patrol"] || [u containsString:@"guardian"]) {
         if (m.enableAutoPatrolNew) {
             [m queryMonopolyTaskListWithForce:YES];
             [m claimAllVisibleMonopolyRewardsOnWebView];
         }
-    } else if ([u containsString:@180020010001290531] || [u containsString:@aifish] || [u containsString:@antaifish]) {
+    } else if ([u containsString:@"180020010001290531"] || [u containsString:@"aifish"] || [u containsString:@"antaifish"]) {
         if (m.enableAutoAIFish) {
             [m queryAIFishTaskListWithForce:YES];
             [m claimAllVisibleAIFishRewardsOnWebView];
         }
-    } else if ([u containsString:@180020010001263018] || [u containsString:@farm] || [u containsString:@orchard]) {
+    } else if ([u containsString:@"180020010001263018"] || [u containsString:@"farm"] || [u containsString:@"orchard"]) {
         if (m.enableAutoFarmTasks) {
             [m queryFarmTaskListWithForce:YES];
             [m claimAllVisibleFarmRewardsOnWebView];
         }
-    } else if ([u containsString:@2021003115672468] || [u containsString:@ocean]) {
+    } else if ([u containsString:@"2021003115672468"] || [u containsString:@"ocean"]) {
         if (m.enableAutoOceanTasks) {
             [m queryOceanTaskListWithForce:YES];
         }
-    } else if (([u containsString:@180020010001247580] && [u containsString:@home.html])
-               || [u containsString:@vitality] || [u containsString:@reward]) {
+    } else if (([u containsString:@"180020010001247580"] && [u containsString:@"home.html"])
+               || [u containsString:@"vitality"] || [u containsString:@"reward"]) {
         if (m.enableAutoRewardTasks) {
             [m queryVitalityTaskListWithForce:YES];
             [m claimAllVisibleRewardTaskRewardsOnWebView];

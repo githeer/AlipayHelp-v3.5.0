@@ -2000,3 +2000,44 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/prepare_ci_push.ps1 -P
 push 后 CI 依次做：结构检查（15 个 python 闸门，含 capstone 安装）→ `make`（arm64/arm64e × iOS15/iOS14 lipo）→
 `make test`（10 个 shell 脚本经 `run_gate.py` 等价执行 + 全部 python 闸门）。失败时 job summary 会 grep
 `error:|fatal error:|make: \*\*\*` 并打 `::error::`。
+### 64 第一次真实编译的失败与修复（第 76 轮）
+
+push 到 `githeer/AlipayHelp-v3.5.0` 后，CI 两次都在 35 秒内红。第一次（run 47009286959）只能看到
+"Process completed with exit code 1"；第二次用 `tools/run_ci_gates.py` 后仍未定位到具体门。最终从 job 日志里拿到日志：
+
+```text
+RecoveredV4012/classes/AFV4Modules.m:61:35: error: unexpected '@' in program
+RecoveredV4012/classes/AFV4Modules.m:61:66: error: unexpected '@' in program
+...
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+```
+
+原因：`afpCheckAndTriggerPageActionsForUrl:` 里十行 URL 判定原本是
+
+```objc
+[u containsString:@"pvphome"]
+```
+
+却变成了
+
+```objc
+[u containsString:@pvphome]
+```
+
+即字符串字面量丢了引号。这类破损此前**所有静态闸门都放行**：
+
+- 括号/`@try` 计数只剥字符串后数括号，`@pvphome` 不影响；
+- 选择器闸门只比较选择器名；
+- 字面量闸门只检查"源码里有、二进制里有没有"，`@pvphome` 根本不是字符串字面量；
+- 格式串闸门只数 `%` 与实参。
+
+修复与防回归：
+
+1. 十行全部改回 `@"..."`（`PortEntryV3328Merged.m` 里的同一段判定另有一份，未受影响）；
+2. 新增 `tools/check_at_literals.py`：在**字符串/注释之外**扫描 `@`，后面只允许 `"` `[` `{` `(` `#` `:` `@` `*`、数字（`@3` / `@(-1)` 是合法 NSNumber）、
+   ObjC 关键字（`@interface`/`@property`/`@end`/`@selector`/`@try`…），其余一律判失败；带 selftest（坏样例必须命中 1 条、好样例 0 条）；
+3. 接入 `tools/run_ci_gates.py`（现 19 个门）→ 同时进入 `make test` 与 CI 结构检查；
+4. 扫描 142 个 `.m/.h` 报 `[AT] ok`，说明只有这一处破损。
+
+CI 日志的取法（本机可用）：`git credential fill` 拿 token → `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs`
+（`job_id` 就是 check-run 的 `id`）。`build.log` 在 `make` 失败时保留在 runner 上，job 日志里能直接看到 clang 行号。
