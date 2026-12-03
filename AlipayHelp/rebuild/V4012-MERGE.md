@@ -2148,3 +2148,18 @@ rewardAmount / minerInfo / awardInfo / supportAgriInfo / drawAsset|drawResultLis
 **回归闸门**：`rebuild/tests/check_v4012_settings.sh` 断言保活归一化文案存在、禁止 `剩余后台时间=%.0f 秒`
 回退、断言 `sLastManorFeedLogAt` 存在。
 
+## 71. 3.5.6：保活剩余时间改成正常时间显示
+
+3.5.5 只是把 `DBL_MAX` 归一化成「不受限（系统未给倒计时）」，仍然是文字而不是时间。3.5.6 增加
+`AFKeepAliveDurationText(NSTimeInterval)`：不足 1 小时输出 `m:ss`，超过 1 小时输出 `h:mm:ss`，
+系统不限时（`>= 1e9` 或非有限值）输出「不限时」；日志同时给出「已后台」与「系统剩余」两个时长：
+
+```
+保活 · 进入后台 1 秒：状态=音频保活，已后台 0:01，系统剩余=不限时
+保活 · 进入后台 1 秒：状态=后台任务续期，已后台 0:01，系统剩余=0:28
+```
+
+`backgroundedAt` 在 `didEnterBackground` 记录、`didBecomeActive` 清空，避免跨前后台累加。
+回归闸门：`check_v4012_settings.sh` 断言 `AFKeepAliveDurationText` 存在、日志行仍带「系统剩余」字段、
+且禁止回到 `剩余后台时间=%.0f 秒`。
+

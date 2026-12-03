@@ -13,6 +13,20 @@
 static const NSInteger AFKeepAliveMaxTaskRenewals = 80;
 static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 
+// 时长显示：正常时间格式（不足 1 小时显示 m:ss，否则 h:mm:ss）。
+// backgroundTimeRemaining 在「系统不限时」时返回 DBL_MAX，统一显示成「不限时」，
+// 不再把 1.797e308 展开成 300 多位数字。
+static NSString *AFKeepAliveDurationText(NSTimeInterval seconds) {
+    if (!isfinite(seconds) || seconds >= 1.0e9) return @"不限时";
+    if (seconds < 0) seconds = 0;
+    long total = (long)seconds;
+    long hours = total / 3600;
+    long minutes = (total % 3600) / 60;
+    long secs = total % 60;
+    if (hours > 0) return [NSString stringWithFormat:@"%ld:%02ld:%02ld", hours, minutes, secs];
+    return [NSString stringWithFormat:@"%ld:%02ld", minutes, secs];
+}
+
 @interface AFBackgroundKeepAlive () <AVAudioPlayerDelegate>
 
 @property (nonatomic, strong, nullable) AVAudioPlayer *player;
@@ -25,6 +39,7 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 @property (nonatomic, assign) BOOL desiredActive;
 @property (nonatomic, assign) BOOL observing;
 @property (nonatomic, assign) NSInteger taskRenewals;
+@property (nonatomic, strong, nullable) NSDate *backgroundedAt;
 
 - (void)log:(NSString *)format, ... NS_FORMAT_FUNCTION(1, 2);
 
@@ -119,20 +134,22 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 
 - (void)handleDidEnterBackground:(NSNotification *)note {
     [self activateIfNeeded];
+    self.backgroundedAt = [NSDate date];
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         // backgroundTimeRemaining 在「还没真正进后台 / 系统不给倒计时」时是 DBL_MAX，
-        // 直接 %.0f 会打印出 300 多位的数字（真机日志里那条巨型数字就是它），这里做归一化。
+        // 直接 %.0f 会打印出 300 多位的数字（真机日志里那条巨型数字就是它），
+        // 统一交给 AFKeepAliveDurationText 格式化成 m:ss / h:mm:ss，无限时显示「不限时」。
         NSTimeInterval remaining = UIApplication.sharedApplication.backgroundTimeRemaining;
-        NSString *remainingText = (remaining <= 0 || remaining >= 1.0e9)
-            ? @"不受限（系统未给倒计时）"
-            : [NSString stringWithFormat:@"%.0f 秒", remaining];
-        [self log:@"进入后台 1 秒：状态=%@，剩余后台时间=%@",
+        NSTimeInterval inBackground = self.backgroundedAt ? -[self.backgroundedAt timeIntervalSinceNow] : 0;
+        [self log:@"进入后台 1 秒：状态=%@，已后台 %@，系统剩余=%@",
               self.audioActive ? @"音频保活" : (self.taskID != UIBackgroundTaskInvalid ? @"后台任务续期" : @"未保活"),
-              remainingText];
+              AFKeepAliveDurationText(inBackground),
+              AFKeepAliveDurationText(remaining)];
     });
 }
 
 - (void)handleDidBecomeActive:(NSNotification *)note {
+    self.backgroundedAt = nil;
     [self stop];
 }
 

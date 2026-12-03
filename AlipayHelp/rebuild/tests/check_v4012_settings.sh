@@ -193,7 +193,8 @@ for F in PortEntryV3328Merged.m PortEntry.m; do
 done
 
 # --- 3.5.5: 保活倒计时归一化 + 庄园投喂日志去重 ---
-grep -qF '不受限（系统未给倒计时）' antforest/BackgroundKeepAlive.m || fail "keepalive remaining-time clamp missing"
+grep -qF 'AFKeepAliveDurationText' antforest/BackgroundKeepAlive.m || fail "keepalive duration formatter missing"
+grep -qF '系统剩余=%@' antforest/BackgroundKeepAlive.m || fail "keepalive log line lost system-remaining field"
 if grep -qF '剩余后台时间=%.0f 秒' antforest/BackgroundKeepAlive.m; then
   fail "keepalive went back to printing backgroundTimeRemaining with %.0f (DBL_MAX)"
 fi
