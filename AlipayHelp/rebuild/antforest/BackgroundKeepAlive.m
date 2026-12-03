@@ -62,8 +62,11 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
     }
 
     NSString *bundleID = NSBundle.mainBundle.bundleIdentifier ?: @"";
-    if (![bundleID hasPrefix:@"com.alipay."]) {
-        [self log:@"跳过：当前进程 bundle=%@，不是支付宝", bundleID];
+    NSString *processName = NSProcessInfo.processInfo.processName ?: @"";
+    BOOL isAlipay = [bundleID hasPrefix:@"com.alipay."] ||
+                    [processName.lowercaseString containsString:@"alipay"];
+    if (!isAlipay) {
+        [self log:@"跳过：当前进程 bundle=%@，process=%@，不是支付宝", bundleID, processName];
         return;
     }
 
@@ -88,12 +91,13 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 
 - (void)refresh {
     AntForestManager *manager = [AntForestManager sharedInstance];
-    if (!manager.enableBackgroundLoop) {
-        [self log:@"开关关闭，停止保活"];
+    if (!manager.enableBackgroundLoop || !manager.enableAutoCollect) {
+        [self log:@"自动收取或后台循环未开启，停止保活"];
         [self stop];
         return;
     }
-    if (UIApplication.sharedApplication.applicationState == UIApplicationStateActive && !self.desiredActive) {
+    if (UIApplication.sharedApplication.applicationState == UIApplicationStateActive) {
+        [self stop];
         [self log:@"当前前台，等待下一次切后台再启动"];
         return;
     }
@@ -130,7 +134,7 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 
 - (void)activateIfNeeded {
     AntForestManager *manager = [AntForestManager sharedInstance];
-    if (!manager.enableBackgroundLoop) return;
+    if (!manager.enableBackgroundLoop || !manager.enableAutoCollect) return;
     if (self.desiredActive && (self.audioActive || self.taskID != UIBackgroundTaskInvalid)) return;
 
     self.desiredActive = YES;
@@ -291,6 +295,10 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 #pragma mark - 音频中断/路由变化
 
 - (void)handleAudioInterruption:(NSNotification *)note {
+    if (!NSThread.isMainThread) {
+        dispatch_async(dispatch_get_main_queue(), ^{ [self handleAudioInterruption:note]; });
+        return;
+    }
     NSNumber *type = note.userInfo[AVAudioSessionInterruptionTypeKey];
     if (type.integerValue == AVAudioSessionInterruptionTypeBegan) {
         [self.player stop];
@@ -313,6 +321,10 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 }
 
 - (void)handleAudioRouteChange:(NSNotification *)note {
+    if (!NSThread.isMainThread) {
+        dispatch_async(dispatch_get_main_queue(), ^{ [self handleAudioRouteChange:note]; });
+        return;
+    }
     if (!self.desiredActive || !self.audioActive) return;
     NSNumber *reason = note.userInfo[AVAudioSessionRouteChangeReasonKey];
     if (reason.integerValue == AVAudioSessionRouteChangeReasonOldDeviceUnavailable) {
@@ -325,6 +337,10 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 }
 
 - (void)audioPlayerDidFinishPlaying:(AVAudioPlayer *)player successfully:(BOOL)flag {
+    if (!NSThread.isMainThread) {
+        dispatch_async(dispatch_get_main_queue(), ^{ [self audioPlayerDidFinishPlaying:player successfully:flag]; });
+        return;
+    }
     if (self.desiredActive && self.audioActive) {
         [player play];
     }

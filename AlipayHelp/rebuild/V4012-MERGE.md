@@ -2107,3 +2107,27 @@ rewardAmount / minerInfo / awardInfo / supportAgriInfo / drawAsset|drawResultLis
 现在设置页「v4 新移植」分组里加了一行「任务页自动开页 / 农场、庄园任务页 9s/12s 自动开合；页面跳动卡顿可关闭」，
 用户可即时关闭（写 defaults + 置属性 + 打 `v4 插件 · …` 日志），无需重启支付宝。
 
+## 69. 3.5.4：日志面板按 4.0.12 的做法加「全部 / 森林 / 庄园 / 农场」四个 tab
+
+**证据**（`capture/ustrings-v4012.txt`）：4.0.12 自己的日志面板就有这四个页签 ——
+`森林记录`(0x129b14)、`庄园记录`(0x129b1e)、`农场记录`(0x129b28)、`全部记录`(0x129b32)，
+每个页签带计数 ` 森林 %ld`(0x129be4) / ` 庄园 %ld`(0x129bf6) / ` 农场 %ld`(0x129c08) / ` 全部 %ld`(0x129c1a)，
+以及四套空状态：`暂无森林日志`(0x129d1a)、`暂无庄园日志`(0x129c2a)、`暂无农场日志`(0x129c9e)、
+`暂无日志`(0x129d5e)，并各带一句原因（未开开关 / 本次运行还没进过对应页面 / 已被更早记录挤出窗口）。
+
+**实现**（`rebuild/PortEntryV3328Merged.m` 与其镜像 `PortEntry.m`，两份逐字一致）：
+1. 文件级分类器 `static NSString *afLogCategoryForLine(NSString *line)`：含「芭芭农场 / 农场 / 肥料 / 菜地」→
+   `farm`；含「蚂蚁庄园 / 庄园 / 小鸡 / 饲料」→ `manor`；其余（收取、森林、海洋、巡游、寻宝、奖励、AI、
+   能量雨、v4）→ `forest`。顺序是先农场后庄园，避免「芭芭农场」被「农场」重复归类。
+2. 日志面板在统计卡片与列表之间插入 `UISegmentedControl`（`全部记录 / 森林记录 / 庄园记录 / 农场记录`），
+   选中着色用主题绿。
+3. `- (void)refreshLogs`：一次遍历同时算三类计数与当前页签的过滤结果，写回三个页签标题
+   `全部 %lu / 森林 %lu / 庄园 %lu / 农场 %lu`，并在过滤结果为空时显示对应空状态文案
+   （`logEmptyLabel`，居中压在列表区域）。
+4. 列表数据源改为 `self.filteredLogs`（`numberOfRowsInSection` 与 `cellForRowAtIndexPath` 同步改），
+   `refresh` 里先 `refreshLogs` 再 `reloadData`；`LogUpdated` 通知仍然会触发刷新。
+
+**回归闸门**：`rebuild/tests/check_v4012_settings.sh` 对两份 PortEntry 断言四个页签文案、
+`afLogCategoryForLine`、`暂无庄园日志`；`tools/check_mirror_v4.py` 的必需锚点新增 `@"全部记录"`、`@"森林记录"`、
+`afLogCategoryForLine`，防止只改一份。
+

@@ -12,7 +12,8 @@
 //     有限次 beginBackgroundTask 续期，并在日志里明确说明限制。
 //
 //  由 PortEntryV3328Merged.m 的 constructor 在 initializeManager() 之后启动，
-//  并跟随“后台循环”开关（AntForestManager.enableBackgroundLoop）。
+//  并跟随“自动收取 + 后台循环”两个开关（AntForestManager.enableAutoCollect /
+//  enableBackgroundLoop）；任一关闭即停止保活。
 //
 
 #import <Foundation/Foundation.h>

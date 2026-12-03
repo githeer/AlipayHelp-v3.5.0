@@ -148,3 +148,7 @@ native 侧改动（`PortEntryV3328Merged.m` / `PortEntry.m`）：
 - **入口延迟 2s**：`delayMs=2000`，`startAt=Date.now()+2000`；`process()`（顶点命中点）与网格兜底都在 `now<startAt` 时 return，注入后前 2 秒不产生任何点击。
 - **每滴确认两帧再点**：首次看到某个 40px 单元格只记账（`lastCell[cell]={y,t}`）不点击；下一帧确认 `|Δy|>0.5`（确实在下落）才点，避免点在「刚冒出、还没成形」的雨滴上。
 - 想微调延迟：改 `capture/energyrain-script-v2.js` 里的 `delayMs`，再跑 `tools/extract_rain_js.py` 反查注入串是否一致。
+
+## 真机验证记录
+
+- 2026-12-03：3.5.1 起能量雨页面可正常渲染并自动点击；用户反馈“点的太快”，3.5.3 又按日志修掉 `dispatchResponse:` 的 12 连全树递归后，用户确认“没有卡顿”。

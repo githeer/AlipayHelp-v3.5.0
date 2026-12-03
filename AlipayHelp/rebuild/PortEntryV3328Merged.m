@@ -978,6 +978,9 @@ static void installEarnEnergyCollector(id controller) {
 @property (nonatomic, strong) UILabel *totalLabel;
 @property (nonatomic, strong) UILabel *statusLabel;
 @property (nonatomic, strong) UIButton *intervalButton;
+@property (nonatomic, strong) UISegmentedControl *categoryControl;
+@property (nonatomic, strong) UILabel *logEmptyLabel;
+@property (nonatomic, copy) NSArray<NSString *> *filteredLogs;
 @end
 
 @interface AntForestSchedulePanel : UIViewController <UITableViewDataSource, UITableViewDelegate>
@@ -2082,6 +2085,19 @@ static BOOL v4SwitchOn(NSString *key) {
 
 @end
 
+// 日志分类：4.0.12 的日志面板带「全部/森林/庄园/农场」四个 tab（文案见 ustrings
+// 0x129b14「森林记录」/0x129b1e「庄园记录」/0x129b28「农场记录」/0x129b32「全部记录」）。
+// 这里按行首业务名归类：芭芭农场 → 农场、蚂蚁庄园 → 庄园、其余（收取/森林/海洋/巡游/寻宝/
+// 奖励/AI/能量雨/v4）→ 森林。
+static NSString *afLogCategoryForLine(NSString *line) {
+    if (!line.length) return @"forest";
+    if ([line containsString:@"芭芭农场"] || [line containsString:@"农场"] ||
+        [line containsString:@"肥料"] || [line containsString:@"菜地"]) return @"farm";
+    if ([line containsString:@"蚂蚁庄园"] || [line containsString:@"庄园"] ||
+        [line containsString:@"小鸡"] || [line containsString:@"饲料"]) return @"manor";
+    return @"forest";
+}
+
 @implementation AntForestLogPanel
 
 - (void)viewDidLoad {
@@ -2246,6 +2262,23 @@ static BOOL v4SwitchOn(NSString *key) {
     self.tableView.separatorInset = UIEdgeInsetsMake(0, 20, 0, 20);
     self.tableView.translatesAutoresizingMaskIntoConstraints = NO;
 
+    // 日志分类 tab（对齐 4.0.12 日志面板：全部/森林/庄园/农场）
+    self.categoryControl = [[UISegmentedControl alloc] initWithItems:@[@"全部记录", @"森林记录", @"庄园记录", @"农场记录"]];
+    self.categoryControl.selectedSegmentIndex = 0;
+    self.categoryControl.translatesAutoresizingMaskIntoConstraints = NO;
+    if (@available(iOS 13.0, *)) {
+        self.categoryControl.selectedSegmentTintColor = [UIColor colorWithRed:0.07 green:0.31 blue:0.18 alpha:1.0];
+    }
+    self.categoryControl.tintColor = [UIColor colorWithRed:0.07 green:0.31 blue:0.18 alpha:1.0];
+    [self.categoryControl setTitleTextAttributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold]} forState:UIControlStateNormal];
+    [self.categoryControl addTarget:self action:@selector(onCategoryChanged:) forControlEvents:UIControlEventValueChanged];
+    self.logEmptyLabel = [[UILabel alloc] init];
+    self.logEmptyLabel.numberOfLines = 0;
+    self.logEmptyLabel.textAlignment = NSTextAlignmentCenter;
+    self.logEmptyLabel.font = [UIFont systemFontOfSize:13];
+    self.logEmptyLabel.textColor = UIColor.secondaryLabelColor;
+    self.logEmptyLabel.translatesAutoresizingMaskIntoConstraints = NO;
+
     UIView *card = [[UIView alloc] init];
     card.backgroundColor = [UIColor whiteColor];
     card.layer.cornerRadius = 20;
@@ -2258,7 +2291,7 @@ static BOOL v4SwitchOn(NSString *key) {
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
-    versionLabel.text = @"当前版本：v3.5.3";
+    versionLabel.text = @"当前版本：v3.5.4";
     versionLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
     versionLabel.textColor = [UIColor systemGray2Color];
     versionLabel.textAlignment = NSTextAlignmentCenter;
@@ -2271,7 +2304,9 @@ static BOOL v4SwitchOn(NSString *key) {
     [self.view addSubview:clearButton];
     [self.view addSubview:stats];
     [self.view addSubview:card];
+    [self.view addSubview:self.categoryControl];
     [self.view addSubview:self.tableView];
+    [self.view addSubview:self.logEmptyLabel];
     [self.view addSubview:versionLabel];
     [card addSubview:autoRow];
     [card addSubview:selfRow];
@@ -2331,10 +2366,17 @@ static BOOL v4SwitchOn(NSString *key) {
         [divider2.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16], [divider2.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16], [divider2.heightAnchor constraintEqualToConstant:1],
         
         [card.bottomAnchor constraintEqualToAnchor:loopRow.bottomAnchor constant:12],
-        [self.tableView.topAnchor constraintEqualToAnchor:card.bottomAnchor constant:8],
+        [self.categoryControl.topAnchor constraintEqualToAnchor:card.bottomAnchor constant:10],
+        [self.categoryControl.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:16],
+        [self.categoryControl.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-16],
+        [self.tableView.topAnchor constraintEqualToAnchor:self.categoryControl.bottomAnchor constant:8],
         [self.tableView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:16],
         [self.tableView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-16],
         [self.tableView.bottomAnchor constraintEqualToAnchor:versionLabel.topAnchor constant:-6],
+        [self.logEmptyLabel.centerXAnchor constraintEqualToAnchor:self.tableView.centerXAnchor],
+        [self.logEmptyLabel.centerYAnchor constraintEqualToAnchor:self.tableView.centerYAnchor],
+        [self.logEmptyLabel.leadingAnchor constraintGreaterThanOrEqualToAnchor:self.view.leadingAnchor constant:28],
+        [self.logEmptyLabel.trailingAnchor constraintLessThanOrEqualToAnchor:self.view.trailingAnchor constant:-28],
         [versionLabel.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],
         [versionLabel.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor constant:-4],
     ]];
@@ -2408,7 +2450,46 @@ static BOOL v4SwitchOn(NSString *key) {
     } else {
         self.totalLabel.text = [NSString stringWithFormat:@"累计\n%ld g", (long)manager.totalCollectedEnergy];
     }
+    [self refreshLogs];
     [self.tableView reloadData];
+}
+
+- (void)onCategoryChanged:(UISegmentedControl *)sender {
+    [self refreshLogs];
+    [self.tableView reloadData];
+}
+
+- (void)refreshLogs {
+    AntForestManager *manager = [AntForestManager sharedInstance];
+    NSArray<NSString *> *all = manager.logRecord;
+    NSUInteger forest = 0, manor = 0, farm = 0;
+    NSInteger index = self.categoryControl.selectedSegmentIndex;
+    NSString *wanted = index == 1 ? @"forest" : (index == 2 ? @"manor" : (index == 3 ? @"farm" : nil));
+    NSMutableArray<NSString *> *filtered = [NSMutableArray arrayWithCapacity:all.count];
+    for (NSString *line in all) {
+        NSString *category = afLogCategoryForLine(line);
+        if ([category isEqualToString:@"farm"]) farm++;
+        else if ([category isEqualToString:@"manor"]) manor++;
+        else forest++;
+        if (!wanted || [category isEqualToString:wanted]) [filtered addObject:line];
+    }
+    self.filteredLogs = filtered;
+    [self.categoryControl setTitle:[NSString stringWithFormat:@"全部 %lu", (unsigned long)all.count] forSegmentAtIndex:0];
+    [self.categoryControl setTitle:[NSString stringWithFormat:@"森林 %lu", (unsigned long)forest] forSegmentAtIndex:1];
+    [self.categoryControl setTitle:[NSString stringWithFormat:@"庄园 %lu", (unsigned long)manor] forSegmentAtIndex:2];
+    [self.categoryControl setTitle:[NSString stringWithFormat:@"农场 %lu", (unsigned long)farm] forSegmentAtIndex:3];
+    self.logEmptyLabel.hidden = filtered.count > 0;
+    if (filtered.count == 0) {
+        if (index == 1) {
+            self.logEmptyLabel.text = @"暂无森林日志\n未开启「自动收取能量」，或本次运行还没进过蚂蚁森林首页。";
+        } else if (index == 2) {
+            self.logEmptyLabel.text = @"暂无庄园日志\n未开启「蚂蚁庄园」开关，或本次运行还没进过蚂蚁庄园页面。";
+        } else if (index == 3) {
+            self.logEmptyLabel.text = @"暂无农场日志\n未开启「芭芭农场 · 做任务」开关，或本次运行还没进过芭芭农场页面。";
+        } else {
+            self.logEmptyLabel.text = @"暂无日志\n进一次蚂蚁森林或芭芭农场即可产生记录。";
+        }
+    }
 }
 
 - (void)toggleAutoCollect:(UISwitch *)sender {
@@ -2545,7 +2626,7 @@ static BOOL v4SwitchOn(NSString *key) {
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return ((AntForestManager *)[AntForestManager sharedInstance]).logRecord.count;
+    return self.filteredLogs.count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -2581,8 +2662,8 @@ static BOOL v4SwitchOn(NSString *key) {
         icon = [cell.contentView viewWithTag:1];
         label = [cell.contentView viewWithTag:2];
     }
-    NSArray *logs = ((AntForestManager *)[AntForestManager sharedInstance]).logRecord;
-    label.text = logs[logs.count - indexPath.row - 1];
+    NSArray<NSString *> *logs = self.filteredLogs;
+    if (logs.count > indexPath.row) label.text = logs[logs.count - indexPath.row - 1];
     cell.backgroundColor = [UIColor clearColor];
     return cell;
 }

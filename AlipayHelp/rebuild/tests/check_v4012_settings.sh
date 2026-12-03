@@ -181,3 +181,13 @@ grep -qF 'afv4_sceneKeysInResponse' RecoveredV4012/classes/AFV4Modules.m || fail
 if grep -qF 'afv4_findValue:@"charityRecords" inObject:dict depth:0' RecoveredV4012/classes/AFV4Modules.m; then
   fail "dispatchResponse went back to per-key full-tree recursion"
 fi
+
+# --- 3.5.4: 日志面板按 4.0.12 的「全部/森林/庄园/农场」四 tab 分类 ---
+for F in PortEntryV3328Merged.m PortEntry.m; do
+  grep -qF '@"全部记录"' "$F" || fail "log tab 全部记录 missing in $(basename "$F")"
+  grep -qF '@"森林记录"' "$F" || fail "log tab 森林记录 missing in $(basename "$F")"
+  grep -qF '@"庄园记录"' "$F" || fail "log tab 庄园记录 missing in $(basename "$F")"
+  grep -qF '@"农场记录"' "$F" || fail "log tab 农场记录 missing in $(basename "$F")"
+  grep -qF 'afLogCategoryForLine' "$F" || fail "log category classifier missing in $(basename "$F")"
+  grep -qF '暂无庄园日志' "$F" || fail "log empty state 庄园 missing in $(basename "$F")"
+done

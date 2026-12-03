@@ -32,6 +32,10 @@ REQUIRED = [
     'v4SwitchKeys',
     '- (void)toggleV4Switch:',
     '@"每日捐蛋"',
+    # 3.5.4: log panel tabs (全部 / 森林 / 庄园 / 农场) must exist in both sources.
+    '@"全部记录"',
+    '@"森林记录"',
+    'afLogCategoryForLine',
 ]
 
 FORBIDDEN = [
