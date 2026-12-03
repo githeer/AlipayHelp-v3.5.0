@@ -715,6 +715,7 @@ static NSString *AFKeepAliveDurationText(NSTimeInterval seconds) {
         if ([self writeNoiseCAFToURL:url]) {
             [self log:@"已生成低幅白噪声 keepalive-noise.caf"];
         } else {
+            [fileManager removeItemAtURL:url error:nil];
             [self log:@"白噪声生成失败，回退到全静音 blank.caf"];
             NSData *data = [NSData dataWithBytes:blank_caf length:blank_caf_len];
             if (![data writeToFile:path atomically:YES]) {
@@ -746,7 +747,11 @@ static NSString *AFKeepAliveDurationText(NSTimeInterval seconds) {
     NSError *error = nil;
     AVAudioFile *file = nil;
     @try {
-        file = [[AVAudioFile alloc] initForWriting:url settings:settings error:&error];
+        file = [[AVAudioFile alloc] initForWriting:url
+                                       settings:settings
+                                   commonFormat:AVAudioPCMFormatInt16
+                                    interleaved:YES
+                                          error:&error];
     } @catch (NSException *exception) {
         [self log:@"创建白噪声文件异常：%@", exception.reason ?: exception.name];
         return NO;
