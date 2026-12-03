@@ -2040,7 +2040,6 @@ static NSString *afLogCategoryForLine(NSString *line) {
     card.translatesAutoresizingMaskIntoConstraints = NO;
     UIView *divider0 = [[UIView alloc] init]; divider0.backgroundColor = UIColor.systemGray5Color; divider0.translatesAutoresizingMaskIntoConstraints = NO;
     UIView *divider1 = [[UIView alloc] init]; divider1.backgroundColor = UIColor.systemGray5Color; divider1.translatesAutoresizingMaskIntoConstraints = NO;
-    UIView *divider2 = [[UIView alloc] init]; divider2.backgroundColor = UIColor.systemGray5Color; divider2.translatesAutoresizingMaskIntoConstraints = NO;
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
@@ -2063,7 +2062,7 @@ static NSString *afLogCategoryForLine(NSString *line) {
     [self.view addSubview:versionLabel];
     [card addSubview:autoRow];
     [card addSubview:loopRow];
-    [card addSubview:divider0]; [card addSubview:divider1]; [card addSubview:divider2];
+    [card addSubview:divider0]; [card addSubview:divider1];
     [NSLayoutConstraint activateConstraints:@[
         [grabber.topAnchor constraintEqualToAnchor:self.view.topAnchor constant:10],
         [grabber.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],
