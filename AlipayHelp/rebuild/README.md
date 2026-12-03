@@ -1,8 +1,8 @@
 # AntForest TrollFools Port（骨架原版说明）
 
-> **本项目当前发布身份：`alipayHelp 3.5.1`。** 本页是 `AntForestTrollFools-main` 骨架自带的
+> **本项目当前发布身份：`alipayHelp 3.5.2`。** 本页是 `AntForestTrollFools-main` 骨架自带的
 > 原始说明（含其 v3.2.8 历史版本描述），保留作为来源与许可证记录。当前构建请用
-> `make`，产物为 `build/alipayHelp-3.5.1.dylib` 与 `build/alipayHelp-3.5.1-iOS14.dylib`；
+> `make`，产物为 `build/alipayHelp-3.5.2.dylib` 与 `build/alipayHelp-3.5.2-iOS14.dylib`；
 > 下方关于 `AntForestPort-v3.2.8.dylib` 的说明不适用于本交付。
 
 ## 版本号规则
@@ -10,7 +10,7 @@
 - 每次改动都递增一个版本号（`3.5.1` → `3.5.2` → …），**版本号同时体现在产物文件名里**：
   `build/alipayHelp-<版本>.dylib`、`build/alipayHelp-<版本>-iOS14.dylib`、CI artifact `<版本>`。
 - 唯一来源是 `rebuild/Makefile` 的 `VERSION`；改完记得同步 `.github/workflows/build.yml` 的 artifact 名与本节上方的发布身份。
-- 当前 `3.5.1` 的主要内容：能量雨采集器 v2（多 canvas / `bufferData` / 合成 UITouch / 网格兜底 / 2s 入口延迟 + 两帧确认）与 v4.0.12 融合层（见下）。
+- 当前 `3.5.2` 的主要内容：设置面板补齐 v4「v4 新移植」9 行开关（3.5.1 之前这些行只写进了未展示的 Goddess 面板，实际设置界面是 `AntForestSettingsPanel`）；其余同 3.5.1 —— 能量雨采集器 v2（多 canvas / `bufferData` / 合成 UITouch / 网格兜底 / 2s 入口延迟 + 两帧确认）与 v4.0.12 融合层（见下）。
 
 ## v4.0.12 融合层（本仓库增量）
 

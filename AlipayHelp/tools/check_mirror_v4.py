@@ -28,6 +28,10 @@ REQUIRED = [
     'enableOceanCleanStrangers',
     'enableBackgroundAllScenes',
     'enableAutoOpenTaskPages',
+    # v4 settings rows must stay visible in the settings panel (both sources).
+    'v4SwitchKeys',
+    '- (void)toggleV4Switch:',
+    '@"每日捐蛋"',
 ]
 
 FORBIDDEN = [

@@ -1617,6 +1617,35 @@ static void installEarnEnergyCollector(id controller) {
 
 @end
 
+// ===== v4.0.12 融合层开关（对应 4.0.12 设置页「v4 新移植（来自 GR 2.0.2 / v2.8-xr）」分组） =====
+// 开关键名与默认值来自 -[AFV4Modules loadSwitchesFromDefaults] @ 0xe4f78；
+// enableSupportAgri / enableMakeSnack 属于 AntForestManager，其余 7 个属于 AFV4Modules。
+static NSArray<NSString *> *v4SwitchKeys(void) {
+    static NSArray<NSString *> *keys = nil;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        keys = @[@"enableEggDonation", @"enableParcelJourney", @"enableMinerTrial", @"enableYouthPrivilege",
+                 @"enableDelegatedRepoll", @"enableCloseH5AfterTask", @"enableNetCapture",
+                 @"enableSupportAgri", @"enableMakeSnack"];
+    });
+    return keys;
+}
+
+static id v4SwitchOwner(NSString *key) {
+    AntForestManager *mgr = [AntForestManager sharedInstance];
+    if ([mgr respondsToSelector:NSSelectorFromString(key)]) return mgr;
+    return [AFV4Modules shared];
+}
+
+static BOOL v4SwitchOn(NSString *key) {
+    @try {
+        return [[v4SwitchOwner(key) valueForKey:key] boolValue];
+    } @catch (NSException *e) {
+        NSLog(@"[alipayHelp] v4 switch read failed: %@ (%@)", key, e);
+        return NO;
+    }
+}
+
 @implementation AntForestSettingsPanel
 
 - (void)viewDidLoad {
@@ -1663,7 +1692,41 @@ static void installEarnEnergyCollector(id controller) {
     UIButton *patrolNew = [self settingsButtonWithTitle:@"新版保护地（大富翁）" detail:@"手动进入保护地后自动完成更多巡护步数任务" icon:@"dice.fill" action:nil];
     UISwitch *patrolNewSwitch = [[UISwitch alloc] init]; patrolNewSwitch.on = AntForestManager.sharedInstance.enableAutoPatrolNew; patrolNewSwitch.translatesAutoresizingMaskIntoConstraints = NO; [patrolNewSwitch addTarget:self action:@selector(toggleAutoPatrolNew:) forControlEvents:UIControlEventValueChanged]; [patrolNew addSubview:patrolNewSwitch];
     
-    [contentView addSubview:schedule]; [contentView addSubview:step]; [contentView addSubview:water]; [contentView addSubview:revive]; [contentView addSubview:earn]; [contentView addSubview:ocean]; [contentView addSubview:oceanTasks]; [contentView addSubview:reward]; [contentView addSubview:aiFish]; [contentView addSubview:farmTasks]; [contentView addSubview:manorTasks]; [contentView addSubview:patrolNew];
+        // v4 新移植分组（4.0.12 设置页同名分组，9 行；开关键名逐条对齐二进制字面量数组）
+    UIStackView *v4Stack = [[UIStackView alloc] init];
+    v4Stack.axis = UILayoutConstraintAxisVertical;
+    v4Stack.spacing = 12;
+    v4Stack.translatesAutoresizingMaskIntoConstraints = NO;
+    NSArray<NSArray<NSString *> *> *v4Rows = @[
+        @[@"每日捐蛋", @"含自营 SOLDBY 标的物 15 字段捐赠", @"leaf.fill"],
+        @[@"包裹游历", @"裹力橙一键领取 + 攒芝麻粒直塞任务", @"shippingbox.fill"],
+        @[@"金豆矿工试玩", @"30 秒试玩补 10 次下钩，默认关", @"hammer.fill"],
+        @[@"青春特权", @"签到青春豆 + 青春豆十连抽", @"graduationcap.fill"],
+        @[@"委派回查领奖", @"任务完成后重拉列表 3 轮补领", @"arrow.clockwise"],
+        @[@"任务后关 H5 容器", @"完成后收起顶部页面", @"rectangle.compress.vertical"],
+        @[@"抓包落盘", @"完整回包写入 afp_net_日期.log", @"doc.text.fill"],
+        @[@"助农证书/刮卡", @"助农证书领取 + 刮卡（移植 GR v2.0.2）", @"seal.fill"],
+        @[@"小鸡厨房 · 做面包", @"消耗多余饲料做面包，默认关，需厨房已解锁", @"fork.knife"],
+    ];
+    NSArray<NSString *> *v4Keys = v4SwitchKeys();
+    for (NSUInteger v4Index = 0; v4Index < v4Rows.count && v4Index < v4Keys.count; v4Index++) {
+        NSArray<NSString *> *row = v4Rows[v4Index];
+        UIButton *rowButton = [self settingsButtonWithTitle:row[0] detail:row[1] icon:row[2] action:nil];
+        UISwitch *rowSwitch = [[UISwitch alloc] init];
+        rowSwitch.on = v4SwitchOn(v4Keys[v4Index]);
+        rowSwitch.tag = (NSInteger)v4Index;
+        rowSwitch.translatesAutoresizingMaskIntoConstraints = NO;
+        [rowSwitch addTarget:self action:@selector(toggleV4Switch:) forControlEvents:UIControlEventValueChanged];
+        [rowButton addSubview:rowSwitch];
+        [NSLayoutConstraint activateConstraints:@[
+            [rowSwitch.trailingAnchor constraintEqualToAnchor:rowButton.trailingAnchor constant:-18],
+            [rowSwitch.centerYAnchor constraintEqualToAnchor:rowButton.centerYAnchor],
+            [rowButton.heightAnchor constraintEqualToConstant:70],
+        ]];
+        [v4Stack addArrangedSubview:rowButton];
+    }
+[contentView addSubview:schedule]; [contentView addSubview:step]; [contentView addSubview:water]; [contentView addSubview:revive]; [contentView addSubview:earn]; [contentView addSubview:ocean]; [contentView addSubview:oceanTasks]; [contentView addSubview:reward]; [contentView addSubview:aiFish]; [contentView addSubview:farmTasks]; [contentView addSubview:manorTasks]; [contentView addSubview:patrolNew];
+    [contentView addSubview:v4Stack];
     [NSLayoutConstraint activateConstraints:@[
         [contentView.topAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.topAnchor],
         [contentView.leadingAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.leadingAnchor],
@@ -1683,7 +1746,10 @@ static void installEarnEnergyCollector(id controller) {
         [farmTasks.topAnchor constraintEqualToAnchor:aiFish.bottomAnchor constant:12], [farmTasks.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [farmTasks.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [farmTasks.heightAnchor constraintEqualToConstant:70],
         [manorTasks.topAnchor constraintEqualToAnchor:farmTasks.bottomAnchor constant:12], [manorTasks.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [manorTasks.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [manorTasks.heightAnchor constraintEqualToConstant:70],
         [patrolNew.topAnchor constraintEqualToAnchor:manorTasks.bottomAnchor constant:12], [patrolNew.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [patrolNew.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [patrolNew.heightAnchor constraintEqualToConstant:70],
-        [patrolNew.bottomAnchor constraintEqualToAnchor:contentView.bottomAnchor constant:-24],
+        [patrolNew.bottomAnchor constraintEqualToAnchor:v4Stack.topAnchor constant:12],
+[v4Stack.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor],
+[v4Stack.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor],
+[v4Stack.bottomAnchor constraintEqualToAnchor:contentView.bottomAnchor constant:-24],
         
         [reviveSwitch.trailingAnchor constraintEqualToAnchor:revive.trailingAnchor constant:-18], [reviveSwitch.centerYAnchor constraintEqualToAnchor:revive.centerYAnchor],
         [earnSwitch.trailingAnchor constraintEqualToAnchor:earn.trailingAnchor constant:-18], [earnSwitch.centerYAnchor constraintEqualToAnchor:earn.centerYAnchor],
@@ -1770,6 +1836,20 @@ static void installEarnEnergyCollector(id controller) {
 - (void)toggleAutoFarmTasks:(UISwitch *)sender { AntForestManager.sharedInstance.enableAutoFarmTasks = sender.on; [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableAutoFarmTasks"]; [AntForestManager.sharedInstance recordStage:[NSString stringWithFormat:@"芭芭农场 · 做任务集肥料已%@", sender.on ? @"开启" : @"关闭"]]; }
 - (void)toggleAutoManor:(UISwitch *)sender { AntForestManager.sharedInstance.enableAutoManor = sender.on; [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableAutoManor"]; [AntForestManager.sharedInstance recordStage:[NSString stringWithFormat:@"蚂蚁庄园 · 功能已%@", sender.on ? @"开启" : @"关闭"]]; }
 - (void)toggleAutoPatrolNew:(UISwitch *)sender { AntForestManager.sharedInstance.enableAutoPatrolNew = sender.on; [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableAutoPatrolNew"]; [AntForestManager.sharedInstance recordStage:[NSString stringWithFormat:@"新版保护地（大富翁） · 功能已%@", sender.on ? @"开启" : @"关闭"]]; }
+- (void)toggleV4Switch:(UISwitch *)sender {
+    NSArray<NSString *> *keys = v4SwitchKeys();
+    if (sender.tag < 0 || (NSUInteger)sender.tag >= keys.count) return;
+    NSString *key = keys[(NSUInteger)sender.tag];
+    BOOL on = sender.on;
+    [[NSUserDefaults standardUserDefaults] setBool:on forKey:key];
+    @try {
+        [v4SwitchOwner(key) setValue:@(on) forKey:key];
+        [[AFV4Modules shared] loadSwitchesFromDefaults];
+    } @catch (NSException *e) {
+        NSLog(@"[alipayHelp] v4 switch write failed: %@ (%@)", key, e);
+    }
+    [AntForestManager.sharedInstance recordStage:[NSString stringWithFormat:@"v4 插件 · %@ 已%@", key, on ? @"开启" : @"关闭"]];
+}
 - (void)close { [self dismissViewControllerAnimated:YES completion:nil]; }
 
 
@@ -2176,7 +2256,7 @@ static void installEarnEnergyCollector(id controller) {
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
-    versionLabel.text = @"当前版本：v3.5.1";
+    versionLabel.text = @"当前版本：v3.5.2";
     versionLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
     versionLabel.textColor = [UIColor systemGray2Color];
     versionLabel.textAlignment = NSTextAlignmentCenter;

@@ -5,10 +5,10 @@ LIPO := $(shell xcrun --sdk iphoneos --find lipo)
 # is the reverse-engineering SOURCE binary and keeps that name in capture/ and
 # in the evidence documents -- it is not this project's release version.
 PRODUCT := alipayHelp
-VERSION := 3.5.1
+VERSION := 3.5.2
 TARGET := build/$(PRODUCT)-$(VERSION).dylib
 IOS14_TARGET := build/$(PRODUCT)-$(VERSION)-iOS14.dylib
-# alipayHelp 3.5.1 build: merged skeleton + 5 new classes + 1669 C stubs
+# alipayHelp 3.5.2 build: merged skeleton + 5 new classes + 1669 C stubs
 RECOVERED_CLASSES := $(wildcard RecoveredV3328/classes/*.m)
 RECOVERED_C := $(wildcard RecoveredV3328/c-functions/*.m)
 # v4.0.12 merge layer (AFV4Modules and later classes), see V4012-MERGE.md

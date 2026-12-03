@@ -167,3 +167,11 @@ grep -qF '分派**不**做开关判断' RecoveredV4012/classes/AFV4Modules.m \
 if grep -qF 'scene isEqualToString:@"activityInfo"] && self.enableEggDonation' RecoveredV4012/classes/AFV4Modules.m; then
   fail "dispatch-no-enable-gates: old gated dispatch branch is back"
 fi
+
+# --- v4 settings UI rows (settings panel must expose the 4.0.12 "v4 新移植" group) ---
+for F in PortEntryV3328Merged.m PortEntry.m; do
+  grep -qF 'v4SwitchKeys' "$F" || fail "v4 switch key table missing in $(basename "$F")"
+  grep -qF 'toggleV4Switch:' "$F" || fail "v4 switch handler missing in $(basename "$F")"
+  grep -qF '@"每日捐蛋"' "$F" || fail "v4 row 每日捐蛋 missing in $(basename "$F")"
+  grep -qF '@"小鸡厨房 · 做面包"' "$F" || fail "v4 row 小鸡厨房 missing in $(basename "$F")"
+done
