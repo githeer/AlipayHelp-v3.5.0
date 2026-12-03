@@ -1,8 +1,8 @@
 # AntForest TrollFools Port（骨架原版说明）
 
-> **本项目当前发布身份：`alipayHelp 3.5.6`。** 本页是 `AntForestTrollFools-main` 骨架自带的
+> **本项目当前发布身份：`alipayHelp 3.5.7`。** 本页是 `AntForestTrollFools-main` 骨架自带的
 > 原始说明（含其 v3.2.8 历史版本描述），保留作为来源与许可证记录。当前构建请用
-> `make`，产物为 `build/alipayHelp-3.5.6.dylib` 与 `build/alipayHelp-3.5.6-iOS14.dylib`；
+> `make`，产物为 `build/alipayHelp-3.5.7.dylib` 与 `build/alipayHelp-3.5.7-iOS14.dylib`；
 > 下方关于 `AntForestPort-v3.2.8.dylib` 的说明不适用于本交付。
 
 ## 版本号规则
@@ -103,13 +103,13 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 
 ## iOS 14 独立版本
 
-- iOS 14 请使用独立包 `alipayHelp-3.5.6-iOS14.dylib`；该兼容包基于当前 v3.5.3 源码构建，不替代 iOS 15+ 的标准包。
+- iOS 14 请使用独立包 `alipayHelp-3.5.7-iOS14.dylib`；该兼容包基于当前 v3.5.3 源码构建，不替代 iOS 15+ 的标准包。
 - 该包移除了 iOS 15 才提供的 `UISheetPresentationControllerDetent` 与 `customDetent` 引用，面板使用 iOS 14 可用的标准 PageSheet。
 - 已在 iPhone 12 Pro Max、iOS 14.2.1、支付宝 12.12.10、TrollFools 环境完成注入与功能验证。
 
 ## 使用说明
 
-1. 使用巨魔注入器 TrollFools 注入 `alipayHelp-3.5.6.dylib`（构建产物见 [build/](build/)）；iOS 14 使用 `alipayHelp-3.5.6-iOS14.dylib`。
+1. 使用巨魔注入器 TrollFools 注入 `alipayHelp-3.5.7.dylib`（构建产物见 [build/](build/)）；iOS 14 使用 `alipayHelp-3.5.7-iOS14.dylib`。
 2. 注入前移除旧的 `AntForestProbe.dylib` 或旧版插件，避免两个 dylib 同时 Hook 同一方法。
 3. 完全杀掉并重开支付宝，进入蚂蚁森林。
 4. 点击右侧叶子按钮；需要调整位置时，直接拖动叶子图标。静置约 2 秒后叶子会自动贴边缩小；左侧向右滑、右侧向左滑可再次展开。
@@ -169,7 +169,7 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 | 项目 | 当前状态 |
 | --- | --- |
 | CPU 架构 | A11 及以下使用 `arm64`；A12 及以上使用 `arm64e` |
-| iOS | 标准包支持 iOS 15 及以上；iOS 14 继续使用独立 `alipayHelp-3.5.6-iOS14.dylib` |
+| iOS | 标准包支持 iOS 15 及以上；iOS 14 继续使用独立 `alipayHelp-3.5.7-iOS14.dylib` |
 | 屏幕尺寸 | 使用 Auto Layout；标准版、Plus、Pro、Pro Max 均应自适应 |
 | 非越狱 | 需要巨魔商店 TrollStore 与巨魔注入器 TrollFools 都支持目标系统 |
 | 越狱 | 可手动注入 dylib；暂未提供 rootful/rootless `.deb` 包 |
@@ -208,9 +208,9 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer make
 ```
 
-本地构建产物为 `build/alipayHelp-3.5.6.dylib`（iOS 15+）与 `build/alipayHelp-3.5.6-iOS14.dylib`（iOS 14）；TrollFools 注入的是这两个新产物，不是旧的 `AntForestPort-v3.2.8.dylib`。
+本地构建产物为 `build/alipayHelp-3.5.7.dylib`（iOS 15+）与 `build/alipayHelp-3.5.7-iOS14.dylib`（iOS 14）；TrollFools 注入的是这两个新产物，不是旧的 `AntForestPort-v3.2.8.dylib`。
 
-GitHub Release 的通用 dylib 按 `alipayHelp-3.5.6.dylib` 命名。
+GitHub Release 的通用 dylib 按 `alipayHelp-3.5.7.dylib` 命名。
 
 ## 开发分支约定
 

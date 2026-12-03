@@ -199,3 +199,9 @@ if grep -qF '剩余后台时间=%.0f 秒' antforest/BackgroundKeepAlive.m; then
   fail "keepalive went back to printing backgroundTimeRemaining with %.0f (DBL_MAX)"
 fi
 grep -qF 'sLastManorFeedLogAt' antforest/AntForestManagerV3328Merged.m || fail "manor feed log dedupe missing"
+
+# --- 3.5.7: 森林寻宝/领奖励 单任务冷却（本轮 1 次、同日失败即跳过） ---
+grep -qF 'NSInteger maxRetries = isLotteryOrRewardTask ? 1' antforest/AntForestManagerV3328Merged.m || fail "lottery/reward single-attempt cap missing"
+grep -qF 'isLotteryOrRewardTask' antforest/AntForestManagerV3328Merged.m || fail "isLotteryOrRewardTask flag missing"
+grep -qF 'restoredFailed' antforest/AntForestManagerV3328Merged.m || fail "same-day failed set restore missing"
+grep -qF '今日已失败过（本轮只尝试 1 次）' antforest/AntForestManagerV3328Merged.m || fail "cooldown skip log missing"

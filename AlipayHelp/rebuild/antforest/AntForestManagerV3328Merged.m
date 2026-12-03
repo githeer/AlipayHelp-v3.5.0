@@ -2095,10 +2095,23 @@ static void initDailyTaskCache(void) {
         if ([savedDate isEqualToString:today] && !isCrossDay) {
             NSArray *completed = [defaults objectForKey:@"vitality_daily_completed"];
             gDailyCompletedTasks = [NSMutableSet setWithArray:completed ?: @[]];
-            // 彻底清空历史持久化的误杀失败集合，保证所有正常任务在新会话中均能执行
-            gDailyFailedTasks = [NSMutableSet set];
-            [defaults setObject:@[] forKey:@"vitality_daily_failed"];
+            // 同日失败过的任务在重启后继续跳过（用户要求「同日失败过就跳过」）。
+            // 只接受 "sceneCode:taskType" 形式的键，且最多保留最近 60 条，避免脏数据无限累积。
+            NSArray *failedArray = [defaults objectForKey:@"vitality_daily_failed"];
+            if (![failedArray isKindOfClass:NSArray.class]) failedArray = @[];
+            if (failedArray.count > 60) {
+                failedArray = [failedArray subarrayWithRange:NSMakeRange(failedArray.count - 60, 60)];
+            }
+            NSMutableSet *restoredFailed = [NSMutableSet set];
+            for (id item in failedArray) {
+                if (![item isKindOfClass:NSString.class]) continue;
+                NSString *key = (NSString *)item;
+                if ([key containsString:@":"]) [restoredFailed addObject:key];
+            }
+            gDailyFailedTasks = restoredFailed;
+            [defaults setObject:[gDailyFailedTasks allObjects] forKey:@"vitality_daily_failed"];
             [defaults synchronize];
+            NSLog(@"[alipayHelp] 同日失败缓存已恢复 %lu 条（重启后不再重复尝试）", (unsigned long)gDailyFailedTasks.count);
         } else {
             gDailyCompletedTasks = [NSMutableSet set];
             gDailyFailedTasks = [NSMutableSet set];
@@ -4730,9 +4743,18 @@ static NSInteger extractTaskBrowseSeconds(NSDictionary *baseInfo, NSDictionary *
                 continue;
             }
 
-            // 防死循环熔断：如果该任务已连续尝试多次未成功，加入失败缓存并跳过（防死循环）
+            // 防死循环熔断：如果该任务已连续尝试多次未成功，加入失败缓存并跳过（防死循环）。
+            // 用户要求：森林寻宝 / 领奖励 的单个任务「本轮最多尝试 1 次、同日失败过就跳过」，
+            // 不再做 2~3 次重试，避免同一个必败任务每轮都去开一次淘宝页。
+            BOOL isFarmScene = ([sceneCode containsString:@"FARM"] || [sceneCode containsString:@"ORCHARD"] ||
+                                [sceneCode isEqualToString:@"10021"] || [sceneCode isEqualToString:@"3646"] ||
+                                [sceneCode hasPrefix:@"BABA_"]);
+            BOOL isOceanScene = ([sceneCode containsString:@"RESCUE"] || [sceneCode containsString:@"OCEAN"]);
+            BOOL isAIFishScene = [sceneCode containsString:@"AIFISH"];
+            BOOL isMonopolyScene = ([sceneCode containsString:@"MONOPOLY"] || [sceneCode containsString:@"HSDWY"]);
+            BOOL isLotteryOrRewardTask = !(isFarmScene || isOceanScene || isAIFishScene || isMonopolyScene);
             NSInteger vRetries = [gVitalityTaskRetryCounts[taskKey] integerValue];
-            NSInteger maxRetries = hasPendingAward ? 3 : 2;
+            NSInteger maxRetries = isLotteryOrRewardTask ? 1 : (hasPendingAward ? 3 : 2);
             if (vRetries >= maxRetries || [gDailyFailedTasks containsObject:taskKey]) {
                 @synchronized(self) {
                     if (![gDailyFailedTasks containsObject:taskKey]) {
@@ -4750,7 +4772,11 @@ static NSInteger extractTaskBrowseSeconds(NSDictionary *baseInfo, NSDictionary *
                 } else if ([sceneCode containsString:@"MONOPOLY"] || [sceneCode containsString:@"HSDWY"]) {
                     moduleTag = @"新版保护地";
                 }
-                [self recordStage:[NSString stringWithFormat:@"%@：任务 [%@] 连续多次尝试未成功，判定需端内手动交互，跳过本轮", moduleTag, taskTitle]];
+                if (isLotteryOrRewardTask) {
+                    [self recordStage:[NSString stringWithFormat:@"%@：任务 [%@] 今日已失败过（本轮只尝试 1 次），跳过不再重试", moduleTag, taskTitle]];
+                } else {
+                    [self recordStage:[NSString stringWithFormat:@"%@：任务 [%@] 连续多次尝试未成功，判定需端内手动交互，跳过本轮", moduleTag, taskTitle]];
+                }
                 continue;
             }
             

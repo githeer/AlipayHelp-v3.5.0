@@ -2163,3 +2163,19 @@ rewardAmount / minerInfo / awardInfo / supportAgriInfo / drawAsset|drawResultLis
 回归闸门：`check_v4012_settings.sh` 断言 `AFKeepAliveDurationText` 存在、日志行仍带「系统剩余」字段、
 且禁止回到 `剩余后台时间=%.0f 秒`。
 
+## 72. 3.5.7：森林寻宝 / 领奖励的单任务冷却
+
+真机日志里「去淘宝签到领红包」这类必须手动完成的任务，每轮都会被重新尝试，每轮都真开一次淘宝页。
+按要求加了任务级冷却，落在任务中心（`queryVitalityTaskListWithForce:` 的回包含义解析）这一条调度上：
+
+1. **本轮最多 1 次**：`maxRetries` 由原来的 `hasPendingAward ? 3 : 2` 改为按任务来源判定，
+   森林寻宝（`DRAW`/`LOTTERY` 等）与领奖励（非 farm/ocean/aifish/monopoly 的其余任务）
+   统一 `maxRetries = 1`；农/海/AI/保护地仍保留原来的 3/2 次重试（它们有独立调度与开关）。
+2. **同日失败即跳过**：`gDailyFailedTasks` 在重启后从 `vitality_daily_failed` 恢复（此前每次启动
+   都清空），只接受 `sceneCode:taskType` 形式的键，最多保留最近 60 条。
+3. 日志区分：命中冷却时打 `… 今日已失败过（本轮只尝试 1 次），跳过不再重试`，
+   其他模块仍是原来的「连续多次尝试未成功…跳过本轮」。
+
+回归闸门：`check_v4012_settings.sh` 断言 `NSInteger maxRetries = isLotteryOrRewardTask ? 1`、
+`isLotteryOrRewardTask`、`restoredFailed`、以及新冷却文案。
+
