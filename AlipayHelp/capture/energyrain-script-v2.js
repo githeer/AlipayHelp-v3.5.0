@@ -89,10 +89,13 @@
     } catch(_) { return []; }
   }
   var lastCell={}, lastTapAt=0;
+  // 页面出现后先等 2s：能量雨滴有出现动画，过早点击会点在还没成形的雨滴上。
+  var delayMs=2000, startAt=Date.now()+delayMs;
   function process(list){
     if(!list||!list.length) return;
     st.frames++;
     var now=Date.now();
+    if (now<startAt) return;
     for (var i=0;i<list.length;i++){
       var q=list[i], px, py;
       if (q.scale==='clip'){ px=((q.x+1)/2)*(c.width||1); py=((1-q.y)/2)*(c.height||1); }
@@ -101,8 +104,10 @@
       if (!(px>-20 && px<(c.width||0)+20 && py>-20 && py<(c.height||0)+20)) continue;
       var cell=Math.round(px/40)+','+Math.round(py/40), prev=lastCell[cell];
       if (prev && now-prev.t<420) continue;
-      var moved=!prev||Math.abs(py-prev.y)>0.5;
-      if (!moved) continue;
+      // 第一次看到的位置只记账、不点：等下一帧确认这滴已经成形并开始下落，避免点“刚冒出”的雨滴。
+      if (!prev){ lastCell[cell]={y:py,t:now}; continue; }
+      var moved=Math.abs(py-prev.y)>0.5;
+      if (!moved) { lastCell[cell]={y:py,t:now}; continue; }
       lastCell[cell]={y:py,t:now};
       lastTapAt=now;
       fire(q.x,q.y,q.scale);
@@ -136,6 +141,7 @@
   hook(W.WebGL2RenderingContext && W.WebGL2RenderingContext.prototype);
   var gi=0;
   var gridTimer=setInterval(function(){
+    if (Date.now()<startAt) return;
     if (Date.now()-lastTapAt<3500) return;
     st.mode='grid';
     var r=c.getBoundingClientRect(), w=r.width||c.clientWidth||320, h=r.height||c.clientHeight||480;
