@@ -2067,3 +2067,14 @@ test -n "$(ls "$(dirname "$0")/../build"/AntForestPort-*-iOS14.dylib 2>/dev/null
    本地没有构建产物时打 `skip … (build/ not built locally)` 而不是假失败；CI 里 `make` 先跑，`sh` 的断言仍是权威。
 
 修完 `run_gate` 为 **283 checks / 0 failed**（原 281，新增 2 条产物断言）。
+### 66 首次全绿：macOS CI 真正编译并通过 `make test`（第 77 轮）
+
+- 提交 `c04ffd8`（`fix test: manor dylib assertion used the reverse-engineering product name`）；
+  run `47016035950` / job `143945648003`：`status=completed conclusion=success`，`01:59:20Z → 02:00:18Z`（58 秒）。
+- 三步全过：Structural（`tools/run_ci_gates.py` 19 个 gate）→ `make`（arm64/arm64e × iOS15/iOS14 四份中间产物 → lipo）
+  → `make test`（`run_ci_gates.py` + 10 个 `sh tests/*.sh`，等价 283 条断言）。
+- 产物 artifact `alipayHelp-3.5.0`（zip 2,161,382 B）内：
+  - `alipayHelp-3.5.0.dylib` 3,321,928 B，fat：arm64（sub 0，1,650,752 B）+ arm64e（sub 0x80000002，1,650,760 B）
+  - `alipayHelp-3.5.0-iOS14.dylib` 3,321,928 B，同上双架构
+  - 两者 sha256 不同（`713E4440…` / `A608CF9A…`），说明 iOS14 target 的 `LC_BUILD_VERSION minos` 确实不同，lipo 没有串包。
+- 至此"产物可编译"闭环；能量雨修复（源码 + 幂等 overlay + 自测 + 负向反证）与 v4.0.12 融合层都在这次编译里一并验证。
