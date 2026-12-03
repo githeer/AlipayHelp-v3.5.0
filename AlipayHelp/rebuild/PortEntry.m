@@ -1651,6 +1651,25 @@ static BOOL v4SwitchOn(NSString *key) {
 
 @implementation AntForestSettingsPanel
 
+- (void)toggleSelfCollect:(UISwitch *)sender {
+    AntForestManager *manager = AntForestManager.sharedInstance;
+    manager.enableSelfCollect = sender.on;
+    [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableSelfCollect"];
+    [manager recordStage:[NSString stringWithFormat:@"收取 · 收取自己能量已%@", sender.on ? @"开启" : @"关闭"]];
+    if (sender.on && manager.enableAutoCollect && manager.jsBridge && manager.myUserId.length) {
+        [manager recordStage:@"收取 · 请求本人首页（含赠能）"];
+        [manager queryMyBubbles];
+    }
+}
+
+- (void)toggleAutoRain:(UISwitch *)sender {
+    AntForestManager *manager = [AntForestManager sharedInstance];
+    manager.enableAutoRain = sender.on;
+    [[NSUserDefaults standardUserDefaults] setBool:sender.on forKey:@"enableAutoRain"];
+}
+
+
+
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"功能设置";
@@ -1669,6 +1688,10 @@ static BOOL v4SwitchOn(NSString *key) {
     UIButton *schedule = [self settingsButtonWithTitle:@"定时收取设置" detail:@"管理每日固定收取时刻" icon:@"calendar" action:@selector(showSchedule)];
     UIButton *step = [self settingsButtonWithTitle:@"步数模拟设置" detail:@"独立配置支付宝可见步数" icon:@"figure.walk" action:@selector(showStepSimulator)];
     UIButton *water = [self settingsButtonWithTitle:@"好友浇水设置" detail:@"选择好友、克数与定时任务" icon:@"drop.fill" action:@selector(showWater)];
+    UIButton *selfCollectRow = [self settingsButtonWithTitle:@"收取自己能量" detail:@"优先收取本人森林产生的成熟能量" icon:@"person.fill" action:nil];
+    UISwitch *selfCollectSwitch = [[UISwitch alloc] init]; selfCollectSwitch.on = AntForestManager.sharedInstance.enableSelfCollect; selfCollectSwitch.translatesAutoresizingMaskIntoConstraints = NO; [selfCollectSwitch addTarget:self action:@selector(toggleSelfCollect:) forControlEvents:UIControlEventValueChanged]; [selfCollectRow addSubview:selfCollectSwitch];
+    UIButton *autoRainRow = [self settingsButtonWithTitle:@"自动能量雨" detail:@"手动进入能量雨后自动点击能量雨滴" icon:@"cloud.rain.fill" action:nil];
+    UISwitch *autoRainSwitch = [[UISwitch alloc] init]; autoRainSwitch.on = AntForestManager.sharedInstance.enableAutoRain; autoRainSwitch.translatesAutoresizingMaskIntoConstraints = NO; [autoRainSwitch addTarget:self action:@selector(toggleAutoRain:) forControlEvents:UIControlEventValueChanged]; [autoRainRow addSubview:autoRainSwitch];
     UIButton *revive = [self settingsButtonWithTitle:@"自动复活好友过期能量" detail:@"每日最多帮助 6 位可复活好友" icon:@"heart.circle.fill" action:nil];
     UISwitch *reviveSwitch = [[UISwitch alloc] init]; reviveSwitch.on = AntForestManager.sharedInstance.enableAutoRevive; reviveSwitch.translatesAutoresizingMaskIntoConstraints = NO; [reviveSwitch addTarget:self action:@selector(toggleAutoRevive:) forControlEvents:UIControlEventValueChanged]; [revive addSubview:reviveSwitch];
     UIButton *earn = [self settingsButtonWithTitle:@"赚能量（打地鼠玩法）" detail:@"手动进入活动后自动点击好友头像" icon:@"hand.tap.fill" action:nil];
@@ -1729,7 +1752,7 @@ static BOOL v4SwitchOn(NSString *key) {
         ]];
         [v4Stack addArrangedSubview:rowButton];
     }
-[contentView addSubview:schedule]; [contentView addSubview:step]; [contentView addSubview:water]; [contentView addSubview:revive]; [contentView addSubview:earn]; [contentView addSubview:ocean]; [contentView addSubview:oceanTasks]; [contentView addSubview:reward]; [contentView addSubview:aiFish]; [contentView addSubview:farmTasks]; [contentView addSubview:manorTasks]; [contentView addSubview:patrolNew];
+[contentView addSubview:schedule]; [contentView addSubview:step]; [contentView addSubview:water]; [contentView addSubview:selfCollectRow]; [contentView addSubview:autoRainRow]; [contentView addSubview:revive]; [contentView addSubview:earn]; [contentView addSubview:ocean]; [contentView addSubview:oceanTasks]; [contentView addSubview:reward]; [contentView addSubview:aiFish]; [contentView addSubview:farmTasks]; [contentView addSubview:manorTasks]; [contentView addSubview:patrolNew];
     [contentView addSubview:v4Stack];
     [NSLayoutConstraint activateConstraints:@[
         [contentView.topAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.topAnchor],
@@ -1741,7 +1764,9 @@ static BOOL v4SwitchOn(NSString *key) {
         [schedule.topAnchor constraintEqualToAnchor:contentView.topAnchor constant:16], [schedule.leadingAnchor constraintEqualToAnchor:contentView.leadingAnchor constant:16], [schedule.trailingAnchor constraintEqualToAnchor:contentView.trailingAnchor constant:-16], [schedule.heightAnchor constraintEqualToConstant:70],
         [step.topAnchor constraintEqualToAnchor:schedule.bottomAnchor constant:12], [step.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [step.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [step.heightAnchor constraintEqualToConstant:70],
         [water.topAnchor constraintEqualToAnchor:step.bottomAnchor constant:12], [water.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [water.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [water.heightAnchor constraintEqualToConstant:70],
-        [revive.topAnchor constraintEqualToAnchor:water.bottomAnchor constant:12], [revive.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [revive.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [revive.heightAnchor constraintEqualToConstant:70],
+        [selfCollectRow.topAnchor constraintEqualToAnchor:water.bottomAnchor constant:12], [selfCollectRow.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [selfCollectRow.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [selfCollectRow.heightAnchor constraintEqualToConstant:70],
+        [autoRainRow.topAnchor constraintEqualToAnchor:selfCollectRow.bottomAnchor constant:12], [autoRainRow.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [autoRainRow.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [autoRainRow.heightAnchor constraintEqualToConstant:70],
+        [revive.topAnchor constraintEqualToAnchor:autoRainRow.bottomAnchor constant:12], [revive.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [revive.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [revive.heightAnchor constraintEqualToConstant:70],
         [earn.topAnchor constraintEqualToAnchor:revive.bottomAnchor constant:12], [earn.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [earn.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [earn.heightAnchor constraintEqualToConstant:70],
         [ocean.topAnchor constraintEqualToAnchor:earn.bottomAnchor constant:12], [ocean.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [ocean.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [ocean.heightAnchor constraintEqualToConstant:70],
         [oceanTasks.topAnchor constraintEqualToAnchor:ocean.bottomAnchor constant:12], [oceanTasks.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [oceanTasks.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [oceanTasks.heightAnchor constraintEqualToConstant:70],
@@ -1755,6 +1780,8 @@ static BOOL v4SwitchOn(NSString *key) {
 [v4Stack.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor],
 [v4Stack.bottomAnchor constraintEqualToAnchor:contentView.bottomAnchor constant:-24],
         
+        [selfCollectSwitch.trailingAnchor constraintEqualToAnchor:selfCollectRow.trailingAnchor constant:-18], [selfCollectSwitch.centerYAnchor constraintEqualToAnchor:selfCollectRow.centerYAnchor],
+        [autoRainSwitch.trailingAnchor constraintEqualToAnchor:autoRainRow.trailingAnchor constant:-18], [autoRainSwitch.centerYAnchor constraintEqualToAnchor:autoRainRow.centerYAnchor],
         [reviveSwitch.trailingAnchor constraintEqualToAnchor:revive.trailingAnchor constant:-18], [reviveSwitch.centerYAnchor constraintEqualToAnchor:revive.centerYAnchor],
         [earnSwitch.trailingAnchor constraintEqualToAnchor:earn.trailingAnchor constant:-18], [earnSwitch.centerYAnchor constraintEqualToAnchor:earn.centerYAnchor],
         [oceanSwitch.trailingAnchor constraintEqualToAnchor:ocean.trailingAnchor constant:-18], [oceanSwitch.centerYAnchor constraintEqualToAnchor:ocean.centerYAnchor],
@@ -1908,7 +1935,7 @@ static NSString *afLogCategoryForLine(NSString *line) {
     UIView *divider = [[UIView alloc] init];
     divider.backgroundColor = [UIColor systemGray5Color];
     [divider.widthAnchor constraintEqualToConstant:1].active = YES;
-    [divider.heightAnchor constraintEqualToConstant:52].active = YES;
+    [divider.heightAnchor constraintEqualToConstant:40].active = YES;
     [stats addArrangedSubview:todayStat];
     [stats addArrangedSubview:divider];
     [stats addArrangedSubview:totalStat];
@@ -1947,53 +1974,6 @@ static NSString *afLogCategoryForLine(NSString *line) {
     autoRow.alignment = UIStackViewAlignmentCenter;
     autoRow.distribution = UIStackViewDistributionEqualSpacing;
     autoRow.translatesAutoresizingMaskIntoConstraints = NO;
-
-    UIView *selfIcon = [self iconWithName:@"person.fill" size:24];
-    UILabel *selfLabel = [[UILabel alloc] init];
-    selfLabel.text = @"收取自己能量";
-    selfLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold];
-    selfLabel.textColor = UIColor.labelColor;
-    UILabel *selfDetail = [[UILabel alloc] init];
-    selfDetail.text = @"优先收取本人森林产生的成熟能量";
-    selfDetail.font = [UIFont systemFontOfSize:12];
-    selfDetail.textColor = UIColor.secondaryLabelColor;
-    selfDetail.adjustsFontSizeToFitWidth = YES;
-    selfDetail.minimumScaleFactor = 0.8;
-    UIStackView *selfText = [[UIStackView alloc] initWithArrangedSubviews:@[selfLabel, selfDetail]];
-    selfText.axis = UILayoutConstraintAxisVertical;
-    selfText.spacing = 3;
-    UISwitch *selfSwitch = [[UISwitch alloc] init];
-    selfSwitch.on = [AntForestManager sharedInstance].enableSelfCollect;
-    [selfSwitch addTarget:self action:@selector(toggleSelfCollect:) forControlEvents:UIControlEventValueChanged];
-    UIStackView *selfLeading = [[UIStackView alloc] initWithArrangedSubviews:@[selfIcon, selfText]];
-    selfLeading.spacing = 10; selfLeading.alignment = UIStackViewAlignmentCenter;
-    UIStackView *selfRow = [[UIStackView alloc] initWithArrangedSubviews:@[selfLeading, selfSwitch]];
-    selfRow.alignment = UIStackViewAlignmentCenter; selfRow.distribution = UIStackViewDistributionEqualSpacing; selfRow.translatesAutoresizingMaskIntoConstraints = NO;
-
-    UIView *rainIcon = [self iconWithName:@"cloud.rain.fill" size:24];
-    UILabel *rainLabel = [[UILabel alloc] init];
-    rainLabel.text = @"自动能量雨";
-    rainLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold];
-    rainLabel.textColor = UIColor.labelColor;
-    UILabel *rainDetail = [[UILabel alloc] init];
-    rainDetail.text = @"手动进入能量雨后自动点击能量雨滴";
-    rainDetail.font = [UIFont systemFontOfSize:12];
-    rainDetail.textColor = UIColor.secondaryLabelColor;
-    rainDetail.adjustsFontSizeToFitWidth = YES;
-    rainDetail.minimumScaleFactor = 0.8;
-    UIStackView *rainText = [[UIStackView alloc] initWithArrangedSubviews:@[rainLabel, rainDetail]];
-    rainText.axis = UILayoutConstraintAxisVertical;
-    rainText.spacing = 3;
-    UISwitch *rainSwitch = [[UISwitch alloc] init];
-    rainSwitch.on = ((AntForestManager *)[AntForestManager sharedInstance]).enableAutoRain;
-    [rainSwitch addTarget:self action:@selector(toggleAutoRain:) forControlEvents:UIControlEventValueChanged];
-    UIStackView *rainLeading = [[UIStackView alloc] initWithArrangedSubviews:@[rainIcon, rainText]];
-    rainLeading.spacing = 10;
-    rainLeading.alignment = UIStackViewAlignmentCenter;
-    UIStackView *rainRow = [[UIStackView alloc] initWithArrangedSubviews:@[rainLeading, rainSwitch]];
-    rainRow.alignment = UIStackViewAlignmentCenter;
-    rainRow.distribution = UIStackViewDistributionEqualSpacing;
-    rainRow.translatesAutoresizingMaskIntoConstraints = NO;
 
     UIView *loopIcon = [self iconWithName:@"clock.arrow.circlepath" size:24];
     UILabel *loopLabel = [[UILabel alloc] init];
@@ -2064,7 +2044,7 @@ static NSString *afLogCategoryForLine(NSString *line) {
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
-    versionLabel.text = @"当前版本：v3.5.7";
+    versionLabel.text = @"当前版本：v3.5.8";
     versionLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
     versionLabel.textColor = [UIColor systemGray2Color];
     versionLabel.textAlignment = NSTextAlignmentCenter;
@@ -2082,8 +2062,6 @@ static NSString *afLogCategoryForLine(NSString *line) {
     [self.view addSubview:self.logEmptyLabel];
     [self.view addSubview:versionLabel];
     [card addSubview:autoRow];
-    [card addSubview:selfRow];
-    [card addSubview:rainRow];
     [card addSubview:loopRow];
     [card addSubview:divider0]; [card addSubview:divider1]; [card addSubview:divider2];
     [NSLayoutConstraint activateConstraints:@[
@@ -2114,29 +2092,13 @@ static NSString *afLogCategoryForLine(NSString *line) {
         [autoRow.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16],
         [autoLeading.trailingAnchor constraintLessThanOrEqualToAnchor:autoTrailing.leadingAnchor constant:-10],
         
-        [selfRow.topAnchor constraintEqualToAnchor:autoRow.bottomAnchor constant:14],
-        [selfRow.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16],
-        [selfRow.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16],
-        [selfLeading.trailingAnchor constraintLessThanOrEqualToAnchor:selfSwitch.leadingAnchor constant:-10],
-        
-        [divider0.topAnchor constraintEqualToAnchor:selfRow.topAnchor constant:-7],
-        [divider0.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16], [divider0.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16], [divider0.heightAnchor constraintEqualToConstant:1],
-        
-        [rainRow.topAnchor constraintEqualToAnchor:selfRow.bottomAnchor constant:14],
-        [rainRow.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16],
-        [rainRow.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16],
-        [rainLeading.trailingAnchor constraintLessThanOrEqualToAnchor:rainSwitch.leadingAnchor constant:-10],
-        
-        [divider1.topAnchor constraintEqualToAnchor:rainRow.topAnchor constant:-7],
-        [divider1.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16], [divider1.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16], [divider1.heightAnchor constraintEqualToConstant:1],
-        
-        [loopRow.topAnchor constraintEqualToAnchor:rainRow.bottomAnchor constant:14],
+        [loopRow.topAnchor constraintEqualToAnchor:autoRow.bottomAnchor constant:14],
         [loopRow.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16],
         [loopRow.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16],
         [loopLeading.trailingAnchor constraintLessThanOrEqualToAnchor:loopControls.leadingAnchor constant:-10],
-        
-        [divider2.topAnchor constraintEqualToAnchor:loopRow.topAnchor constant:-7],
-        [divider2.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16], [divider2.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16], [divider2.heightAnchor constraintEqualToConstant:1],
+
+        [divider1.topAnchor constraintEqualToAnchor:loopRow.topAnchor constant:-7],
+        [divider1.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16], [divider1.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16], [divider1.heightAnchor constraintEqualToConstant:1],
         
         [card.bottomAnchor constraintEqualToAnchor:loopRow.bottomAnchor constant:12],
         [self.categoryControl.topAnchor constraintEqualToAnchor:card.bottomAnchor constant:10],
@@ -2194,7 +2156,7 @@ static NSString *afLogCategoryForLine(NSString *line) {
 - (UILabel *)statLabelWithPrefix:(NSString *)prefix {
     UILabel *label = [[UILabel alloc] init];
     label.numberOfLines = 2;
-    label.font = [UIFont monospacedDigitSystemFontOfSize:18 weight:UIFontWeightBold];
+    label.font = [UIFont monospacedDigitSystemFontOfSize:13 weight:UIFontWeightSemibold];
     label.adjustsFontSizeToFitWidth = YES;
     label.minimumScaleFactor = 0.72;
     label.textColor = [UIColor colorWithRed:0.09 green:0.23 blue:0.16 alpha:1.0];
@@ -2280,6 +2242,8 @@ static NSString *afLogCategoryForLine(NSString *line) {
         [manager.scheduledCollectTimer invalidate];
         manager.scheduledCollectTimer = nil;
     }
+    // 后台保活与「后台循环 + 自动收取」绑定：任一开关关闭都应立刻停掉音频保活。
+    [[AFBackgroundKeepAlive sharedInstance] refresh];
 }
 
 - (void)toggleSelfCollect:(UISwitch *)sender {
@@ -2317,6 +2281,8 @@ static NSString *afLogCategoryForLine(NSString *line) {
     [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableBackgroundLoop"];
     [manager recordStage:[NSString stringWithFormat:@"收取 · 后台循环已%@", sender.on ? @"开启" : @"关闭"]];
     if (sender.on && manager.enableAutoCollect) [manager startAutoCollectTimerWithInterval:manager.collectInterval ?: 300]; else [manager stopAutoCollectTimer];
+    // 后台保活与「后台循环 + 自动收取」双绑定：开关一变就立刻重算。
+    [[AFBackgroundKeepAlive sharedInstance] refresh];
 }
 
 - (void)toggleScheduledCollect:(UISwitch *)sender {

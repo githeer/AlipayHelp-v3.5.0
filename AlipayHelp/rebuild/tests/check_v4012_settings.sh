@@ -205,3 +205,7 @@ grep -qF 'NSInteger maxRetries = isLotteryOrRewardTask ? 1' antforest/AntForestM
 grep -qF 'isLotteryOrRewardTask' antforest/AntForestManagerV3328Merged.m || fail "isLotteryOrRewardTask flag missing"
 grep -qF 'restoredFailed' antforest/AntForestManagerV3328Merged.m || fail "same-day failed set restore missing"
 grep -qF '今日已失败过（本轮只尝试 1 次）' antforest/AntForestManagerV3328Merged.m || fail "cooldown skip log missing"
+
+# --- 3.5.8: 设置页开关归位 + 统计字号 + 保活双绑定（结构细节由 tools/check_settings_layout.py 校验） ---
+grep -qF '自动能量雨' PortEntryV3328Merged.m || fail "auto-rain row missing"
+grep -qF 'monospacedDigitSystemFontOfSize:13' PortEntryV3328Merged.m || fail "stats label font not reduced"

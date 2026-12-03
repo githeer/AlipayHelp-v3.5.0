@@ -34,6 +34,7 @@ GATES = [
     ("method-selectors", ["python3", "tools/check_method_selectors.py"]),
     ("format-args", ["python3", "tools/check_format_args.py"]),
     ("at-literals", ["python3", "tools/check_at_literals.py"]),
+    ("settings-layout", ["python3", "tools/check_settings_layout.py"]),
     ("mirror-v4", ["python3", "tools/check_mirror_v4.py"]),
     ("manager-guard", ["python3", "tools/manager_v4_guard.py"]),
     ("ci-paths", ["python3", "tools/check_ci_paths.py"]),

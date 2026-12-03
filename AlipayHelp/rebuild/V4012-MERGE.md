@@ -2179,3 +2179,13 @@ rewardAmount / minerInfo / awardInfo / supportAgriInfo / drawAsset|drawResultLis
 回归闸门：`check_v4012_settings.sh` 断言 `NSInteger maxRetries = isLotteryOrRewardTask ? 1`、
 `isLotteryOrRewardTask`、`restoredFailed`、以及新冷却文案。
 
+## 73. 3.5.8：设置页开关归位、统计字号、保活双绑定
+
+1. **开关归位**：`收取自己能量` 与 `自动能量雨` 原本在日志页顶部卡片里（`AntForestLogPanel`），
+   现移入「功能设置」（`AntForestSettingsPanel`），位置在 `好友浇水设置` 之后、
+   `自动复活好友过期能量` 之前；日志页只保留 `自动收取` 与 `后台循环` 两行，页面更短。
+2. **统计字号**：日志页「今日 / 累计」两栏从 `18pt Bold` 降到 `13pt Semibold`，分隔线高度 52→40。
+3. **保活绑定**：`AFBackgroundKeepAlive` 内部本来就要求 `enableBackgroundLoop && enableAutoCollect`
+   才激活（`refresh` / `activateIfNeeded`），但此前 `toggleAutoCollect:` 不触发 `refresh`，
+   关掉「自动收取」后音频保活要等下次前后台切换才停。现在两个开关任一切换都会立刻 `refresh`。
+
