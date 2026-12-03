@@ -24,7 +24,10 @@ jobs:
           python-version: '3.11'
 
       - name: Install gate dependency (capstone)
-        run: python3 -m pip install --quiet capstone==5.0.7
+        run: |
+          python3 -V
+          python3 -m pip install --quiet --no-input capstone==5.0.7 || python3 -m pip install --quiet --no-input capstone
+          python3 -c "import capstone; print('capstone', capstone.__version__)"
 
       - name: Structural checks (braces / rain overlay / v4 merge)
         working-directory: AlipayHelp
