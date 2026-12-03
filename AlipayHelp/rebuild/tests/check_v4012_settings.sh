@@ -191,3 +191,10 @@ for F in PortEntryV3328Merged.m PortEntry.m; do
   grep -qF 'afLogCategoryForLine' "$F" || fail "log category classifier missing in $(basename "$F")"
   grep -qF '暂无庄园日志' "$F" || fail "log empty state 庄园 missing in $(basename "$F")"
 done
+
+# --- 3.5.5: 保活倒计时归一化 + 庄园投喂日志去重 ---
+grep -qF '不受限（系统未给倒计时）' antforest/BackgroundKeepAlive.m || fail "keepalive remaining-time clamp missing"
+if grep -qF '剩余后台时间=%.0f 秒' antforest/BackgroundKeepAlive.m; then
+  fail "keepalive went back to printing backgroundTimeRemaining with %.0f (DBL_MAX)"
+fi
+grep -qF 'sLastManorFeedLogAt' antforest/AntForestManagerV3328Merged.m || fail "manor feed log dedupe missing"

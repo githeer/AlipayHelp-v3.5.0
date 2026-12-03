@@ -120,9 +120,15 @@ static const NSTimeInterval AFKeepAliveTaskRenewInterval = 15.0;
 - (void)handleDidEnterBackground:(NSNotification *)note {
     [self activateIfNeeded];
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        [self log:@"进入后台 1 秒：状态=%@，剩余后台时间=%.0f 秒",
+        // backgroundTimeRemaining 在「还没真正进后台 / 系统不给倒计时」时是 DBL_MAX，
+        // 直接 %.0f 会打印出 300 多位的数字（真机日志里那条巨型数字就是它），这里做归一化。
+        NSTimeInterval remaining = UIApplication.sharedApplication.backgroundTimeRemaining;
+        NSString *remainingText = (remaining <= 0 || remaining >= 1.0e9)
+            ? @"不受限（系统未给倒计时）"
+            : [NSString stringWithFormat:@"%.0f 秒", remaining];
+        [self log:@"进入后台 1 秒：状态=%@，剩余后台时间=%@",
               self.audioActive ? @"音频保活" : (self.taskID != UIBackgroundTaskInvalid ? @"后台任务续期" : @"未保活"),
-              UIApplication.sharedApplication.backgroundTimeRemaining];
+              remainingText];
     });
 }
 

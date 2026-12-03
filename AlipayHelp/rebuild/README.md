@@ -1,8 +1,8 @@
 # AntForest TrollFools Port（骨架原版说明）
 
-> **本项目当前发布身份：`alipayHelp 3.5.4`。** 本页是 `AntForestTrollFools-main` 骨架自带的
+> **本项目当前发布身份：`alipayHelp 3.5.5`。** 本页是 `AntForestTrollFools-main` 骨架自带的
 > 原始说明（含其 v3.2.8 历史版本描述），保留作为来源与许可证记录。当前构建请用
-> `make`，产物为 `build/alipayHelp-3.5.4.dylib` 与 `build/alipayHelp-3.5.4-iOS14.dylib`；
+> `make`，产物为 `build/alipayHelp-3.5.5.dylib` 与 `build/alipayHelp-3.5.5-iOS14.dylib`；
 > 下方关于 `AntForestPort-v3.2.8.dylib` 的说明不适用于本交付。
 
 ## 版本号规则
@@ -10,7 +10,7 @@
 - 每次改动都递增一个版本号（`3.5.1` → `3.5.2` → …），**版本号同时体现在产物文件名里**：
   `build/alipayHelp-<版本>.dylib`、`build/alipayHelp-<版本>-iOS14.dylib`、CI artifact `<版本>`。
 - 唯一来源是 `rebuild/Makefile` 的 `VERSION`；改完记得同步 `.github/workflows/build.yml` 的 artifact 名与本节上方的发布身份。
-- 当前 `3.5.4` 的主要内容：日志面板按 4.0.12 的做法加了「全部 / 森林 / 庄园 / 农场」四个 tab（对齐二进制文案 `森林记录`/`庄园记录`/`农场记录`/`全部记录` 与 `全部 %ld` 计数），每类有独立空状态提示；其余同 3.5.3 —— 把 `dispatchResponse:` 的 12 次全树递归查找改成一次有界 BFS（深度 ≤4、节点 ≤4000），修掉真机上「森林/庄园回包后主线程卡 3–4 秒」；并停止对 unknown 回包逐条写日志。其余同 3.5.2 —— 设置面板补齐 v4「v4 新移植」10 行开关（3.5.1 之前这些行只写进了未展示的 Goddess 面板，实际设置界面是 `AntForestSettingsPanel`）；其余同 3.5.1 —— 能量雨采集器 v2（多 canvas / `bufferData` / 合成 UITouch / 网格兜底 / 2s 入口延迟 + 两帧确认）与 v4.0.12 融合层（见下）。
+- 当前 `3.5.5` 的主要内容：日志面板按 4.0.12 的做法加了「全部 / 森林 / 庄园 / 农场」四个 tab（对齐二进制文案 `森林记录`/`庄园记录`/`农场记录`/`全部记录` 与 `全部 %ld` 计数），每类有独立空状态提示；其余同 3.5.3 —— 把 `dispatchResponse:` 的 12 次全树递归查找改成一次有界 BFS（深度 ≤4、节点 ≤4000），修掉真机上「森林/庄园回包后主线程卡 3–4 秒」；并停止对 unknown 回包逐条写日志。其余同 3.5.2 —— 设置面板补齐 v4「v4 新移植」10 行开关（3.5.1 之前这些行只写进了未展示的 Goddess 面板，实际设置界面是 `AntForestSettingsPanel`）；其余同 3.5.1 —— 能量雨采集器 v2（多 canvas / `bufferData` / 合成 UITouch / 网格兜底 / 2s 入口延迟 + 两帧确认）与 v4.0.12 融合层（见下）。 3.5.5 修掉真机日志里两处显示问题：保活倒计时不再打印 DBL_MAX 的 309 位数字（归一化为「不受限」），蚂蚁庄园同一次投喂不再写两条矛盾日志。
 
 ## v4.0.12 融合层（本仓库增量）
 
@@ -103,13 +103,13 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 
 ## iOS 14 独立版本
 
-- iOS 14 请使用独立包 `alipayHelp-3.5.4-iOS14.dylib`；该兼容包基于当前 v3.5.3 源码构建，不替代 iOS 15+ 的标准包。
+- iOS 14 请使用独立包 `alipayHelp-3.5.5-iOS14.dylib`；该兼容包基于当前 v3.5.3 源码构建，不替代 iOS 15+ 的标准包。
 - 该包移除了 iOS 15 才提供的 `UISheetPresentationControllerDetent` 与 `customDetent` 引用，面板使用 iOS 14 可用的标准 PageSheet。
 - 已在 iPhone 12 Pro Max、iOS 14.2.1、支付宝 12.12.10、TrollFools 环境完成注入与功能验证。
 
 ## 使用说明
 
-1. 使用巨魔注入器 TrollFools 注入 `alipayHelp-3.5.4.dylib`（构建产物见 [build/](build/)）；iOS 14 使用 `alipayHelp-3.5.4-iOS14.dylib`。
+1. 使用巨魔注入器 TrollFools 注入 `alipayHelp-3.5.5.dylib`（构建产物见 [build/](build/)）；iOS 14 使用 `alipayHelp-3.5.5-iOS14.dylib`。
 2. 注入前移除旧的 `AntForestProbe.dylib` 或旧版插件，避免两个 dylib 同时 Hook 同一方法。
 3. 完全杀掉并重开支付宝，进入蚂蚁森林。
 4. 点击右侧叶子按钮；需要调整位置时，直接拖动叶子图标。静置约 2 秒后叶子会自动贴边缩小；左侧向右滑、右侧向左滑可再次展开。
@@ -169,7 +169,7 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 | 项目 | 当前状态 |
 | --- | --- |
 | CPU 架构 | A11 及以下使用 `arm64`；A12 及以上使用 `arm64e` |
-| iOS | 标准包支持 iOS 15 及以上；iOS 14 继续使用独立 `alipayHelp-3.5.4-iOS14.dylib` |
+| iOS | 标准包支持 iOS 15 及以上；iOS 14 继续使用独立 `alipayHelp-3.5.5-iOS14.dylib` |
 | 屏幕尺寸 | 使用 Auto Layout；标准版、Plus、Pro、Pro Max 均应自适应 |
 | 非越狱 | 需要巨魔商店 TrollStore 与巨魔注入器 TrollFools 都支持目标系统 |
 | 越狱 | 可手动注入 dylib；暂未提供 rootful/rootless `.deb` 包 |
@@ -208,9 +208,9 @@ python3 ../tools/v4012_fnstrings.py 0x6c058 0x6c630   # 任意函数区间实际
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer make
 ```
 
-本地构建产物为 `build/alipayHelp-3.5.4.dylib`（iOS 15+）与 `build/alipayHelp-3.5.4-iOS14.dylib`（iOS 14）；TrollFools 注入的是这两个新产物，不是旧的 `AntForestPort-v3.2.8.dylib`。
+本地构建产物为 `build/alipayHelp-3.5.5.dylib`（iOS 15+）与 `build/alipayHelp-3.5.5-iOS14.dylib`（iOS 14）；TrollFools 注入的是这两个新产物，不是旧的 `AntForestPort-v3.2.8.dylib`。
 
-GitHub Release 的通用 dylib 按 `alipayHelp-3.5.4.dylib` 命名。
+GitHub Release 的通用 dylib 按 `alipayHelp-3.5.5.dylib` 命名。
 
 ## 开发分支约定
 

@@ -6526,13 +6526,20 @@ static NSInteger extractTaskBrowseSeconds(NSDictionary *baseInfo, NSDictionary *
         if ([opType containsString:@"feedAnimal"] && ([resData[@"memo"] isEqualToString:@"SUCCESS"] || [dict[@"memo"] isEqualToString:@"SUCCESS"] || [resData[@"resultCode"] isEqualToString:@"100"] || [dict[@"resultCode"] isEqualToString:@"100"] || resData[@"foodStock"] != nil)) {
             self.isManorChickenEating = YES;
             NSInteger curFood = [resData[@"foodStock"] integerValue];
-            if (curFood > 0 || resData[@"foodStock"] != nil) {
-                NSInteger prevFood = self.lastManorFoodStock;
-                self.lastManorFoodStock = curFood;
-                NSInteger fed = (prevFood > curFood && prevFood > 0) ? (prevFood - curFood) : 180;
-                [self recordStage:[NSString stringWithFormat:@"蚂蚁庄园：小鸡投喂成功（消耗 %ldg 饲料，背包剩余 %ldg）", (long)fed, (long)curFood]];
-            } else {
-                [self recordStage:@"蚂蚁庄园：小鸡投喂成功（已倒入 180g 饲料）"];
+            // 同一次投喂可能先后收到两条 feedAnimal 回包（一条带 foodStock、一条不带），
+            // 只记第一次，避免「已倒入 180g」与「消耗 180g，背包剩余 1800g」同时出现。
+            static NSTimeInterval sLastManorFeedLogAt = 0;
+            NSTimeInterval nowFeed = [NSDate date].timeIntervalSince1970;
+            if (nowFeed - sLastManorFeedLogAt >= 5.0) {
+                sLastManorFeedLogAt = nowFeed;
+                if (curFood > 0 || resData[@"foodStock"] != nil) {
+                    NSInteger prevFood = self.lastManorFoodStock;
+                    self.lastManorFoodStock = curFood;
+                    NSInteger fed = (prevFood > curFood && prevFood > 0) ? (prevFood - curFood) : 180;
+                    [self recordStage:[NSString stringWithFormat:@"蚂蚁庄园：小鸡投喂成功（消耗 %ldg 饲料，背包剩余 %ldg）", (long)fed, (long)curFood]];
+                } else {
+                    [self recordStage:@"蚂蚁庄园：小鸡投喂成功（已倒入 180g 饲料）"];
+                }
             }
         }
     } @catch (NSException *e) {

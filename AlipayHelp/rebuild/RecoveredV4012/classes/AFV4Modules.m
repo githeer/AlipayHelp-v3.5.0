@@ -768,7 +768,7 @@ static NSString *const kAFV4YouthFallbackUrl =
     id contentView = [bridge respondsToSelector:@selector(contentView)] ? [bridge contentView] : nil;
     id webView = [contentView respondsToSelector:@selector(webView)] ? [contentView webView] : nil;
     if (!webView || ![webView respondsToSelector:@selector(evaluateJavaScript:completionHandler:)]) {
-        [manager recordStage:@"任务页：无可用 webView，跳过自动开页"];
+        [manager recordStage:@"任务页：当前取不到可用 WebView，跳过自动开页（不影响其他任务）"];
         return;
     }
     NSString *farmUrl = [self afv4_sceneUrlForSceneCode:@"FARM" bridge:bridge] ?: @"";

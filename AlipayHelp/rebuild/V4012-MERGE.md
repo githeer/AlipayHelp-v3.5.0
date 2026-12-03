@@ -2131,3 +2131,20 @@ rewardAmount / minerInfo / awardInfo / supportAgriInfo / drawAsset|drawResultLis
 `afLogCategoryForLine`、`暂无庄园日志`；`tools/check_mirror_v4.py` 的必需锚点新增 `@"全部记录"`、`@"森林记录"`、
 `afLogCategoryForLine`，防止只改一份。
 
+## 70. 3.5.5：真机日志里两处显示/去重问题
+
+**① 保活日志打印 300 多位数字**：`保活 · 进入后台 1 秒：… 剩余后台时间=1797693134862315708145274237317043567980705675… 秒`。
+根因是 `UIApplication.backgroundTimeRemaining` 在「还没真正进入后台 / 系统不给倒计时」时返回 `DBL_MAX`，
+`%.0f` 会把 1.797e308 展开成完整的 309 位整数。现在先归一化：`<=0` 或 `>=1e9` 时显示
+「不受限（系统未给倒计时）」，其余显示 `%.0f 秒`（`rebuild/antforest/BackgroundKeepAlive.m`）。
+
+**② 蚂蚁庄园一次投喂写两条互相矛盾的日志**：同一次 `feedAnimal` 会先后收到两条回包（一条带 `foodStock`、
+一条不带），于是同一秒出现「已倒入 180g 饲料」和「消耗 180g 饲料，背包剩余 1800g」。现在加 5 秒窗口去重，
+只记录第一条（`- (void)handleManorResponse:` 的 feedAnimal 分支，`sLastManorFeedLogAt`）。
+
+**③ 自动开页的跳过文案**：`任务页：无可用 webView，跳过自动开页` 改为
+`任务页：当前取不到可用 WebView，跳过自动开页（不影响其他任务）`，避免被误读成开关没生效。
+
+**回归闸门**：`rebuild/tests/check_v4012_settings.sh` 断言保活归一化文案存在、禁止 `剩余后台时间=%.0f 秒`
+回退、断言 `sLastManorFeedLogAt` 存在。
+
