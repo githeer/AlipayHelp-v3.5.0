@@ -1,0 +1,21 @@
+# 1.8 GB 的本地逆向工具链（Ghidra / JDK / 下载缓存）不进仓库
+/tools/ghidra_12.2_PUBLIC/
+/tools/jdk-25.0.5.1+2/
+/tools/_downloads/
+/tools/__pycache__/
+/tools/ghidra_scripts/*.class
+
+# 构建产物
+/rebuild/build/
+/rebuild/*.log
+
+# macOS 胶水
+.DS_Store
+
+# 78 MB 的 Ghidra 工程数据库：本机逆向用，不进仓库（.rep 可从 dylib 重新生成）
+/capture/ghidra-project/
+
+# 说明：
+# /capture/ 是逆向证据（反编译伪代码 + 二进制字符串），默认保留入库；
+# 若只想让 CI 编译，可把下行取消注释，把体积压到 ~7 MB：
+# /capture/

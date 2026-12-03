@@ -1,0 +1,1203 @@
+{
+ "methods": {
+  "-[AntForestHomePanel statValueLabel]": {
+   "address": "0x273bc",
+   "constants": []
+  },
+  "-[AntForestManager doAwardCenter]": {
+   "address": "0x66070",
+   "constants": [
+    {
+     "addr": "0x12d278",
+     "text": "(function(){try{if(window.__afpAwardRun)return;window.__afpAwardRun=1;var B=window.AlipayJSBridge;if(!B||!B.call)return;var H={'source':'chInfo_ch_appcenter__chsub_9patch','ags-source':'chInfo_ch_appcenter__chsub_9patch'};B.call('rpc',{operationType:'alipay.antfarm.award.queryListV2',requestData:[{tabList:['MEDIA'],pageSize:20}],headers:H,getResponse:true},function(r){try{var j=(r&&(r.response||r.data||r))||{};var L=j.awardTemplateList||(j.data&&j.data.awardTemplateList)||[];if(!L.length){console.log('[AFX] 无可领奖励');return}var i=0;function next(){if(i>=L.length)return;var a=L[i++];var id=a.awardTemplateId||a.templateId;if(!id){next();return}B.call('rpc',{operationType:'alipay.antfarm.award.obtainAward',requestData:[{awardTemplateId:id}],headers:H,getResponse:true},function(r2){console.log('[AFX] obtainAward',id,JSON.stringify(r2));setTimeout(next,800)});}next();}catch(e){}});}catch(e){}})()"
+    }
+   ]
+  },
+  "-[AntForestManager doTreasureBox]": {
+   "address": "0x65f80",
+   "constants": [
+    {
+     "addr": "0x12d258",
+     "text": "(function(){try{if(window.__afpBoxRun)return;window.__afpBoxRun=1;var B=window.AlipayJSBridge;if(!B||!B.call)return;var H={'source':'chInfo_ch_appcenter__chsub_9patch','ags-source':'chInfo_ch_appcenter__chsub_9patch'};B.call('rpc',{operationType:'alipay.antfarm.point.queryTreasureBox',requestData:[{}],headers:H,getResponse:true},function(r){try{var j=(r&&(r.response||r.data||r))||{};var cd=j.countdownSeconds||(j.data&&j.data.countdownSeconds)||0;if(cd>0){console.log('[AFX] 宝箱冷却',cd);return}B.call('rpc',{operationType:'alipay.antfarm.point.openTreasureBox',requestData:[{}],headers:H,getResponse:true},function(r2){console.log('[AFX] openBox ->',JSON.stringify(r2))});}catch(e){}});}catch(e){}})()"
+    }
+   ]
+  },
+  "-[AntForestTaskListPanel badgeTextForLevel:]": {
+   "address": "0x14374",
+   "constants": [
+    {
+     "addr": "0x126cd8",
+     "text": "闭环"
+    },
+    {
+     "addr": "0x126cf8",
+     "text": "扩展"
+    },
+    {
+     "addr": "0x126d18",
+     "text": "仅查询"
+    },
+    {
+     "addr": "0x126d38",
+     "text": "待接"
+    },
+    {
+     "addr": "0x126d58",
+     "text": "未覆盖"
+    }
+   ]
+  },
+  "-[AntForestGoddessPanel tapLogButton:]": {
+   "address": "0x2d45c",
+   "constants": [
+    {
+     "addr": "0x1285d8",
+     "text": "显示：%@记录 · 后台继续运行"
+    }
+   ]
+  },
+  "-[AntForestTaskListPanel tableView:numberOfRowsInSection:]": {
+   "address": "0x14080",
+   "constants": []
+  },
+  "+[AntForestExtModules titleForModule:]": {
+   "address": "0xd767c",
+   "constants": [
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x128f58",
+     "text": "title"
+    }
+   ]
+  },
+  "+[AntForestManager sharedInstance]": {
+   "address": "0x468c4",
+   "constants": [
+    {
+     "addr": "0x1273f8",
+     "text": "rewardTaskStartTime"
+    },
+    {
+     "addr": "0x127078",
+     "text": "07:00"
+    }
+   ]
+  },
+  "-[AntForestHomePanel toggleSwitch:]": {
+   "address": "0x279a4",
+   "constants": [
+    {
+     "addr": "0x125618",
+     "text": "关闭"
+    },
+    {
+     "addr": "0x1255f8",
+     "text": "开启"
+    },
+    {
+     "addr": "0x126d98",
+     "text": "设置 · %@ %@"
+    }
+   ]
+  },
+  "-[AntForestTaskListPanel badgeColorForLevel:]": {
+   "address": "0x141f4",
+   "constants": []
+  },
+  "-[AntForestGoddessSettingsPanel toggleSwitch:]": {
+   "address": "0x2f3ec",
+   "constants": [
+    {
+     "addr": "0x125618",
+     "text": "关闭"
+    },
+    {
+     "addr": "0x1255f8",
+     "text": "开启"
+    },
+    {
+     "addr": "0x126d98",
+     "text": "设置 · %@ %@"
+    }
+   ]
+  },
+  "+[AntForestManager noteRpcSent]": {
+   "address": "0x57ea8",
+   "constants": [
+    {
+     "addr": "0x12bf78",
+     "text": "统计 · 近 %ld 分钟发出 RPC %lu 条（累计 %lu 条）"
+    }
+   ]
+  },
+  "-[AntForestGoddessSettingsPanel tableView:didSelectRowAtIndexPath:]": {
+   "address": "0x2f1f0",
+   "constants": [
+    {
+     "addr": "0x128638",
+     "text": "items"
+    },
+    {
+     "addr": "0x128af8",
+     "text": "ACTION:"
+    }
+   ]
+  },
+  "-[AntForestExtModules registerBridge:url:moduleId:]": {
+   "address": "0xd7db0",
+   "constants": [
+    {
+     "addr": "0x1352d8",
+     "text": "扩展 · %@ 页面就绪"
+    }
+   ]
+  },
+  "-[AntForestTaskListPanel tableView:titleForHeaderInSection:]": {
+   "address": "0x13e80",
+   "constants": [
+    {
+     "addr": "0x126cb8",
+     "text": "%@ · %lu 项"
+    }
+   ]
+  },
+  "-[AntForestExtModules hasBridgeForModule:]": {
+   "address": "0xd80bc",
+   "constants": []
+  },
+  "-[AntForestExtModules cooldownPassedForModule:now:]": {
+   "address": "0xd8694",
+   "constants": [
+    {
+     "addr": "0x135418",
+     "text": "day"
+    },
+    {
+     "addr": "0x12e518",
+     "text": "count"
+    }
+   ]
+  },
+  "-[AntForestGoddessPanel confirmClearLogs]": {
+   "address": "0x2b2cc",
+   "constants": [
+    {
+     "addr": "0x127618",
+     "text": "清空日志"
+    },
+    {
+     "addr": "0x127ed8",
+     "text": "只清运行记录，能量/克数统计不受影响。清空后会写一条带版本和时间的分隔行。"
+    },
+    {
+     "addr": "0x1252f8",
+     "text": "取消"
+    },
+    {
+     "addr": "0x127ef8",
+     "text": "清空"
+    },
+    {
+     "addr": "0x1279d8",
+     "text": "logRecord"
+    },
+    {
+     "addr": "0x127f18",
+     "text": "MM-dd HH:mm:ss"
+    },
+    {
+     "addr": "0x127f38",
+     "text": "===== 日志已清空 · 插件 %s · %@ 起算 ====="
+    }
+   ]
+  },
+  "-[AntForestGoddessSettingsPanel viewDidLoad]": {
+   "address": "0x2e560",
+   "constants": [
+    {
+     "addr": "0x126db8",
+     "text": "功能设置"
+    },
+    {
+     "addr": "0x125a38",
+     "text": "返回"
+    }
+   ]
+  },
+  "-[AntForestManager selectOrchardSeed:]": {
+   "address": "0x65c88",
+   "constants": [
+    {
+     "addr": "0x12d218",
+     "text": "果园：无可用 Bridge，换种已跳过"
+    },
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x12d238",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSelectSeed\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"supplyUpgrade\":false,\"seedCode\":\"%@\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_seeds\"}]"
+    }
+   ]
+  },
+  "-[AntForestManager renewBackgroundTaskIfNeeded]": {
+   "address": "0x510c8",
+   "constants": [
+    {
+     "addr": "0x12b9d8",
+     "text": "后台保活：已申请执行窗口（剩余 %.0f 秒）"
+    },
+    {
+     "addr": "0x12b9b8",
+     "text": "后台保活：系统执行窗口到期，重新申请中"
+    }
+   ]
+  },
+  "-[AntForestManager afpOrchardTaobaoData:]": {
+   "address": "0x62700",
+   "constants": [
+    {
+     "addr": "0x12ca78",
+     "text": "taobaoData"
+    }
+   ]
+  },
+  "-[AntForestHomePanel refreshData]": {
+   "address": "0x27654",
+   "constants": [
+    {
+     "addr": "0x127d18",
+     "text": "%ldg"
+    }
+   ]
+  },
+  "-[AntForestManager doOrchardChangeSeed]": {
+   "address": "0x65944",
+   "constants": [
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x12d198",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSeedList\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"from\":\"SEED_LIST\",\"page\":0}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_seedl\"}]"
+    },
+    {
+     "addr": "0x12d1b8",
+     "text": "果园：已发起种子列表查询（ObjC 直发）"
+    },
+    {
+     "addr": "0x12d1d8",
+     "text": "(function(){try{if(window.__afpSeedRun)return;window.__afpSeedRun=1;var B=window.AlipayJSBridge;if(!B||!B.call)return;var H={'source':'chInfo_ch_appcenter__chsub_9patch','ags-source':'chInfo_ch_appcenter__chsub_9patch'};B.call('rpc',{operationType:'com.alipay.antfarm.orchardSeedList',requestData:[{from:'SEED_LIST',page:0}],headers:H,getResponse:true},function(r){try{var j=(r&&(r.response||r.data||r))||{};var L=j.seedList||(j.data&&j.data.seedList)||[];if(!L.length){console.log('[AFX] seedList 空');return}var cur=j.currentSeedCode||(j.data&&j.data.currentSeedCode);var best=null;for(var i=0;i<L.length;i++){var s=L[i];if(!s||!s.seedCode||s.seedCode===cur)continue;if(s.goodsStatus!==undefined&&s.goodsStatus===0)continue;var lv=s.level||s.seedLevel||0;if(lv<1)continue;if(!best||lv>best.lv)best={c:s.seedCode,lv:lv}}if(!best){console.log('[AFX] 无可换种子');return}B.call('rpc',{operationType:'com.alipay.antfarm.orchardSelectSeed',requestData:[{supplyUpgrade:false,seedCode:best.c}],headers:H,getResponse:true},function(r2){console.log('[AFX] selectSeed ->',best.c,JSON.stringify(r2))});}catch(e){console.log('[AFX] err',e)}});}catch(e){}})()"
+    },
+    {
+     "addr": "0x12d1f8",
+     "text": "果园扩展：已发起种子列表查询（自动换种）"
+    }
+   ]
+  },
+  "+[AntForestManager isManorURL:]": {
+   "address": "0x4fcf4",
+   "constants": [
+    {
+     "addr": "0x128e58",
+     "text": "180020010001247580"
+    },
+    {
+     "addr": "0x128e78",
+     "text": "home.html"
+    },
+    {
+     "addr": "0x129c18",
+     "text": "180020010001263018"
+    },
+    {
+     "addr": "0x129c38",
+     "text": "68687599"
+    },
+    {
+     "addr": "0x129bd8",
+     "text": "babafarm"
+    },
+    {
+     "addr": "0x129b98",
+     "text": "alipayfarm"
+    },
+    {
+     "addr": "0x129a78",
+     "text": "2021003115672468"
+    },
+    {
+     "addr": "0x129a98",
+     "text": "antocean"
+    },
+    {
+     "addr": "0x129b18",
+     "text": "66666674"
+    },
+    {
+     "addr": "0x129b38",
+     "text": "2017090512380701"
+    },
+    {
+     "addr": "0x129b58",
+     "text": "antfarm"
+    },
+    {
+     "addr": "0x129b78",
+     "text": "ant_farm"
+    }
+   ]
+  },
+  "-[AntForestExtModules runAllRegisteredModules]": {
+   "address": "0xdab0c",
+   "constants": [
+    {
+     "addr": "0x1354b8",
+     "text": "扩展 · 本轮调度 %ld 个模块"
+    }
+   ]
+  },
+  "-[AntForestManager spreadOrchardManureIfPossible]": {
+   "address": "0x61e10",
+   "constants": [
+    {
+     "addr": "0x12ca18",
+     "text": "orchardManureDoneDate"
+    },
+    {
+     "addr": "0x128198",
+     "text": "ORCHARD"
+    },
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x12ca38",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardIndex\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"ch_appcenter__chsub_9patch\",\"ags-source\":\"ch_appcenter__chsub_9patch\"},\"requestData\":[{\"inHomepage\":\"true\",\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_oidx\"}]"
+    },
+    {
+     "addr": "0x12ca58",
+     "text": "芭芭农场：施肥流程启动（先查 orchardIndex 取前置条件）"
+    }
+   ]
+  },
+  "-[AntForestHomePanel tableView:cellForRowAtIndexPath:]": {
+   "address": "0x27efc",
+   "constants": [
+    {
+     "addr": "0x127d98",
+     "text": "Menlo"
+    }
+   ]
+  },
+  "-[AntForestExtModules markRunForModule:now:]": {
+   "address": "0xd8944",
+   "constants": [
+    {
+     "addr": "0x135418",
+     "text": "day"
+    },
+    {
+     "addr": "0x12e518",
+     "text": "count"
+    }
+   ]
+  },
+  "-[AntForestExtModules statusSummary]": {
+   "address": "0xdad2c",
+   "constants": [
+    {
+     "addr": "0x1354f8",
+     "text": "·关"
+    },
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x135518",
+     "text": "·无页"
+    },
+    {
+     "addr": "0x1354d8",
+     "text": "%@%@%@"
+    },
+    {
+     "addr": "0x135538",
+     "text": " | "
+    }
+   ]
+  },
+  "-[AntForestExtModules enabledForModule:]": {
+   "address": "0xd8338",
+   "constants": [
+    {
+     "addr": "0x1352f8",
+     "text": "goldenbean"
+    },
+    {
+     "addr": "0x135318",
+     "text": "antstall"
+    },
+    {
+     "addr": "0x135338",
+     "text": "sports"
+    },
+    {
+     "addr": "0x135358",
+     "text": "neverland"
+    },
+    {
+     "addr": "0x135378",
+     "text": "loanpromo"
+    },
+    {
+     "addr": "0x135398",
+     "text": "reading"
+    },
+    {
+     "addr": "0x1353b8",
+     "text": "dodo"
+    },
+    {
+     "addr": "0x1353d8",
+     "text": "sesame"
+    },
+    {
+     "addr": "0x1353f8",
+     "text": "manor_game"
+    }
+   ]
+  },
+  "-[AntForestTaskListPanel toggleTask:]": {
+   "address": "0x14e14",
+   "constants": [
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x125618",
+     "text": "关闭"
+    },
+    {
+     "addr": "0x1255f8",
+     "text": "开启"
+    },
+    {
+     "addr": "0x126d98",
+     "text": "设置 · %@ %@"
+    }
+   ]
+  },
+  "-[AntForestExtModules drainLogForModule:bridge:]": {
+   "address": "0xda418",
+   "constants": []
+  },
+  "-[AntForestTaskListPanel viewDidLoad]": {
+   "address": "0x139bc",
+   "constants": [
+    {
+     "addr": "0x125a18",
+     "text": "任务清单"
+    },
+    {
+     "addr": "0x125a38",
+     "text": "返回"
+    }
+   ]
+  },
+  "+[AntForestManager afpDescribeProbe:]": {
+   "address": "0x64c0c",
+   "constants": [
+    {
+     "addr": "0x127d38",
+     "text": "\n"
+    },
+    {
+     "addr": "0x12cef8",
+     "text": "="
+    },
+    {
+     "addr": "0x12cf38",
+     "text": ","
+    },
+    {
+     "addr": "0x12ceb8",
+     "text": "未知"
+    }
+   ]
+  },
+  "-[AntForestGoddessPanel viewDidLayoutSubviews]": {
+   "address": "0x2af54",
+   "constants": []
+  },
+  "-[AntForestGoddessSettingsPanel tableView:cellForRowAtIndexPath:]": {
+   "address": "0x2ea90",
+   "constants": [
+    {
+     "addr": "0x128638",
+     "text": "items"
+    },
+    {
+     "addr": "0x128af8",
+     "text": "ACTION:"
+    },
+    {
+     "addr": "0x128b18",
+     "text": "待接入"
+    }
+   ]
+  },
+  "+[AntForestManager afpPickWuaFromProbe:]": {
+   "address": "0x6480c",
+   "constants": [
+    {
+     "addr": "0x127d38",
+     "text": "\n"
+    },
+    {
+     "addr": "0x12cef8",
+     "text": "="
+    },
+    {
+     "addr": "0x12cf18",
+     "text": "wua"
+    }
+   ]
+  },
+  "-[AntForestManager handleOrchardManureSpreadResponse:]": {
+   "address": "0x63e88",
+   "constants": [
+    {
+     "addr": "0x12a218",
+     "text": "resultCode"
+    },
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x129cd8",
+     "text": "%@"
+    },
+    {
+     "addr": "0x12add8",
+     "text": "resultDesc"
+    },
+    {
+     "addr": "0x12ca98",
+     "text": "100"
+    },
+    {
+     "addr": "0x12cad8",
+     "text": "(空)"
+    },
+    {
+     "addr": "0x12ce18",
+     "text": "芭芭农场：施肥被服务端拒绝 code=%@ desc=%@（本轮换下一级 wua 重试）"
+    },
+    {
+     "addr": "0x12ce38",
+     "text": "currentStage"
+    },
+    {
+     "addr": "0x12ce58",
+     "text": "stageText"
+    },
+    {
+     "addr": "0x12cbf8",
+     "text": "totalValue"
+    },
+    {
+     "addr": "0x12ce98",
+     "text": "(无阶段文案)"
+    },
+    {
+     "addr": "0x12ceb8",
+     "text": "未知"
+    },
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x12ce78",
+     "text": "芭芭农场：施肥成功 %@（进度 %ld → %ld，增量 %@）"
+    },
+    {
+     "addr": "0x12ca18",
+     "text": "orchardManureDoneDate"
+    },
+    {
+     "addr": "0x12ced8",
+     "text": "芭芭农场：增量 ≤1（只加 0.01%），今日停止施肥"
+    }
+   ]
+  },
+  "+[AntForestManager extractNameFromDictionary:]": {
+   "address": "0x47170",
+   "constants": []
+  },
+  "-[AntForestExtModules runModule:]": {
+   "address": "0xd8db4",
+   "constants": [
+    {
+     "addr": "0x135438",
+     "text": "扩展 · %@ 开关未开，跳过"
+    },
+    {
+     "addr": "0x135458",
+     "text": "扩展 · %@ 无存活页面，跳过"
+    },
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x135478",
+     "text": "扩展 · %@ 开始执行"
+    }
+   ]
+  },
+  "+[AntForestManager extractUserIdFromDictionary:]": {
+   "address": "0x4760c",
+   "constants": []
+  },
+  "-[AntForestManager runOrchardDailyExtras]": {
+   "address": "0x611b0",
+   "constants": [
+    {
+     "addr": "0x128198",
+     "text": "ORCHARD"
+    },
+    {
+     "addr": "0x12c8f8",
+     "text": "orchardSignDate"
+    },
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x12c918",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSign\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"signScene\":\"ANTFARM_ORCHARD_SIGN_V2\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_osign\"}]"
+    },
+    {
+     "addr": "0x12c938",
+     "text": "芭芭农场：已发送签到（ORCHARD / ANTFARM_ORCHARD_SIGN_V2）"
+    },
+    {
+     "addr": "0x12c958",
+     "text": "orchardFertPacketDate"
+    },
+    {
+     "addr": "0x12c9b8",
+     "text": "orchardDrawDate"
+    },
+    {
+     "addr": "0x12c978",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antorchard.extraInfoSet\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"bizCode\":\"fertilizerPacket\",\"bizParam\":{\"action\":\"queryCollectFertilizerPacket\"},\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_fertpkg\"}]"
+    },
+    {
+     "addr": "0x12c998",
+     "text": "芭芭农场：已发送领取肥料包（fertilizerPacket）"
+    },
+    {
+     "addr": "0x12c9d8",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antorchard.drawLottery\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":[{\"lotteryScene\":\"receiveLotteryPlus\",\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"version\":\"0.1.2411251623.29\"}],\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_odraw\"}]"
+    },
+    {
+     "addr": "0x12c9f8",
+     "text": "芭芭农场：已发送抽奖（receiveLotteryPlus）"
+    }
+   ]
+  },
+  "-[AntForestManager afpFindValueForKey:inObject:depth:]": {
+   "address": "0x621ac",
+   "constants": []
+  },
+  "-[AntForestManager runExtraModuleQueries]": {
+   "address": "0x73cc4",
+   "constants": [
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x12de98",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"%@\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"chInfo_ch_appcenter__chsub_9patch\",\"ags-source\":\"chInfo_ch_appcenter__chsub_9patch\"},\"requestData\":%@,\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_s%lu\"}]"
+    },
+    {
+     "addr": "0x12deb8",
+     "text": "森林域 · 补充查询已排入 %lu 条"
+    }
+   ]
+  },
+  "+[AntForestExtModules moduleIdForURL:]": {
+   "address": "0xd7818",
+   "constants": [
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x128e58",
+     "text": "180020010001247580"
+    },
+    {
+     "addr": "0x128e98",
+     "text": "60000002"
+    },
+    {
+     "addr": "0x129a98",
+     "text": "antocean"
+    },
+    {
+     "addr": "0x129a78",
+     "text": "2021003115672468"
+    },
+    {
+     "addr": "0x135298",
+     "text": "antforest"
+    },
+    {
+     "addr": "0x131df8",
+     "text": "antmember.forest"
+    },
+    {
+     "addr": "0x1352b8",
+     "text": "urlKeys"
+    }
+   ]
+  },
+  "-[AntForestTaskListPanel tableView:cellForRowAtIndexPath:]": {
+   "address": "0x14468",
+   "constants": [
+    {
+     "addr": "0x125598",
+     "text": ""
+    }
+   ]
+  },
+  "-[AntForestGoddessPanel applyButtonHighlight]": {
+   "address": "0x2cce8",
+   "constants": []
+  },
+  "-[AntForestGoddessPanel classifyLog:]": {
+   "address": "0x2c63c",
+   "constants": []
+  },
+  "-[AntForestGoddessPanel tableView:cellForRowAtIndexPath:]": {
+   "address": "0x2d678",
+   "constants": [
+    {
+     "addr": "0x127d98",
+     "text": "Menlo"
+    },
+    {
+     "addr": "0x127d38",
+     "text": "\n"
+    },
+    {
+     "addr": "0x125598",
+     "text": ""
+    }
+   ]
+  },
+  "-[AntForestManager afpProbeWuaFromNativeClasses]": {
+   "address": "0x64f6c",
+   "constants": []
+  },
+  "-[AntForestManager dumpLogSnapshot:]": {
+   "address": "0xaf624",
+   "constants": [
+    {
+     "addr": "0x130ff8",
+     "text": "# AntForestPort 日志（自动导出）\n"
+    },
+    {
+     "addr": "0x131018",
+     "text": "# 更新时间：%@\n"
+    },
+    {
+     "addr": "0x131038",
+     "text": "# 记录数：%lu\n"
+    },
+    {
+     "addr": "0x127298",
+     "text": "# ------------------------------------------------------------\n"
+    },
+    {
+     "addr": "0x1272b8",
+     "text": "%@\n"
+    },
+    {
+     "addr": "0x131058",
+     "text": "/var/mobile/Documents/AntForestPort"
+    },
+    {
+     "addr": "0x131078",
+     "text": "AntForestPort"
+    },
+    {
+     "addr": "0x131098",
+     "text": "yyyyMMdd_HHmmss"
+    },
+    {
+     "addr": "0x1310b8",
+     "text": "afp_log_latest.txt"
+    },
+    {
+     "addr": "0x1310d8",
+     "text": "afp_log_%@.txt"
+    },
+    {
+     "addr": "0x1310f8",
+     "text": "afp_log_"
+    }
+   ]
+  },
+  "-[AntForestManager learnSceneCodesFromResponse:fallback:]": {
+   "address": "0x743b0",
+   "constants": [
+    {
+     "addr": "0x12a038",
+     "text": "sceneCode"
+    },
+    {
+     "addr": "0x12ded8",
+     "text": "iepSceneCode"
+    },
+    {
+     "addr": "0x12def8",
+     "text": "taskSceneCode"
+    },
+    {
+     "addr": "0x12c6d8",
+     "text": "afpLearnedSceneCodes"
+    },
+    {
+     "addr": "0x12df18",
+     "text": "任务 · 学习场景 +%lu（累计 %lu）"
+    }
+   ]
+  },
+  "-[AntForestGoddessPanel refreshData]": {
+   "address": "0x2b7a4",
+   "constants": [
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x127f58",
+     "text": "g\n"
+    },
+    {
+     "addr": "0x127f78",
+     "text": "累计 %ldg · 森林 %ld · 庄园 %ld · 农场 %ld · 全部 %ld"
+    },
+    {
+     "addr": "0x127f98",
+     "text": "暂无庄园日志\n① 未开启「蚂蚁庄园」开关\n② 本次运行还没进过蚂蚁庄园页面\n③ 庄园日志已被更早的记录挤出保留窗口"
+    },
+    {
+     "addr": "0x127fb8",
+     "text": "暂无农场日志\n① 未开启「芭芭农场·做任务」开关\n② 本次运行还没进过芭芭农场页面\n③ 农场日志已被更早的记录挤出保留窗口"
+    },
+    {
+     "addr": "0x127fd8",
+     "text": "暂无森林日志\n① 未开启「自动收取能量」\n② 还没进过蚂蚁森林首页"
+    },
+    {
+     "addr": "0x127ff8",
+     "text": "暂无日志\n进一次蚂蚁森林或芭芭农场即可产生记录"
+    },
+    {
+     "addr": "0x125598",
+     "text": ""
+    }
+   ]
+  },
+  "+[AntForestManager isManorResponse:]": {
+   "address": "0x4ff8c",
+   "constants": [
+    {
+     "addr": "0x129c58",
+     "text": "resData"
+    },
+    {
+     "addr": "0x12a258",
+     "text": "bubbles"
+    },
+    {
+     "addr": "0x12a278",
+     "text": "wateringBubbles"
+    },
+    {
+     "addr": "0x12a318",
+     "text": "totalDatas"
+    },
+    {
+     "addr": "0x12a338",
+     "text": "friendRanking"
+    },
+    {
+     "addr": "0x12a2f8",
+     "text": "combineHandlerVOMap"
+    },
+    {
+     "addr": "0x129df8",
+     "text": "limitedTimeChallenge"
+    },
+    {
+     "addr": "0x129d18",
+     "text": "manureFactory"
+    },
+    {
+     "addr": "0x129d98",
+     "text": "subplotsActivityList"
+    },
+    {
+     "addr": "0x129cb8",
+     "text": "operationType"
+    },
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x129cd8",
+     "text": "%@"
+    },
+    {
+     "addr": "0x12b8d8",
+     "text": "com.alipay.antfarm"
+    },
+    {
+     "addr": "0x12b8f8",
+     "text": "antfarm."
+    },
+    {
+     "addr": "0x12b918",
+     "text": "subFarmVO"
+    },
+    {
+     "addr": "0x12b938",
+     "text": "dynamicGlobalConfig"
+    },
+    {
+     "addr": "0x12b958",
+     "text": "farmTaskList"
+    },
+    {
+     "addr": "0x12b978",
+     "text": "antfarmP2POfflineTime"
+    }
+   ]
+  },
+  "-[AntForestManager handleOrchardManureIndexResponse:]": {
+   "address": "0x6296c",
+   "constants": [
+    {
+     "addr": "0x12a218",
+     "text": "resultCode"
+    },
+    {
+     "addr": "0x125598",
+     "text": ""
+    },
+    {
+     "addr": "0x129cd8",
+     "text": "%@"
+    },
+    {
+     "addr": "0x12ca98",
+     "text": "100"
+    },
+    {
+     "addr": "0x12cad8",
+     "text": "(空)"
+    },
+    {
+     "addr": "0x12add8",
+     "text": "resultDesc"
+    },
+    {
+     "addr": "0x12cab8",
+     "text": "芭芭农场：施肥前置查询被拒 code=%@ desc=%@"
+    },
+    {
+     "addr": "0x12caf8",
+     "text": "芭芭农场：施肥前置查询回执里没有 taobaoData，跳过施肥"
+    },
+    {
+     "addr": "0x12cb18",
+     "text": "gameInfo"
+    },
+    {
+     "addr": "0x12cb38",
+     "text": "accountInfo"
+    },
+    {
+     "addr": "0x12cb58",
+     "text": "plantInfo"
+    },
+    {
+     "addr": "0x12cb78",
+     "text": "seedStage"
+    },
+    {
+     "addr": "0x12cb98",
+     "text": "happyPoint"
+    },
+    {
+     "addr": "0x12b118",
+     "text": "0"
+    },
+    {
+     "addr": "0x12cbb8",
+     "text": "wateringCost"
+    },
+    {
+     "addr": "0x12cbd8",
+     "text": "wateringLeftTimes"
+    },
+    {
+     "addr": "0x12cbf8",
+     "text": "totalValue"
+    },
+    {
+     "addr": "0x12cc18",
+     "text": "芭芭农场：施肥前置 快乐值=%ld 单次消耗=%ld 剩余次数=%ld 当前进度=%ld"
+    },
+    {
+     "addr": "0x12cc38",
+     "text": "芭芭农场：剩余浇水次数为 0，今日不施肥"
+    },
+    {
+     "addr": "0x12cc58",
+     "text": "芭芭农场：快乐值 %ld 不够一次施肥（消耗 %ld），今日不施肥"
+    },
+    {
+     "addr": "0x12cc78",
+     "text": "orchardManureTried_%@"
+    },
+    {
+     "addr": "0x12cc98",
+     "text": "null,"
+    },
+    {
+     "addr": "0x12ccb8",
+     "text": "null"
+    },
+    {
+     "addr": "0x12ccd8",
+     "text": "wua=\"null\"（安卓同款，farm.log 实证可过）"
+    },
+    {
+     "addr": "0x12ccf8",
+     "text": "native,"
+    },
+    {
+     "addr": "0x12cd18",
+     "text": "Native 类 wua（%lu 字符）"
+    },
+    {
+     "addr": "0x12cd38",
+     "text": "nowua,"
+    },
+    {
+     "addr": "0x12cd58",
+     "text": "useWua=false（第三级兜底）"
+    },
+    {
+     "addr": "0x12cd78",
+     "text": "芭芭农场：施肥三条路径今日均已试过，等明天重置（看上面的回执定位哪一级能用）"
+    },
+    {
+     "addr": "0x128198",
+     "text": "ORCHARD"
+    },
+    {
+     "addr": "0x125818",
+     "text": "%ld"
+    },
+    {
+     "addr": "0x12cd98",
+     "text": "[{\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"useWua\":true,\"version\":\"0.1.2411251623.29\",\"wua\":\"%@\"}]"
+    },
+    {
+     "addr": "0x12cdb8",
+     "text": "[{\"requestType\":\"NORMAL\",\"sceneCode\":\"ORCHARD\",\"source\":\"ch_appcenter__chsub_9patch\",\"useWua\":false,\"version\":\"0.1.2411251623.29\"}]"
+    },
+    {
+     "addr": "0x12cdd8",
+     "text": "[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"com.alipay.antfarm.orchardSpreadManure\",\"showError\":false,\"showLoading\":false,\"headers\":{\"source\":\"ch_appcenter__chsub_9patch\",\"ags-source\":\"ch_appcenter__chsub_9patch\"},\"requestData\":%@,\"getResponse\":true},\"callbackId\":\"rpc_%@.%@_omanure\"}]"
+    },
+    {
+     "addr": "0x12cdf8",
+     "text": "芭芭农场：已发送施肥（%@）"
+    }
+   ]
+  },
+  "-[AntForestGoddessPanel viewDidLoad]": {
+   "address": "0x28540",
+   "constants": [
+    {
+     "addr": "0x127db8",
+     "text": "支付宝小助手 %s"
+    },
+    {
+     "addr": "0x1275f8",
+     "text": "trash.fill"
+    },
+    {
+     "addr": "0x127598",
+     "text": "gearshape.fill"
+    },
+    {
+     "addr": "0x127dd8",
+     "text": "xmark"
+    }
+   ]
+  },
+  "-[AntForestHomePanel viewDidLoad]": {
+   "address": "0x238b8",
+   "constants": [
+    {
+     "addr": "0x127558",
+     "text": "leaf.fill"
+    },
+    {
+     "addr": "0x127bf8",
+     "text": "蚂蚁森林助手"
+    },
+    {
+     "addr": "0x127598",
+     "text": "gearshape.fill"
+    },
+    {
+     "addr": "0x127c18",
+     "text": "xmark.circle.fill"
+    },
+    {
+     "addr": "0x127c38",
+     "text": "今日"
+    },
+    {
+     "addr": "0x127c58",
+     "text": "累计"
+    }
+   ]
+  }
+ },
+ "missing": []
+}

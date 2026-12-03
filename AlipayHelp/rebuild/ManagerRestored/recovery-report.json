@@ -1,0 +1,2494 @@
+{
+  "total": 329,
+  "M_manual": 4,
+  "L1_exact": 144,
+  "L2_structural": 107,
+  "L3_reference": 74,
+  "manual_methods": [
+    "checkAndResetTodayEnergyIfNeeded",
+    "checkScanDeadlockWatchdog",
+    "ensureBackgroundPulseTimer",
+    "ensureMaturedBubbleTimer"
+  ],
+  "skipped": [],
+  "ivar_map": {
+    "0x8": {
+      "name": "enableAutoCollect",
+      "type": "BOOL"
+    },
+    "0x9": {
+      "name": "enableSelfCollect",
+      "type": "BOOL"
+    },
+    "0xa": {
+      "name": "enableAutoRain",
+      "type": "BOOL"
+    },
+    "0xb": {
+      "name": "enableAutoEarn",
+      "type": "BOOL"
+    },
+    "0xc": {
+      "name": "enableAutoRevive",
+      "type": "BOOL"
+    },
+    "0xd": {
+      "name": "enableBackgroundLoop",
+      "type": "BOOL"
+    },
+    "0xe": {
+      "name": "enableScheduledCollect",
+      "type": "BOOL"
+    },
+    "0xf": {
+      "name": "enableAutoWater",
+      "type": "BOOL"
+    },
+    "0x10": {
+      "name": "enableWaterOnLaunch",
+      "type": "BOOL"
+    },
+    "0x11": {
+      "name": "waterReminderEnabled",
+      "type": "BOOL"
+    },
+    "0x12": {
+      "name": "enableCleanOcean",
+      "type": "BOOL"
+    },
+    "0x13": {
+      "name": "enableAutoOceanTasks",
+      "type": "BOOL"
+    },
+    "0x14": {
+      "name": "monopolyDrawerOpened",
+      "type": "BOOL"
+    },
+    "0x15": {
+      "name": "enableAutoPatrol",
+      "type": "BOOL"
+    },
+    "0x16": {
+      "name": "enableAutoPatrolNew",
+      "type": "BOOL"
+    },
+    "0x17": {
+      "name": "enableAutoRewardTasks",
+      "type": "BOOL"
+    },
+    "0x18": {
+      "name": "enableAutoAIFish",
+      "type": "BOOL"
+    },
+    "0x19": {
+      "name": "enableAutoFarmTasks",
+      "type": "BOOL"
+    },
+    "0x1a": {
+      "name": "enableAutoManor",
+      "type": "BOOL"
+    },
+    "0x1b": {
+      "name": "enableModuleGoldenbean",
+      "type": "BOOL"
+    },
+    "0x1c": {
+      "name": "enableModuleAntstall",
+      "type": "BOOL"
+    },
+    "0x1d": {
+      "name": "enableModuleSports",
+      "type": "BOOL"
+    },
+    "0x1e": {
+      "name": "enableModuleNeverland",
+      "type": "BOOL"
+    },
+    "0x1f": {
+      "name": "enableModuleLoanpromo",
+      "type": "BOOL"
+    },
+    "0x20": {
+      "name": "enableModuleReading",
+      "type": "BOOL"
+    },
+    "0x21": {
+      "name": "enableModuleDodo",
+      "type": "BOOL"
+    },
+    "0x22": {
+      "name": "enableModuleSesame",
+      "type": "BOOL"
+    },
+    "0x23": {
+      "name": "isManorChickenEating",
+      "type": "BOOL"
+    },
+    "0x24": {
+      "name": "manorTaskPanelOpened",
+      "type": "BOOL"
+    },
+    "0x25": {
+      "name": "isScanRunning",
+      "type": "BOOL"
+    },
+    "0x28": {
+      "name": "failedTimes",
+      "type": "int"
+    },
+    "0x50": {
+      "name": "lastManorFeedStatus",
+      "type": "id"
+    },
+    "0x58": {
+      "name": "lastManorNextFeedTime",
+      "type": "double"
+    },
+    "0x70": {
+      "name": "jsBridge",
+      "type": "id"
+    },
+    "0x78": {
+      "name": "rewardTaskBridge",
+      "type": "id"
+    },
+    "0x80": {
+      "name": "rewardTaskH5Url",
+      "type": "id"
+    },
+    "0x88": {
+      "name": "bridgeProbeHandler",
+      "type": "id"
+    },
+    "0x90": {
+      "name": "silentBrowseWebView",
+      "type": "id"
+    },
+    "0x98": {
+      "name": "friendsBubbles",
+      "type": "id"
+    },
+    "0xa0": {
+      "name": "logRecord",
+      "type": "id"
+    },
+    "0xa8": {
+      "name": "totalCollectedEnergy",
+      "type": "long long"
+    },
+    "0xb0": {
+      "name": "todayCollectedEnergy",
+      "type": "long long"
+    },
+    "0xb8": {
+      "name": "autoCollectTimer",
+      "type": "id"
+    },
+    "0xc0": {
+      "name": "lastCleanedOceanUserId",
+      "type": "id"
+    },
+    "0xc8": {
+      "name": "scheduledCollectTimer",
+      "type": "id"
+    },
+    "0xd0": {
+      "name": "scheduledWaterTimer",
+      "type": "id"
+    },
+    "0xd8": {
+      "name": "scheduledTimes",
+      "type": "id"
+    },
+    "0xe0": {
+      "name": "waterEnergyId",
+      "type": "long long"
+    },
+    "0xe8": {
+      "name": "waterFriendIds",
+      "type": "id"
+    },
+    "0xf0": {
+      "name": "waterScheduledTimes",
+      "type": "id"
+    },
+    "0xf8": {
+      "name": "oceanBridge",
+      "type": "id"
+    },
+    "0x100": {
+      "name": "oceanH5Url",
+      "type": "id"
+    },
+    "0x108": {
+      "name": "aiFishBridge",
+      "type": "id"
+    },
+    "0x110": {
+      "name": "aiFishH5Url",
+      "type": "id"
+    },
+    "0x118": {
+      "name": "farmBridge",
+      "type": "id"
+    },
+    "0x120": {
+      "name": "farmH5Url",
+      "type": "id"
+    },
+    "0x128": {
+      "name": "monopolyBridge",
+      "type": "id"
+    },
+    "0x130": {
+      "name": "monopolyH5Url",
+      "type": "id"
+    },
+    "0x138": {
+      "name": "lotteryBridge",
+      "type": "id"
+    },
+    "0x140": {
+      "name": "lotteryH5Url",
+      "type": "id"
+    },
+    "0x148": {
+      "name": "rewardTaskStartTime",
+      "type": "id"
+    },
+    "0x150": {
+      "name": "manorBridge",
+      "type": "id"
+    },
+    "0x158": {
+      "name": "manorH5Url",
+      "type": "id"
+    },
+    "0x160": {
+      "name": "lastManorAnimalId",
+      "type": "id"
+    },
+    "0x168": {
+      "name": "lastManorManureCollectDate",
+      "type": "id"
+    },
+    "0x170": {
+      "name": "lastScanStartTime",
+      "type": "double"
+    },
+    "0x178": {
+      "name": "collectInterval",
+      "type": "double"
+    },
+    "0x180": {
+      "name": "lastRpcOperationType",
+      "type": "id"
+    },
+    "0x188": {
+      "name": "lastSilentRankCallbackId",
+      "type": "id"
+    },
+    "0x190": {
+      "name": "lastRankFetchedIndex",
+      "type": "long long"
+    },
+    "0x198": {
+      "name": "lastSilentTaskTransitTimestamp",
+      "type": "double"
+    },
+    "0x1a0": {
+      "name": "lastPkInteractionTime",
+      "type": "double"
+    },
+    "0x1a8": {
+      "name": "manorManureOldTotal",
+      "type": "long long"
+    },
+    "0x1b0": {
+      "name": "manorManureIndexSentAt",
+      "type": "double"
+    },
+    "0x1b8": {
+      "name": "manorManureSpreadSentAt",
+      "type": "double"
+    }
+  },
+  "block_invoke_by_method": {
+    "sharedInstance": [
+      "capture\\decompiled-arm64\\c-functions\\00046974_____34+[AntForestManager_sharedInstance]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\00046e48_____34+[AntForestManager_sharedInstance]_block_invoke_2.c",
+      "capture\\decompiled-arm64\\c-functions\\00046ea4_____34+[AntForestManager_sharedInstance]_block_invoke_3.c",
+      "capture\\decompiled-arm64\\c-functions\\00046f58_____34+[AntForestManager_sharedInstance]_block_invoke_4.c"
+    ],
+    "reviveRefreshRewardIfNeeded": [
+      "capture\\decompiled-arm64\\c-functions\\00048550_____47_[AntForestManager_reviveRefreshRewardIfNeeded]_block_invoke.c"
+    ],
+    "reviveSendNext": [
+      "capture\\decompiled-arm64\\c-functions\\000494bc_____34_[AntForestManager_reviveSendNext]_block_invoke.c"
+    ],
+    "waterRequestFriendHome": [
+      "capture\\decompiled-arm64\\c-functions\\0004bfe0_____42_[AntForestManager_waterRequestFriendHome]_block_invoke.c"
+    ],
+    "waterRequestLimit": [
+      "capture\\decompiled-arm64\\c-functions\\0004c290_____37_[AntForestManager_waterRequestLimit]_block_invoke.c"
+    ],
+    "waterTransferOnce": [
+      "capture\\decompiled-arm64\\c-functions\\0004c764_____37_[AntForestManager_waterTransferOnce]_block_invoke.c"
+    ],
+    "sharedLock": [
+      "capture\\decompiled-arm64\\c-functions\\0004f980_____30+[AntForestManager_sharedLock]_block_invoke.c"
+    ],
+    "clearProbeLogs": [
+      "capture\\decompiled-arm64\\c-functions\\00050f38_____34_[AntForestManager_clearProbeLogs]_block_invoke.c"
+    ],
+    "renewBackgroundTaskIfNeeded": [
+      "capture\\decompiled-arm64\\c-functions\\00051338_____47_[AntForestManager_renewBackgroundTaskIfNeeded]_block_invoke.c"
+    ],
+    "ensureMaturedBubbleTimer": [
+      "capture\\decompiled-arm64\\c-functions\\000514b4_____44_[AntForestManager_ensureMaturedBubbleTimer]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\00051614_____44_[AntForestManager_ensureMaturedBubbleTimer]_block_invoke_2.c",
+      "capture\\decompiled-arm64\\c-functions\\000516c8_____44_[AntForestManager_ensureMaturedBubbleTimer]_block_invoke_3.c"
+    ],
+    "ensureBackgroundPulseTimer": [
+      "capture\\decompiled-arm64\\c-functions\\000517dc_____46_[AntForestManager_ensureBackgroundPulseTimer]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\00051934_____46_[AntForestManager_ensureBackgroundPulseTimer]_block_invoke_2.c",
+      "capture\\decompiled-arm64\\c-functions\\000519e8_____46_[AntForestManager_ensureBackgroundPulseTimer]_block_invoke_3.c"
+    ],
+    "checkAndResetTodayEnergyIfNeeded": [
+      "capture\\decompiled-arm64\\c-functions\\00052320_____52_[AntForestManager_checkAndResetTodayEnergyIfNeeded]_block_invoke.c"
+    ],
+    "collectMaturedWaitingBubbles": [
+      "capture\\decompiled-arm64\\c-functions\\00053d44_____48_[AntForestManager_collectMaturedWaitingBubbles]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\00053df4_____48_[AntForestManager_collectMaturedWaitingBubbles]_block_invoke_2.c",
+      "capture\\decompiled-arm64\\c-functions\\00053e58_____48_[AntForestManager_collectMaturedWaitingBubbles]_block_invoke_3.c"
+    ],
+    "requestNextTakeLook": [
+      "capture\\decompiled-arm64\\c-functions\\00055508_____39_[AntForestManager_requestNextTakeLook]_block_invoke.c"
+    ],
+    "queryOceanFriendList": [
+      "capture\\decompiled-arm64\\c-functions\\0005ae18_____40_[AntForestManager_queryOceanFriendList]_block_invoke.c"
+    ],
+    "runOrchardDailyExtras": [
+      "capture\\decompiled-arm64\\c-functions\\00061954_____41_[AntForestManager_runOrchardDailyExtras]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\00061b90_____41_[AntForestManager_runOrchardDailyExtras]_block_invoke.804.c",
+      "capture\\decompiled-arm64\\c-functions\\00061dcc_____41_[AntForestManager_runOrchardDailyExtras]_block_invoke_2.c"
+    ],
+    "notifyActiveH5PageToRefresh": [
+      "capture\\decompiled-arm64\\c-functions\\0006b3f0_____47_[AntForestManager_notifyActiveH5PageToRefresh]_block_invoke.c"
+    ],
+    "executeNextVitalityTask": [
+      "capture\\decompiled-arm64\\c-functions\\0006c2fc_____43_[AntForestManager_executeNextVitalityTask]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\00072490_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_2.c",
+      "capture\\decompiled-arm64\\c-functions\\000724dc_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_3.c",
+      "capture\\decompiled-arm64\\c-functions\\00072528_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_4.c",
+      "capture\\decompiled-arm64\\c-functions\\00072574_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_5.c",
+      "capture\\decompiled-arm64\\c-functions\\000725c0_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_6.c",
+      "capture\\decompiled-arm64\\c-functions\\0007260c_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_7.c",
+      "capture\\decompiled-arm64\\c-functions\\00072668_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_8.c",
+      "capture\\decompiled-arm64\\c-functions\\00072698_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_9.c",
+      "capture\\decompiled-arm64\\c-functions\\0007274c_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_10.c",
+      "capture\\decompiled-arm64\\c-functions\\00072a84_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_11.c",
+      "capture\\decompiled-arm64\\c-functions\\00072ab4_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_12.c",
+      "capture\\decompiled-arm64\\c-functions\\00072b84_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_13.c",
+      "capture\\decompiled-arm64\\c-functions\\00072be0_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_14.c",
+      "capture\\decompiled-arm64\\c-functions\\00072c10_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_15.c",
+      "capture\\decompiled-arm64\\c-functions\\00073228_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_16.c",
+      "capture\\decompiled-arm64\\c-functions\\000734c0_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_17.c",
+      "capture\\decompiled-arm64\\c-functions\\00073718_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_18.c",
+      "capture\\decompiled-arm64\\c-functions\\00073a9c_____43_[AntForestManager_executeNextVitalityTask]_block_invoke.1145.c",
+      "capture\\decompiled-arm64\\c-functions\\00073bc8_____43_[AntForestManager_executeNextVitalityTask]_block_invoke.1156.c"
+    ],
+    "runExtraModuleQueries": [
+      "capture\\decompiled-arm64\\c-functions\\00074370_____41_[AntForestManager_runExtraModuleQueries]_block_invoke.c"
+    ],
+    "answerManorClassroomQuestion": [
+      "capture\\decompiled-arm64\\c-functions\\00093cec_____48_[AntForestManager_answerManorClassroomQuestion]_block_invoke.c"
+    ],
+    "feedManorChicken": [
+      "capture\\decompiled-arm64\\c-functions\\00098464_____36_[AntForestManager_feedManorChicken]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\00098638_____36_[AntForestManager_feedManorChicken]_block_invoke_2.c"
+    ],
+    "checkAndRunManorAutomations": [
+      "capture\\decompiled-arm64\\c-functions\\00099280_____47_[AntForestManager_checkAndRunManorAutomations]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\000992b0_____47_[AntForestManager_checkAndRunManorAutomations]_block_invoke_2.c",
+      "capture\\decompiled-arm64\\c-functions\\000992e0_____47_[AntForestManager_checkAndRunManorAutomations]_block_invoke_3.c"
+    ],
+    "oceanSendNext": [
+      "capture\\decompiled-arm64\\c-functions\\000aa5ac_____33_[AntForestManager_oceanSendNext]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\000aa714_____33_[AntForestManager_oceanSendNext]_block_invoke_2.c"
+    ],
+    "autoCollectBubblesV1": [
+      "capture\\decompiled-arm64\\c-functions\\000ae5b8_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke.c",
+      "capture\\decompiled-arm64\\c-functions\\000ae7e8_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke_2.c",
+      "capture\\decompiled-arm64\\c-functions\\000aef54_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke_3.c",
+      "capture\\decompiled-arm64\\c-functions\\000af04c_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke_4.c"
+    ],
+    "autoCollectBubblesOld": [
+      "capture\\decompiled-arm64\\c-functions\\000af2fc_____41_[AntForestManager_autoCollectBubblesOld]_block_invoke.c"
+    ]
+  },
+  "block_invoke_total": 62,
+  "methods": {
+    "_cxx_destruct": {
+      "level": "L2-结构",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\_cxx_destruct.c",
+      "block_invoke": []
+    },
+    "addLog_": {
+      "level": "L3-引用",
+      "address": "0xb0018",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\addLog_.c",
+      "block_invoke": []
+    },
+    "advanceTakeLookForFriend_": {
+      "level": "L2-结构",
+      "address": "0x55d14",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\advanceTakeLookForFriend_.c",
+      "block_invoke": []
+    },
+    "afpDescribeProbe_": {
+      "level": "L3-引用",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\afpDescribeProbe_.c",
+      "block_invoke": []
+    },
+    "afpFindValueForKey_inObject_depth_": {
+      "level": "L3-引用",
+      "address": "0x621ac",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\afpFindValueForKey_inObject_depth_.c",
+      "block_invoke": []
+    },
+    "afpOrchardTaobaoData_": {
+      "level": "L2-结构",
+      "address": "0x62700",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\afpOrchardTaobaoData_.c",
+      "block_invoke": []
+    },
+    "afpPickWuaFromProbe_": {
+      "level": "L3-引用",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\afpPickWuaFromProbe_.c",
+      "block_invoke": []
+    },
+    "afpProbeWuaFromNativeClasses": {
+      "level": "L3-引用",
+      "address": "0x64f6c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\afpProbeWuaFromNativeClasses.c",
+      "block_invoke": []
+    },
+    "aiFishBridge": {
+      "level": "L1-精确",
+      "address": "0xd5d84",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\aiFishBridge.c",
+      "block_invoke": []
+    },
+    "aiFishH5Url": {
+      "level": "L1-精确",
+      "address": "0xd5de4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\aiFishH5Url.c",
+      "block_invoke": []
+    },
+    "answerManorClassroomQuestion": {
+      "level": "L2-结构",
+      "address": "0x93b30",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\answerManorClassroomQuestion.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00093cec_____48_[AntForestManager_answerManorClassroomQuestion]_block_invoke.c"
+      ]
+    },
+    "applyOceanTask_sceneCode_taskTitle_": {
+      "level": "L2-结构",
+      "address": "0x681d8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\applyOceanTask_sceneCode_taskTitle_.c",
+      "block_invoke": []
+    },
+    "applyVitalityTask_sceneCode_": {
+      "level": "L2-结构",
+      "address": "0x6814c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\applyVitalityTask_sceneCode_.c",
+      "block_invoke": []
+    },
+    "applyVitalityTask_sceneCode_taskTitle_": {
+      "level": "L3-引用",
+      "address": "0x670d8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\applyVitalityTask_sceneCode_taskTitle_.c",
+      "block_invoke": []
+    },
+    "autoCollectBubbles": {
+      "level": "L2-结构",
+      "address": "0xabdb8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\autoCollectBubbles.c",
+      "block_invoke": []
+    },
+    "autoCollectBubblesOld": {
+      "level": "L2-结构",
+      "address": "0xaf138",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\autoCollectBubblesOld.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\000af2fc_____41_[AntForestManager_autoCollectBubblesOld]_block_invoke.c"
+      ]
+    },
+    "autoCollectBubblesV1": {
+      "level": "L2-结构",
+      "address": "0xae340",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\autoCollectBubblesV1.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\000ae5b8_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\000ae7e8_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke_2.c",
+        "capture\\decompiled-arm64\\c-functions\\000aef54_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke_3.c",
+        "capture\\decompiled-arm64\\c-functions\\000af04c_____40_[AntForestManager_autoCollectBubblesV1]_block_invoke_4.c"
+      ]
+    },
+    "autoCollectBubblesWithRush_": {
+      "level": "L3-引用",
+      "address": "0xabdec",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\autoCollectBubblesWithRush_.c",
+      "block_invoke": []
+    },
+    "autoCollectTimer": {
+      "level": "L1-精确",
+      "address": "0xd56fc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\autoCollectTimer.c",
+      "block_invoke": []
+    },
+    "bridgeProbeHandler": {
+      "level": "L1-精确",
+      "address": "0xd5538",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\bridgeProbeHandler.c",
+      "block_invoke": []
+    },
+    "checkAndResetTodayEnergyIfNeeded": {
+      "level": "M-人工逐句",
+      "address": "0x5202c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\checkAndResetTodayEnergyIfNeeded.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00052320_____52_[AntForestManager_checkAndResetTodayEnergyIfNeeded]_block_invoke.c"
+      ]
+    },
+    "checkAndRunManorAutomations": {
+      "level": "L3-引用",
+      "address": "0x98f04",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\checkAndRunManorAutomations.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00099280_____47_[AntForestManager_checkAndRunManorAutomations]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\000992b0_____47_[AntForestManager_checkAndRunManorAutomations]_block_invoke_2.c",
+        "capture\\decompiled-arm64\\c-functions\\000992e0_____47_[AntForestManager_checkAndRunManorAutomations]_block_invoke_3.c"
+      ]
+    },
+    "checkAndTriggerPageActionsForUrl_": {
+      "level": "L3-引用",
+      "address": "0x5c6c0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\checkAndTriggerPageActionsForUrl_.c",
+      "block_invoke": []
+    },
+    "checkScanDeadlockWatchdog": {
+      "level": "M-人工逐句",
+      "address": "0x51a80",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\checkScanDeadlockWatchdog.c",
+      "block_invoke": []
+    },
+    "checkScheduledCollect": {
+      "level": "L3-引用",
+      "address": "0x53f4c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\checkScheduledCollect.c",
+      "block_invoke": []
+    },
+    "checkScheduledWater": {
+      "level": "L2-结构",
+      "address": "0x4e6c8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\checkScheduledWater.c",
+      "block_invoke": []
+    },
+    "claimAllVisibleAIFishRewardsOnWebView": {
+      "level": "L1-精确",
+      "address": "0x91568",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\claimAllVisibleAIFishRewardsOnWebView.c",
+      "block_invoke": []
+    },
+    "claimAllVisibleFarmRewardsOnWebView": {
+      "level": "L1-精确",
+      "address": "0x8fc14",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\claimAllVisibleFarmRewardsOnWebView.c",
+      "block_invoke": []
+    },
+    "claimAllVisibleMonopolyRewardsOnWebView": {
+      "level": "L1-精确",
+      "address": "0x90918",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\claimAllVisibleMonopolyRewardsOnWebView.c",
+      "block_invoke": []
+    },
+    "claimAllVisibleRewardTaskRewardsOnWebView": {
+      "level": "L1-精确",
+      "address": "0x923f4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\claimAllVisibleRewardTaskRewardsOnWebView.c",
+      "block_invoke": []
+    },
+    "claimVitalityStageAwardsIfNeeded": {
+      "level": "L1-精确",
+      "address": "0x6b31c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\claimVitalityStageAwardsIfNeeded.c",
+      "block_invoke": []
+    },
+    "cleanFriendsOcean_": {
+      "level": "L3-引用",
+      "address": "0x59ea8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\cleanFriendsOcean_.c",
+      "block_invoke": []
+    },
+    "cleanMyOcean": {
+      "level": "L3-引用",
+      "address": "0x598c8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\cleanMyOcean.c",
+      "block_invoke": []
+    },
+    "cleanMyOceanThoroughly": {
+      "level": "L2-结构",
+      "address": "0x59508",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\cleanMyOceanThoroughly.c",
+      "block_invoke": []
+    },
+    "clearProbeLogs": {
+      "level": "L2-结构",
+      "address": "0x50e74",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\clearProbeLogs.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00050f38_____34_[AntForestManager_clearProbeLogs]_block_invoke.c"
+      ]
+    },
+    "closeManorTaskPanelOnWebView": {
+      "level": "L2-结构",
+      "address": "0x93da0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\closeManorTaskPanelOnWebView.c",
+      "block_invoke": []
+    },
+    "collectBubbles_bubblesId_": {
+      "level": "L3-引用",
+      "address": "0x589a0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\collectBubbles_bubblesId_.c",
+      "block_invoke": []
+    },
+    "collectFarmChickenManure": {
+      "level": "L3-引用",
+      "address": "0x92408",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\collectFarmChickenManure.c",
+      "block_invoke": []
+    },
+    "collectInterval": {
+      "level": "L1-精确",
+      "address": "0xd6798",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\collectInterval.c",
+      "block_invoke": []
+    },
+    "collectManorChickenManure": {
+      "level": "L2-结构",
+      "address": "0x98dc8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\collectManorChickenManure.c",
+      "block_invoke": []
+    },
+    "collectManorChickenManurePot_": {
+      "level": "L3-引用",
+      "address": "0x98670",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\collectManorChickenManurePot_.c",
+      "block_invoke": []
+    },
+    "collectMaturedWaitingBubbles": {
+      "level": "L3-引用",
+      "address": "0x52380",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\collectMaturedWaitingBubbles.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00053d44_____48_[AntForestManager_collectMaturedWaitingBubbles]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\00053df4_____48_[AntForestManager_collectMaturedWaitingBubbles]_block_invoke_2.c",
+        "capture\\decompiled-arm64\\c-functions\\00053e58_____48_[AntForestManager_collectMaturedWaitingBubbles]_block_invoke_3.c"
+      ]
+    },
+    "collectMonopolyCreatureEnergyWithCode_shortDay_energy_name_": {
+      "level": "L3-引用",
+      "address": "0x56bd8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\collectMonopolyCreatureEnergyWithCode_shortDay_energy_name_.c",
+      "block_invoke": []
+    },
+    "consumeTakeLookFriend_": {
+      "level": "L3-引用",
+      "address": "0x556d8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\consumeTakeLookFriend_.c",
+      "block_invoke": []
+    },
+    "doAwardCenter": {
+      "level": "L2-结构",
+      "address": "0x66070",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\doAwardCenter.c",
+      "block_invoke": []
+    },
+    "doManorFarmTaskWithBizKey_": {
+      "level": "L3-引用",
+      "address": "0x94370",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\doManorFarmTaskWithBizKey_.c",
+      "block_invoke": []
+    },
+    "doOrchardChangeSeed": {
+      "level": "L2-结构",
+      "address": "0x65944",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\doOrchardChangeSeed.c",
+      "block_invoke": []
+    },
+    "doTreasureBox": {
+      "level": "L2-结构",
+      "address": "0x65f80",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\doTreasureBox.c",
+      "block_invoke": []
+    },
+    "dumpLogSnapshot_": {
+      "level": "L3-引用",
+      "address": "0xaf624",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\dumpLogSnapshot_.c",
+      "block_invoke": []
+    },
+    "dumpLogToFixedPath": {
+      "level": "L2-结构",
+      "address": "0xaf520",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\dumpLogToFixedPath.c",
+      "block_invoke": []
+    },
+    "effectiveUrlForBridge_": {
+      "level": "L3-引用",
+      "address": "0x5b3b8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\effectiveUrlForBridge_.c",
+      "block_invoke": []
+    },
+    "effectiveUrlForSceneCode_": {
+      "level": "L3-引用",
+      "address": "0x5ae48",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\effectiveUrlForSceneCode_.c",
+      "block_invoke": []
+    },
+    "enableAutoAIFish": {
+      "level": "L1-精确",
+      "address": "0xd61c8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoAIFish.c",
+      "block_invoke": []
+    },
+    "enableAutoCollect": {
+      "level": "L1-精确",
+      "address": "0xd5840",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoCollect.c",
+      "block_invoke": []
+    },
+    "enableAutoEarn": {
+      "level": "L1-精确",
+      "address": "0xd5918",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoEarn.c",
+      "block_invoke": []
+    },
+    "enableAutoFarmTasks": {
+      "level": "L1-精确",
+      "address": "0xd6210",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoFarmTasks.c",
+      "block_invoke": []
+    },
+    "enableAutoManor": {
+      "level": "L1-精确",
+      "address": "0xd6258",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoManor.c",
+      "block_invoke": []
+    },
+    "enableAutoOceanTasks": {
+      "level": "L1-精确",
+      "address": "0xd5c88",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoOceanTasks.c",
+      "block_invoke": []
+    },
+    "enableAutoPatrol": {
+      "level": "L1-精确",
+      "address": "0xd609c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoPatrol.c",
+      "block_invoke": []
+    },
+    "enableAutoPatrolNew": {
+      "level": "L1-精确",
+      "address": "0xd60e4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoPatrolNew.c",
+      "block_invoke": []
+    },
+    "enableAutoRain": {
+      "level": "L1-精确",
+      "address": "0xd58d0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoRain.c",
+      "block_invoke": []
+    },
+    "enableAutoRevive": {
+      "level": "L1-精确",
+      "address": "0xd5960",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoRevive.c",
+      "block_invoke": []
+    },
+    "enableAutoRewardTasks": {
+      "level": "L1-精确",
+      "address": "0xd612c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoRewardTasks.c",
+      "block_invoke": []
+    },
+    "enableAutoWater": {
+      "level": "L1-精确",
+      "address": "0xd5a88",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableAutoWater.c",
+      "block_invoke": []
+    },
+    "enableBackgroundLoop": {
+      "level": "L1-精确",
+      "address": "0xd59a8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableBackgroundLoop.c",
+      "block_invoke": []
+    },
+    "enableCleanOcean": {
+      "level": "L1-精确",
+      "address": "0xd5c40",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableCleanOcean.c",
+      "block_invoke": []
+    },
+    "enableModuleAntstall": {
+      "level": "L1-精确",
+      "address": "0xd62e8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleAntstall.c",
+      "block_invoke": []
+    },
+    "enableModuleDodo": {
+      "level": "L1-精确",
+      "address": "0xd6450",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleDodo.c",
+      "block_invoke": []
+    },
+    "enableModuleGoldenbean": {
+      "level": "L1-精确",
+      "address": "0xd62a0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleGoldenbean.c",
+      "block_invoke": []
+    },
+    "enableModuleLoanpromo": {
+      "level": "L1-精确",
+      "address": "0xd63c0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleLoanpromo.c",
+      "block_invoke": []
+    },
+    "enableModuleNeverland": {
+      "level": "L1-精确",
+      "address": "0xd6378",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleNeverland.c",
+      "block_invoke": []
+    },
+    "enableModuleReading": {
+      "level": "L1-精确",
+      "address": "0xd6408",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleReading.c",
+      "block_invoke": []
+    },
+    "enableModuleSesame": {
+      "level": "L1-精确",
+      "address": "0xd6498",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleSesame.c",
+      "block_invoke": []
+    },
+    "enableModuleSports": {
+      "level": "L1-精确",
+      "address": "0xd6330",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableModuleSports.c",
+      "block_invoke": []
+    },
+    "enableScheduledCollect": {
+      "level": "L1-精确",
+      "address": "0xd59f0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableScheduledCollect.c",
+      "block_invoke": []
+    },
+    "enableSelfCollect": {
+      "level": "L1-精确",
+      "address": "0xd5888",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableSelfCollect.c",
+      "block_invoke": []
+    },
+    "enableWaterOnLaunch": {
+      "level": "L1-精确",
+      "address": "0xd5ad0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enableWaterOnLaunch.c",
+      "block_invoke": []
+    },
+    "ensureBackgroundPulseTimer": {
+      "level": "M-人工逐句",
+      "address": "0x5170c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\ensureBackgroundPulseTimer.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\000517dc_____46_[AntForestManager_ensureBackgroundPulseTimer]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\00051934_____46_[AntForestManager_ensureBackgroundPulseTimer]_block_invoke_2.c",
+        "capture\\decompiled-arm64\\c-functions\\000519e8_____46_[AntForestManager_ensureBackgroundPulseTimer]_block_invoke_3.c"
+      ]
+    },
+    "ensureMaturedBubbleTimer": {
+      "level": "M-人工逐句",
+      "address": "0x513e4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\ensureMaturedBubbleTimer.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\000514b4_____44_[AntForestManager_ensureMaturedBubbleTimer]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\00051614_____44_[AntForestManager_ensureMaturedBubbleTimer]_block_invoke_2.c",
+        "capture\\decompiled-arm64\\c-functions\\000516c8_____44_[AntForestManager_ensureMaturedBubbleTimer]_block_invoke_3.c"
+      ]
+    },
+    "enterManorFarm": {
+      "level": "L3-引用",
+      "address": "0x9700c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\enterManorFarm.c",
+      "block_invoke": []
+    },
+    "exchangeVitalityTaskAsset_sceneCode_taskTitle_caQuotaId_": {
+      "level": "L3-引用",
+      "address": "0x682bc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\exchangeVitalityTaskAsset_sceneCode_taskTitle_caQuotaId_.c",
+      "block_invoke": []
+    },
+    "executeAIFishScriptOnWebView_": {
+      "level": "L2-结构",
+      "address": "0x9092c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeAIFishScriptOnWebView_.c",
+      "block_invoke": []
+    },
+    "executeClassroomAnswerScript": {
+      "level": "L2-结构",
+      "address": "0x93a84",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeClassroomAnswerScript.c",
+      "block_invoke": []
+    },
+    "executeFarmScriptOnWebView_": {
+      "level": "L2-结构",
+      "address": "0x8ef78",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeFarmScriptOnWebView_.c",
+      "block_invoke": []
+    },
+    "executeManorScriptOnWebView_": {
+      "level": "L2-结构",
+      "address": "0x92938",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeManorScriptOnWebView_.c",
+      "block_invoke": []
+    },
+    "executeManorTaskProcessScript": {
+      "level": "L2-结构",
+      "address": "0x93d1c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeManorTaskProcessScript.c",
+      "block_invoke": []
+    },
+    "executeMonopolyScriptOnWebView_": {
+      "level": "L2-结构",
+      "address": "0x8fc28",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeMonopolyScriptOnWebView_.c",
+      "block_invoke": []
+    },
+    "executeNextVitalityTask": {
+      "level": "L2-结构",
+      "address": "0x6c23c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeNextVitalityTask.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\0006c2fc_____43_[AntForestManager_executeNextVitalityTask]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\00072490_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_2.c",
+        "capture\\decompiled-arm64\\c-functions\\000724dc_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_3.c",
+        "capture\\decompiled-arm64\\c-functions\\00072528_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_4.c",
+        "capture\\decompiled-arm64\\c-functions\\00072574_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_5.c",
+        "capture\\decompiled-arm64\\c-functions\\000725c0_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_6.c",
+        "capture\\decompiled-arm64\\c-functions\\0007260c_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_7.c",
+        "capture\\decompiled-arm64\\c-functions\\00072668_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_8.c",
+        "capture\\decompiled-arm64\\c-functions\\00072698_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_9.c",
+        "capture\\decompiled-arm64\\c-functions\\0007274c_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_10.c",
+        "capture\\decompiled-arm64\\c-functions\\00072a84_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_11.c",
+        "capture\\decompiled-arm64\\c-functions\\00072ab4_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_12.c",
+        "capture\\decompiled-arm64\\c-functions\\00072b84_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_13.c",
+        "capture\\decompiled-arm64\\c-functions\\00072be0_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_14.c",
+        "capture\\decompiled-arm64\\c-functions\\00072c10_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_15.c",
+        "capture\\decompiled-arm64\\c-functions\\00073228_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_16.c",
+        "capture\\decompiled-arm64\\c-functions\\000734c0_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_17.c",
+        "capture\\decompiled-arm64\\c-functions\\00073718_____43_[AntForestManager_executeNextVitalityTask]_block_invoke_18.c",
+        "capture\\decompiled-arm64\\c-functions\\00073a9c_____43_[AntForestManager_executeNextVitalityTask]_block_invoke.1145.c",
+        "capture\\decompiled-arm64\\c-functions\\00073bc8_____43_[AntForestManager_executeNextVitalityTask]_block_invoke.1156.c"
+      ]
+    },
+    "executeRewardTaskScriptOnWebView_": {
+      "level": "L2-结构",
+      "address": "0x9157c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\executeRewardTaskScriptOnWebView_.c",
+      "block_invoke": []
+    },
+    "extractNameFromDictionary_": {
+      "level": "L3-引用",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\extractNameFromDictionary_.c",
+      "block_invoke": []
+    },
+    "extractUserIdFromDictionary_": {
+      "level": "L3-引用",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\extractUserIdFromDictionary_.c",
+      "block_invoke": []
+    },
+    "failedTimes": {
+      "level": "L1-精确",
+      "address": "0xd6758",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\failedTimes.c",
+      "block_invoke": []
+    },
+    "farmBridge": {
+      "level": "L1-精确",
+      "address": "0xd5e38",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\farmBridge.c",
+      "block_invoke": []
+    },
+    "farmH5Url": {
+      "level": "L1-精确",
+      "address": "0xd5e98",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\farmH5Url.c",
+      "block_invoke": []
+    },
+    "feedManorChicken": {
+      "level": "L3-引用",
+      "address": "0x97658",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\feedManorChicken.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00098464_____36_[AntForestManager_feedManorChicken]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\00098638_____36_[AntForestManager_feedManorChicken]_block_invoke_2.c"
+      ]
+    },
+    "finishManorTask_sceneCode_taskTitle_": {
+      "level": "L2-结构",
+      "address": "0x93e0c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\finishManorTask_sceneCode_taskTitle_.c",
+      "block_invoke": []
+    },
+    "finishVitalityTask_sceneCode_taskTitle_": {
+      "level": "L3-引用",
+      "address": "0x686dc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\finishVitalityTask_sceneCode_taskTitle_.c",
+      "block_invoke": []
+    },
+    "friendDisplayNameForUser_": {
+      "level": "L3-引用",
+      "address": "0x47ee4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\friendDisplayNameForUser_.c",
+      "block_invoke": []
+    },
+    "friendsBubbles": {
+      "level": "L1-精确",
+      "address": "0xd55dc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\friendsBubbles.c",
+      "block_invoke": []
+    },
+    "friendsName": {
+      "level": "L3-引用",
+      "address": "0x96338",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\friendsName.c",
+      "block_invoke": []
+    },
+    "friendsRank": {
+      "level": "L3-引用",
+      "address": "0x95e0c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\friendsRank.c",
+      "block_invoke": []
+    },
+    "getNumberRandom_": {
+      "level": "L2-结构",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\getNumberRandom_.c",
+      "block_invoke": []
+    },
+    "getUserName_": {
+      "level": "L2-结构",
+      "address": "0xaf398",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\getUserName_.c",
+      "block_invoke": []
+    },
+    "handleAutoReviveResponse_": {
+      "level": "L3-引用",
+      "address": "0x49ac8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\handleAutoReviveResponse_.c",
+      "block_invoke": []
+    },
+    "handleManorResponse_": {
+      "level": "L3-引用",
+      "address": "0x99310",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\handleManorResponse_.c",
+      "block_invoke": []
+    },
+    "handleManorTaskList_": {
+      "level": "L3-引用",
+      "address": "0x94bb0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\handleManorTaskList_.c",
+      "block_invoke": []
+    },
+    "handleOceanTaskListResponse_": {
+      "level": "L3-引用",
+      "address": "0x8c21c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\handleOceanTaskListResponse_.c",
+      "block_invoke": []
+    },
+    "handleOrchardManureIndexResponse_": {
+      "level": "L3-引用",
+      "address": "0x6296c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\handleOrchardManureIndexResponse_.c",
+      "block_invoke": []
+    },
+    "handleOrchardManureSpreadResponse_": {
+      "level": "L3-引用",
+      "address": "0x63e88",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\handleOrchardManureSpreadResponse_.c",
+      "block_invoke": []
+    },
+    "handleWaterResponse_": {
+      "level": "L3-引用",
+      "address": "0x4d204",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\handleWaterResponse_.c",
+      "block_invoke": []
+    },
+    "intArrToStr_": {
+      "level": "L2-结构",
+      "address": "0xab8b8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\intArrToStr_.c",
+      "block_invoke": []
+    },
+    "isAnimalEnergyCollectedTodayForCode_name_": {
+      "level": "L2-结构",
+      "address": "0x5609c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\isAnimalEnergyCollectedTodayForCode_name_.c",
+      "block_invoke": []
+    },
+    "isManorChickenEating": {
+      "level": "L1-精确",
+      "address": "0xd65e8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\isManorChickenEating.c",
+      "block_invoke": []
+    },
+    "isManorResponse_": {
+      "level": "L3-引用",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\isManorResponse_.c",
+      "block_invoke": []
+    },
+    "isManorURL_": {
+      "level": "L2-结构",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\isManorURL_.c",
+      "block_invoke": []
+    },
+    "isScanRunning": {
+      "level": "L1-精确",
+      "address": "0xd66cc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\isScanRunning.c",
+      "block_invoke": []
+    },
+    "jsBridge": {
+      "level": "L1-精确",
+      "address": "0xd5444",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\jsBridge.c",
+      "block_invoke": []
+    },
+    "lastCleanedOceanUserId": {
+      "level": "L1-精确",
+      "address": "0xd574c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastCleanedOceanUserId.c",
+      "block_invoke": []
+    },
+    "lastManorAnimalId": {
+      "level": "L1-精确",
+      "address": "0xd6594",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastManorAnimalId.c",
+      "block_invoke": []
+    },
+    "lastManorFarmId": {
+      "level": "L2-结构",
+      "address": "0x96ad8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastManorFarmId.c",
+      "block_invoke": []
+    },
+    "lastManorFeedStatus": {
+      "level": "L1-精确",
+      "address": "0xd53b0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastManorFeedStatus.c",
+      "block_invoke": []
+    },
+    "lastManorFoodStock": {
+      "level": "L2-结构",
+      "address": "0x96cfc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastManorFoodStock.c",
+      "block_invoke": []
+    },
+    "lastManorFoodStockLimit": {
+      "level": "L2-结构",
+      "address": "0x96e84",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastManorFoodStockLimit.c",
+      "block_invoke": []
+    },
+    "lastManorManureCollectDate": {
+      "level": "L1-精确",
+      "address": "0xd6630",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastManorManureCollectDate.c",
+      "block_invoke": []
+    },
+    "lastManorNextFeedTime": {
+      "level": "L1-精确",
+      "address": "0xd5404",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastManorNextFeedTime.c",
+      "block_invoke": []
+    },
+    "lastPkInteractionTime": {
+      "level": "L1-精确",
+      "address": "0xd6908",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastPkInteractionTime.c",
+      "block_invoke": []
+    },
+    "lastRankFetchedIndex": {
+      "level": "L1-精确",
+      "address": "0xd6888",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastRankFetchedIndex.c",
+      "block_invoke": []
+    },
+    "lastRpcOperationType": {
+      "level": "L1-精确",
+      "address": "0xd67e0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastRpcOperationType.c",
+      "block_invoke": []
+    },
+    "lastScanStartTime": {
+      "level": "L1-精确",
+      "address": "0xd6710",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastScanStartTime.c",
+      "block_invoke": []
+    },
+    "lastSilentRankCallbackId": {
+      "level": "L1-精确",
+      "address": "0xd6834",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastSilentRankCallbackId.c",
+      "block_invoke": []
+    },
+    "lastSilentTaskTransitTimestamp": {
+      "level": "L1-精确",
+      "address": "0xd68c8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lastSilentTaskTransitTimestamp.c",
+      "block_invoke": []
+    },
+    "learnSceneCodesFromResponse_fallback_": {
+      "level": "L3-引用",
+      "address": "0x743b0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\learnSceneCodesFromResponse_fallback_.c",
+      "block_invoke": []
+    },
+    "logRecord": {
+      "level": "L1-精确",
+      "address": "0xd562c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\logRecord.c",
+      "block_invoke": []
+    },
+    "lotteryBridge": {
+      "level": "L1-精确",
+      "address": "0xd5fe8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lotteryBridge.c",
+      "block_invoke": []
+    },
+    "lotteryH5Url": {
+      "level": "L1-精确",
+      "address": "0xd6048",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\lotteryH5Url.c",
+      "block_invoke": []
+    },
+    "manorBridge": {
+      "level": "L1-精确",
+      "address": "0xd64e0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\manorBridge.c",
+      "block_invoke": []
+    },
+    "manorH5Url": {
+      "level": "L1-精确",
+      "address": "0xd6540",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\manorH5Url.c",
+      "block_invoke": []
+    },
+    "manorManureIndexSentAt": {
+      "level": "L1-精确",
+      "address": "0xd6988",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\manorManureIndexSentAt.c",
+      "block_invoke": []
+    },
+    "manorManureOldTotal": {
+      "level": "L1-精确",
+      "address": "0xd6948",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\manorManureOldTotal.c",
+      "block_invoke": []
+    },
+    "manorManureSpreadSentAt": {
+      "level": "L1-精确",
+      "address": "0xd69c8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\manorManureSpreadSentAt.c",
+      "block_invoke": []
+    },
+    "manorTaskPanelOpened": {
+      "level": "L1-精确",
+      "address": "0xd6684",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\manorTaskPanelOpened.c",
+      "block_invoke": []
+    },
+    "markAnimalEnergyCollectedTodayForCode_name_reason_": {
+      "level": "L2-结构",
+      "address": "0x5633c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\markAnimalEnergyCollectedTodayForCode_name_reason_.c",
+      "block_invoke": []
+    },
+    "monopolyBridge": {
+      "level": "L1-精确",
+      "address": "0xd5eec",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\monopolyBridge.c",
+      "block_invoke": []
+    },
+    "monopolyDrawerOpened": {
+      "level": "L1-精确",
+      "address": "0xd5fa0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\monopolyDrawerOpened.c",
+      "block_invoke": []
+    },
+    "monopolyH5Url": {
+      "level": "L1-精确",
+      "address": "0xd5f4c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\monopolyH5Url.c",
+      "block_invoke": []
+    },
+    "myUserId": {
+      "level": "L2-结构",
+      "address": "0x96880",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\myUserId.c",
+      "block_invoke": []
+    },
+    "noteRpcSent": {
+      "level": "L2-结构",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\noteRpcSent.c",
+      "block_invoke": []
+    },
+    "notifyActiveH5PageToRefresh": {
+      "level": "L2-结构",
+      "address": "0x6b330",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\notifyActiveH5PageToRefresh.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\0006b3f0_____47_[AntForestManager_notifyActiveH5PageToRefresh]_block_invoke.c"
+      ]
+    },
+    "oceanBridge": {
+      "level": "L1-精确",
+      "address": "0xd5cd0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\oceanBridge.c",
+      "block_invoke": []
+    },
+    "oceanH5Url": {
+      "level": "L1-精确",
+      "address": "0xd5d30",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\oceanH5Url.c",
+      "block_invoke": []
+    },
+    "oceanSendNext": {
+      "level": "L3-引用",
+      "address": "0xa9e94",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\oceanSendNext.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\000aa5ac_____33_[AntForestManager_oceanSendNext]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\000aa714_____33_[AntForestManager_oceanSendNext]_block_invoke_2.c"
+      ]
+    },
+    "oceanStopWithReason_": {
+      "level": "L2-结构",
+      "address": "0xa9da4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\oceanStopWithReason_.c",
+      "block_invoke": []
+    },
+    "openFarmTaskPanelOnWebView": {
+      "level": "L1-精确",
+      "address": "0x8fc00",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\openFarmTaskPanelOnWebView.c",
+      "block_invoke": []
+    },
+    "openManorTaskPanelOnWebView": {
+      "level": "L2-结构",
+      "address": "0x93d50",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\openManorTaskPanelOnWebView.c",
+      "block_invoke": []
+    },
+    "openMonopolyTaskPanelOnWebView": {
+      "level": "L1-精确",
+      "address": "0x90904",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\openMonopolyTaskPanelOnWebView.c",
+      "block_invoke": []
+    },
+    "probeAndRestoreBridges": {
+      "level": "L2-结构",
+      "address": "0x5d0dc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\probeAndRestoreBridges.c",
+      "block_invoke": []
+    },
+    "probeRecords": {
+      "level": "L2-结构",
+      "address": "0x510ac",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\probeRecords.c",
+      "block_invoke": []
+    },
+    "queryAccount_": {
+      "level": "L2-结构",
+      "address": "0xab6d4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryAccount_.c",
+      "block_invoke": []
+    },
+    "queryAIFishTaskList": {
+      "level": "L2-结构",
+      "address": "0x60880",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryAIFishTaskList.c",
+      "block_invoke": []
+    },
+    "queryAIFishTaskListWithForce_": {
+      "level": "L3-引用",
+      "address": "0x608b4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryAIFishTaskListWithForce_.c",
+      "block_invoke": []
+    },
+    "queryFarmTaskList": {
+      "level": "L2-结构",
+      "address": "0x60d90",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryFarmTaskList.c",
+      "block_invoke": []
+    },
+    "queryFarmTaskListWithForce_": {
+      "level": "L3-引用",
+      "address": "0x60dc4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryFarmTaskListWithForce_.c",
+      "block_invoke": []
+    },
+    "queryFriendsBubbles_": {
+      "level": "L2-结构",
+      "address": "0x58694",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryFriendsBubbles_.c",
+      "block_invoke": []
+    },
+    "queryLotteryTaskList": {
+      "level": "L2-结构",
+      "address": "0x5f660",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryLotteryTaskList.c",
+      "block_invoke": []
+    },
+    "queryLotteryTaskListWithForce_": {
+      "level": "L3-引用",
+      "address": "0x5f694",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryLotteryTaskListWithForce_.c",
+      "block_invoke": []
+    },
+    "queryManorFarmTasks": {
+      "level": "L3-引用",
+      "address": "0x93fd0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryManorFarmTasks.c",
+      "block_invoke": []
+    },
+    "queryManorTaskList": {
+      "level": "L2-结构",
+      "address": "0x93dd4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryManorTaskList.c",
+      "block_invoke": []
+    },
+    "queryMonopolyTaskList": {
+      "level": "L2-结构",
+      "address": "0x5fc8c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryMonopolyTaskList.c",
+      "block_invoke": []
+    },
+    "queryMonopolyTaskListWithForce_": {
+      "level": "L3-引用",
+      "address": "0x5fcc0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryMonopolyTaskListWithForce_.c",
+      "block_invoke": []
+    },
+    "queryMyBubbles": {
+      "level": "L2-结构",
+      "address": "0x58394",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryMyBubbles.c",
+      "block_invoke": []
+    },
+    "queryOceanFriendList": {
+      "level": "L3-引用",
+      "address": "0x5a38c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryOceanFriendList.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\0005ae18_____40_[AntForestManager_queryOceanFriendList]_block_invoke.c"
+      ]
+    },
+    "queryOceanTaskList": {
+      "level": "L2-结构",
+      "address": "0x600bc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryOceanTaskList.c",
+      "block_invoke": []
+    },
+    "queryOceanTaskListWithForce_": {
+      "level": "L3-引用",
+      "address": "0x600f0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryOceanTaskListWithForce_.c",
+      "block_invoke": []
+    },
+    "queryRankPage_": {
+      "level": "L2-结构",
+      "address": "0xaadfc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryRankPage_.c",
+      "block_invoke": []
+    },
+    "queryRobFlag_": {
+      "level": "L2-结构",
+      "address": "0xab440",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryRobFlag_.c",
+      "block_invoke": []
+    },
+    "queryTotalRank": {
+      "level": "L2-结构",
+      "address": "0xab154",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryTotalRank.c",
+      "block_invoke": []
+    },
+    "queryUsingCreatureInfo": {
+      "level": "L3-引用",
+      "address": "0x56728",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryUsingCreatureInfo.c",
+      "block_invoke": []
+    },
+    "queryVitalityTaskList": {
+      "level": "L2-结构",
+      "address": "0x5d37c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryVitalityTaskList.c",
+      "block_invoke": []
+    },
+    "queryVitalityTaskListThrottled": {
+      "level": "L2-结构",
+      "address": "0x5d3b0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryVitalityTaskListThrottled.c",
+      "block_invoke": []
+    },
+    "queryVitalityTaskListWithForce_": {
+      "level": "L3-引用",
+      "address": "0x5d45c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queryVitalityTaskListWithForce_.c",
+      "block_invoke": []
+    },
+    "queueAutoReviveForUser_": {
+      "level": "L3-引用",
+      "address": "0x49644",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\queueAutoReviveForUser_.c",
+      "block_invoke": []
+    },
+    "receiveAnimalEnergyWithPropId_propType_animalId_": {
+      "level": "L2-结构",
+      "address": "0x57dbc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\receiveAnimalEnergyWithPropId_propType_animalId_.c",
+      "block_invoke": []
+    },
+    "receiveAnimalEnergyWithPropId_propType_animalId_energy_name_isCollected_": {
+      "level": "L3-引用",
+      "address": "0x57388",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\receiveAnimalEnergyWithPropId_propType_animalId_energy_name_isCollected_.c",
+      "block_invoke": []
+    },
+    "receiveAnimalPartnerEnergy": {
+      "level": "L2-结构",
+      "address": "0x57e7c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\receiveAnimalPartnerEnergy.c",
+      "block_invoke": []
+    },
+    "receiveManorFarmTaskAwardWithTaskId_title_": {
+      "level": "L3-引用",
+      "address": "0x94748",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\receiveManorFarmTaskAwardWithTaskId_title_.c",
+      "block_invoke": []
+    },
+    "receiveManorTaskAward_sceneCode_taskTitle_awardName_": {
+      "level": "L2-结构",
+      "address": "0x93edc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\receiveManorTaskAward_sceneCode_taskTitle_awardName_.c",
+      "block_invoke": []
+    },
+    "receiveOceanTaskAward_sceneCode_taskTitle_awardName_": {
+      "level": "L2-结构",
+      "address": "0x6b20c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\receiveOceanTaskAward_sceneCode_taskTitle_awardName_.c",
+      "block_invoke": []
+    },
+    "receiveVitalityTaskAward_sceneCode_taskTitle_awardName_": {
+      "level": "L3-引用",
+      "address": "0x69adc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\receiveVitalityTaskAward_sceneCode_taskTitle_awardName_.c",
+      "block_invoke": []
+    },
+    "recordCollectedEnergyFromResponse_": {
+      "level": "L3-引用",
+      "address": "0xb0a1c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\recordCollectedEnergyFromResponse_.c",
+      "block_invoke": []
+    },
+    "recordProbeLog_": {
+      "level": "L1-精确",
+      "address": "0x50e28",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\recordProbeLog_.c",
+      "block_invoke": []
+    },
+    "recordStage_": {
+      "level": "L2-结构",
+      "address": "0x4f9cc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\recordStage_.c",
+      "block_invoke": []
+    },
+    "refreshWaterFriends": {
+      "level": "L2-结构",
+      "address": "0x4e528",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\refreshWaterFriends.c",
+      "block_invoke": []
+    },
+    "registerBridge_withUrl_": {
+      "level": "L3-引用",
+      "address": "0x5bcc4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\registerBridge_withUrl_.c",
+      "block_invoke": []
+    },
+    "releaseSelfPriorityForCycle_reason_": {
+      "level": "L3-引用",
+      "address": "0x4f464",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\releaseSelfPriorityForCycle_reason_.c",
+      "block_invoke": []
+    },
+    "renewBackgroundTaskIfNeeded": {
+      "level": "L2-结构",
+      "address": "0x510c8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\renewBackgroundTaskIfNeeded.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00051338_____47_[AntForestManager_renewBackgroundTaskIfNeeded]_block_invoke.c"
+      ]
+    },
+    "reportClickTime": {
+      "level": "L2-结构",
+      "address": "0x592ac",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\reportClickTime.c",
+      "block_invoke": []
+    },
+    "requestNextTakeLook": {
+      "level": "L3-引用",
+      "address": "0x55130",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\requestNextTakeLook.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00055508_____39_[AntForestManager_requestNextTakeLook]_block_invoke.c"
+      ]
+    },
+    "reviveEnergy_signId_": {
+      "level": "L2-结构",
+      "address": "0x59464",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\reviveEnergy_signId_.c",
+      "block_invoke": []
+    },
+    "reviveRefreshRewardIfNeeded": {
+      "level": "L2-结构",
+      "address": "0x483b4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\reviveRefreshRewardIfNeeded.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00048550_____47_[AntForestManager_reviveRefreshRewardIfNeeded]_block_invoke.c"
+      ]
+    },
+    "reviveSendNext": {
+      "level": "L3-引用",
+      "address": "0x48740",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\reviveSendNext.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\000494bc_____34_[AntForestManager_reviveSendNext]_block_invoke.c"
+      ]
+    },
+    "reviveStopWithReason_": {
+      "level": "L2-结构",
+      "address": "0x48644",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\reviveStopWithReason_.c",
+      "block_invoke": []
+    },
+    "rewardTaskBridge": {
+      "level": "L1-精确",
+      "address": "0xd5494",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\rewardTaskBridge.c",
+      "block_invoke": []
+    },
+    "rewardTaskH5Url": {
+      "level": "L1-精确",
+      "address": "0xd54e4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\rewardTaskH5Url.c",
+      "block_invoke": []
+    },
+    "rewardTaskStartTime": {
+      "level": "L1-精确",
+      "address": "0xd6174",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\rewardTaskStartTime.c",
+      "block_invoke": []
+    },
+    "runExtraModuleQueries": {
+      "level": "L3-引用",
+      "address": "0x73cc4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\runExtraModuleQueries.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00074370_____41_[AntForestManager_runExtraModuleQueries]_block_invoke.c"
+      ]
+    },
+    "runManorTasks": {
+      "level": "L2-结构",
+      "address": "0x95db8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\runManorTasks.c",
+      "block_invoke": []
+    },
+    "runOrchardDailyExtras": {
+      "level": "L3-引用",
+      "address": "0x611b0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\runOrchardDailyExtras.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00061954_____41_[AntForestManager_runOrchardDailyExtras]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\00061b90_____41_[AntForestManager_runOrchardDailyExtras]_block_invoke.804.c",
+        "capture\\decompiled-arm64\\c-functions\\00061dcc_____41_[AntForestManager_runOrchardDailyExtras]_block_invoke_2.c"
+      ]
+    },
+    "safeFlushBridge_message_url_": {
+      "level": "L2-结构",
+      "address": "0x58120",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\safeFlushBridge_message_url_.c",
+      "block_invoke": []
+    },
+    "scanOceanForFriends_": {
+      "level": "L3-引用",
+      "address": "0xaa764",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\scanOceanForFriends_.c",
+      "block_invoke": []
+    },
+    "scanRankedFriends_cycle_": {
+      "level": "L3-引用",
+      "address": "0xabae8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\scanRankedFriends_cycle_.c",
+      "block_invoke": []
+    },
+    "scheduledCollectTimer": {
+      "level": "L1-精确",
+      "address": "0xd57a0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\scheduledCollectTimer.c",
+      "block_invoke": []
+    },
+    "scheduledTimes": {
+      "level": "L1-精确",
+      "address": "0xd5a38",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\scheduledTimes.c",
+      "block_invoke": []
+    },
+    "scheduledWaterTimer": {
+      "level": "L1-精确",
+      "address": "0xd57f0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\scheduledWaterTimer.c",
+      "block_invoke": []
+    },
+    "selectOrchardSeed_": {
+      "level": "L2-结构",
+      "address": "0x65c88",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\selectOrchardSeed_.c",
+      "block_invoke": []
+    },
+    "setAiFishBridge_": {
+      "level": "L1-精确",
+      "address": "0xd5db0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setAiFishBridge_.c",
+      "block_invoke": []
+    },
+    "setAiFishH5Url_": {
+      "level": "L2-结构",
+      "address": "0xd5e00",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setAiFishH5Url_.c",
+      "block_invoke": []
+    },
+    "setAutoCollectTimer_": {
+      "level": "L1-精确",
+      "address": "0xd5718",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setAutoCollectTimer_.c",
+      "block_invoke": []
+    },
+    "setBridgeProbeHandler_": {
+      "level": "L2-结构",
+      "address": "0xd5554",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setBridgeProbeHandler_.c",
+      "block_invoke": []
+    },
+    "setCollectInterval_": {
+      "level": "L1-精确",
+      "address": "0xd67bc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setCollectInterval_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoAIFish_": {
+      "level": "L1-精确",
+      "address": "0xd61e8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoAIFish_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoCollect_": {
+      "level": "L1-精确",
+      "address": "0xd5860",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoCollect_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoEarn_": {
+      "level": "L1-精确",
+      "address": "0xd5938",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoEarn_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoFarmTasks_": {
+      "level": "L1-精确",
+      "address": "0xd6230",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoFarmTasks_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoManor_": {
+      "level": "L1-精确",
+      "address": "0xd6278",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoManor_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoOceanTasks_": {
+      "level": "L1-精确",
+      "address": "0xd5ca8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoOceanTasks_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoPatrol_": {
+      "level": "L1-精确",
+      "address": "0xd60bc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoPatrol_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoPatrolNew_": {
+      "level": "L1-精确",
+      "address": "0xd6104",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoPatrolNew_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoRain_": {
+      "level": "L1-精确",
+      "address": "0xd58f0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoRain_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoRevive_": {
+      "level": "L1-精确",
+      "address": "0xd5980",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoRevive_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoRewardTasks_": {
+      "level": "L1-精确",
+      "address": "0xd614c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoRewardTasks_.c",
+      "block_invoke": []
+    },
+    "setEnableAutoWater_": {
+      "level": "L1-精确",
+      "address": "0xd5aa8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableAutoWater_.c",
+      "block_invoke": []
+    },
+    "setEnableBackgroundLoop_": {
+      "level": "L1-精确",
+      "address": "0xd59c8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableBackgroundLoop_.c",
+      "block_invoke": []
+    },
+    "setEnableCleanOcean_": {
+      "level": "L1-精确",
+      "address": "0xd5c60",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableCleanOcean_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleAntstall_": {
+      "level": "L1-精确",
+      "address": "0xd6308",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleAntstall_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleDodo_": {
+      "level": "L1-精确",
+      "address": "0xd6470",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleDodo_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleGoldenbean_": {
+      "level": "L1-精确",
+      "address": "0xd62c0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleGoldenbean_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleLoanpromo_": {
+      "level": "L1-精确",
+      "address": "0xd63e0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleLoanpromo_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleNeverland_": {
+      "level": "L1-精确",
+      "address": "0xd6398",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleNeverland_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleReading_": {
+      "level": "L1-精确",
+      "address": "0xd6428",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleReading_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleSesame_": {
+      "level": "L1-精确",
+      "address": "0xd64b8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleSesame_.c",
+      "block_invoke": []
+    },
+    "setEnableModuleSports_": {
+      "level": "L1-精确",
+      "address": "0xd6350",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableModuleSports_.c",
+      "block_invoke": []
+    },
+    "setEnableScheduledCollect_": {
+      "level": "L1-精确",
+      "address": "0xd5a10",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableScheduledCollect_.c",
+      "block_invoke": []
+    },
+    "setEnableSelfCollect_": {
+      "level": "L1-精确",
+      "address": "0xd58a8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableSelfCollect_.c",
+      "block_invoke": []
+    },
+    "setEnableWaterOnLaunch_": {
+      "level": "L1-精确",
+      "address": "0xd5af0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setEnableWaterOnLaunch_.c",
+      "block_invoke": []
+    },
+    "setFailedTimes_": {
+      "level": "L1-精确",
+      "address": "0xd6774",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setFailedTimes_.c",
+      "block_invoke": []
+    },
+    "setFarmBridge_": {
+      "level": "L1-精确",
+      "address": "0xd5e64",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setFarmBridge_.c",
+      "block_invoke": []
+    },
+    "setFarmH5Url_": {
+      "level": "L2-结构",
+      "address": "0xd5eb4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setFarmH5Url_.c",
+      "block_invoke": []
+    },
+    "setFriendsBubbles_": {
+      "level": "L1-精确",
+      "address": "0xd55f8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setFriendsBubbles_.c",
+      "block_invoke": []
+    },
+    "setFriendsName_": {
+      "level": "L2-结构",
+      "address": "0x967ac",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setFriendsName_.c",
+      "block_invoke": []
+    },
+    "setFriendsRank_": {
+      "level": "L2-结构",
+      "address": "0x96264",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setFriendsRank_.c",
+      "block_invoke": []
+    },
+    "setIsManorChickenEating_": {
+      "level": "L1-精确",
+      "address": "0xd6608",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setIsManorChickenEating_.c",
+      "block_invoke": []
+    },
+    "setIsScanRunning_": {
+      "level": "L1-精确",
+      "address": "0xd66ec",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setIsScanRunning_.c",
+      "block_invoke": []
+    },
+    "setJsBridge_": {
+      "level": "L1-精确",
+      "address": "0xd5460",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setJsBridge_.c",
+      "block_invoke": []
+    },
+    "setLastCleanedOceanUserId_": {
+      "level": "L2-结构",
+      "address": "0xd5768",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastCleanedOceanUserId_.c",
+      "block_invoke": []
+    },
+    "setLastManorAnimalId_": {
+      "level": "L2-结构",
+      "address": "0xd65b0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastManorAnimalId_.c",
+      "block_invoke": []
+    },
+    "setLastManorFarmId_": {
+      "level": "L2-结构",
+      "address": "0x96bfc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastManorFarmId_.c",
+      "block_invoke": []
+    },
+    "setLastManorFeedStatus_": {
+      "level": "L2-结构",
+      "address": "0xd53cc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastManorFeedStatus_.c",
+      "block_invoke": []
+    },
+    "setLastManorFoodStock_": {
+      "level": "L2-结构",
+      "address": "0x96dcc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastManorFoodStock_.c",
+      "block_invoke": []
+    },
+    "setLastManorFoodStockLimit_": {
+      "level": "L2-结构",
+      "address": "0x96f50",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastManorFoodStockLimit_.c",
+      "block_invoke": []
+    },
+    "setLastManorManureCollectDate_": {
+      "level": "L2-结构",
+      "address": "0xd664c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastManorManureCollectDate_.c",
+      "block_invoke": []
+    },
+    "setLastManorNextFeedTime_": {
+      "level": "L1-精确",
+      "address": "0xd5420",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastManorNextFeedTime_.c",
+      "block_invoke": []
+    },
+    "setLastPkInteractionTime_": {
+      "level": "L1-精确",
+      "address": "0xd6924",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastPkInteractionTime_.c",
+      "block_invoke": []
+    },
+    "setLastRankFetchedIndex_": {
+      "level": "L1-精确",
+      "address": "0xd68a4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastRankFetchedIndex_.c",
+      "block_invoke": []
+    },
+    "setLastRpcOperationType_": {
+      "level": "L2-结构",
+      "address": "0xd67fc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastRpcOperationType_.c",
+      "block_invoke": []
+    },
+    "setLastScanStartTime_": {
+      "level": "L1-精确",
+      "address": "0xd6734",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastScanStartTime_.c",
+      "block_invoke": []
+    },
+    "setLastSilentRankCallbackId_": {
+      "level": "L2-结构",
+      "address": "0xd6850",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastSilentRankCallbackId_.c",
+      "block_invoke": []
+    },
+    "setLastSilentTaskTransitTimestamp_": {
+      "level": "L1-精确",
+      "address": "0xd68e4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLastSilentTaskTransitTimestamp_.c",
+      "block_invoke": []
+    },
+    "setLogRecord_": {
+      "level": "L1-精确",
+      "address": "0xd5648",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLogRecord_.c",
+      "block_invoke": []
+    },
+    "setLotteryBridge_": {
+      "level": "L1-精确",
+      "address": "0xd6014",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLotteryBridge_.c",
+      "block_invoke": []
+    },
+    "setLotteryH5Url_": {
+      "level": "L2-结构",
+      "address": "0xd6064",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setLotteryH5Url_.c",
+      "block_invoke": []
+    },
+    "setManorBridge_": {
+      "level": "L1-精确",
+      "address": "0xd650c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setManorBridge_.c",
+      "block_invoke": []
+    },
+    "setManorH5Url_": {
+      "level": "L2-结构",
+      "address": "0xd655c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setManorH5Url_.c",
+      "block_invoke": []
+    },
+    "setManorManureIndexSentAt_": {
+      "level": "L1-精确",
+      "address": "0xd69a4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setManorManureIndexSentAt_.c",
+      "block_invoke": []
+    },
+    "setManorManureOldTotal_": {
+      "level": "L1-精确",
+      "address": "0xd6964",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setManorManureOldTotal_.c",
+      "block_invoke": []
+    },
+    "setManorManureSpreadSentAt_": {
+      "level": "L1-精确",
+      "address": "0xd69e4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setManorManureSpreadSentAt_.c",
+      "block_invoke": []
+    },
+    "setManorTaskPanelOpened_": {
+      "level": "L1-精确",
+      "address": "0xd66a4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setManorTaskPanelOpened_.c",
+      "block_invoke": []
+    },
+    "setMonopolyBridge_": {
+      "level": "L1-精确",
+      "address": "0xd5f18",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setMonopolyBridge_.c",
+      "block_invoke": []
+    },
+    "setMonopolyDrawerOpened_": {
+      "level": "L1-精确",
+      "address": "0xd5fc0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setMonopolyDrawerOpened_.c",
+      "block_invoke": []
+    },
+    "setMonopolyH5Url_": {
+      "level": "L2-结构",
+      "address": "0xd5f68",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setMonopolyH5Url_.c",
+      "block_invoke": []
+    },
+    "setMyUserId_": {
+      "level": "L2-结构",
+      "address": "0x969a4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setMyUserId_.c",
+      "block_invoke": []
+    },
+    "setOceanBridge_": {
+      "level": "L1-精确",
+      "address": "0xd5cfc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setOceanBridge_.c",
+      "block_invoke": []
+    },
+    "setOceanH5Url_": {
+      "level": "L2-结构",
+      "address": "0xd5d4c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setOceanH5Url_.c",
+      "block_invoke": []
+    },
+    "setRewardTaskBridge_": {
+      "level": "L1-精确",
+      "address": "0xd54b0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setRewardTaskBridge_.c",
+      "block_invoke": []
+    },
+    "setRewardTaskH5Url_": {
+      "level": "L2-结构",
+      "address": "0xd5500",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setRewardTaskH5Url_.c",
+      "block_invoke": []
+    },
+    "setRewardTaskStartTime_": {
+      "level": "L2-结构",
+      "address": "0xd6190",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setRewardTaskStartTime_.c",
+      "block_invoke": []
+    },
+    "setScheduledCollectTimer_": {
+      "level": "L1-精确",
+      "address": "0xd57bc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setScheduledCollectTimer_.c",
+      "block_invoke": []
+    },
+    "setScheduledTimes_": {
+      "level": "L1-精确",
+      "address": "0xd5a54",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setScheduledTimes_.c",
+      "block_invoke": []
+    },
+    "setScheduledWaterTimer_": {
+      "level": "L1-精确",
+      "address": "0xd580c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setScheduledWaterTimer_.c",
+      "block_invoke": []
+    },
+    "setSilentBrowseWebView_": {
+      "level": "L1-精确",
+      "address": "0xd55a8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setSilentBrowseWebView_.c",
+      "block_invoke": []
+    },
+    "setTodayCollectedEnergy_": {
+      "level": "L1-精确",
+      "address": "0xd56d8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setTodayCollectedEnergy_.c",
+      "block_invoke": []
+    },
+    "setTotalCollectedEnergy_": {
+      "level": "L1-精确",
+      "address": "0xd5698",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setTotalCollectedEnergy_.c",
+      "block_invoke": []
+    },
+    "setWaterEnergyId_": {
+      "level": "L1-精确",
+      "address": "0xd5b7c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setWaterEnergyId_.c",
+      "block_invoke": []
+    },
+    "setWaterFriendIds_": {
+      "level": "L1-精确",
+      "address": "0xd5bbc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setWaterFriendIds_.c",
+      "block_invoke": []
+    },
+    "setWaterReminderEnabled_": {
+      "level": "L1-精确",
+      "address": "0xd5b38",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setWaterReminderEnabled_.c",
+      "block_invoke": []
+    },
+    "setWaterScheduledTimes_": {
+      "level": "L1-精确",
+      "address": "0xd5c0c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\setWaterScheduledTimes_.c",
+      "block_invoke": []
+    },
+    "sharedInstance": {
+      "level": "L2-结构",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\sharedInstance.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\00046974_____34+[AntForestManager_sharedInstance]_block_invoke.c",
+        "capture\\decompiled-arm64\\c-functions\\00046e48_____34+[AntForestManager_sharedInstance]_block_invoke_2.c",
+        "capture\\decompiled-arm64\\c-functions\\00046ea4_____34+[AntForestManager_sharedInstance]_block_invoke_3.c",
+        "capture\\decompiled-arm64\\c-functions\\00046f58_____34+[AntForestManager_sharedInstance]_block_invoke_4.c"
+      ]
+    },
+    "sharedLock": {
+      "level": "L2-结构",
+      "address": "0x0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\sharedLock.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\0004f980_____30+[AntForestManager_sharedLock]_block_invoke.c"
+      ]
+    },
+    "signFarmDailyWithKey_": {
+      "level": "L2-结构",
+      "address": "0x92814",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\signFarmDailyWithKey_.c",
+      "block_invoke": []
+    },
+    "signManorDaily": {
+      "level": "L3-引用",
+      "address": "0x93638",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\signManorDaily.c",
+      "block_invoke": []
+    },
+    "signVitalityTask_": {
+      "level": "L2-结构",
+      "address": "0x66160",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\signVitalityTask_.c",
+      "block_invoke": []
+    },
+    "signVitalityTask_sceneCode_": {
+      "level": "L3-引用",
+      "address": "0x661c4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\signVitalityTask_sceneCode_.c",
+      "block_invoke": []
+    },
+    "silentBrowseWebView": {
+      "level": "L1-精确",
+      "address": "0xd558c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\silentBrowseWebView.c",
+      "block_invoke": []
+    },
+    "spreadOrchardManureIfPossible": {
+      "level": "L2-结构",
+      "address": "0x61e10",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\spreadOrchardManureIfPossible.c",
+      "block_invoke": []
+    },
+    "startAutoCollectTimerWithInterval_": {
+      "level": "L2-结构",
+      "address": "0x51b9c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\startAutoCollectTimerWithInterval_.c",
+      "block_invoke": []
+    },
+    "startLaunchWateringThenCollect": {
+      "level": "L2-结构",
+      "address": "0x4d0b4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\startLaunchWateringThenCollect.c",
+      "block_invoke": []
+    },
+    "startScheduledCollectTimer": {
+      "level": "L2-结构",
+      "address": "0x51efc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\startScheduledCollectTimer.c",
+      "block_invoke": []
+    },
+    "startScheduledWaterTimer": {
+      "level": "L2-结构",
+      "address": "0x4e5a4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\startScheduledWaterTimer.c",
+      "block_invoke": []
+    },
+    "startTakeLookContinuation": {
+      "level": "L2-结构",
+      "address": "0x55000",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\startTakeLookContinuation.c",
+      "block_invoke": []
+    },
+    "startWateringSelectedFriendsWithReason_": {
+      "level": "L3-引用",
+      "address": "0x4cd10",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\startWateringSelectedFriendsWithReason_.c",
+      "block_invoke": []
+    },
+    "stopAutoCollectTimer": {
+      "level": "L2-结构",
+      "address": "0x51e9c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\stopAutoCollectTimer.c",
+      "block_invoke": []
+    },
+    "takeLook": {
+      "level": "L3-引用",
+      "address": "0x545dc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\takeLook.c",
+      "block_invoke": []
+    },
+    "todayCollectedEnergy": {
+      "level": "L1-精确",
+      "address": "0xd56bc",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\todayCollectedEnergy.c",
+      "block_invoke": []
+    },
+    "totalCollectedEnergy": {
+      "level": "L1-精确",
+      "address": "0xd567c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\totalCollectedEnergy.c",
+      "block_invoke": []
+    },
+    "updateWaterFriendListFromResponse_": {
+      "level": "L3-引用",
+      "address": "0x4e8b4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\updateWaterFriendListFromResponse_.c",
+      "block_invoke": []
+    },
+    "urlForSceneCode_bridge_": {
+      "level": "L3-引用",
+      "address": "0x5cb6c",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\urlForSceneCode_bridge_.c",
+      "block_invoke": []
+    },
+    "waterDisplayNameForUser_": {
+      "level": "L3-引用",
+      "address": "0x47af4",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterDisplayNameForUser_.c",
+      "block_invoke": []
+    },
+    "waterEnergyId": {
+      "level": "L1-精确",
+      "address": "0xd5b60",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterEnergyId.c",
+      "block_invoke": []
+    },
+    "waterFinishCurrentFriendWithStatus_": {
+      "level": "L2-结构",
+      "address": "0x4b494",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterFinishCurrentFriendWithStatus_.c",
+      "block_invoke": []
+    },
+    "waterFriendIds": {
+      "level": "L1-精确",
+      "address": "0xd5ba0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterFriendIds.c",
+      "block_invoke": []
+    },
+    "waterGrams": {
+      "level": "L1-精确",
+      "address": "0x470e0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterGrams.c",
+      "block_invoke": []
+    },
+    "waterReminderEnabled": {
+      "level": "L1-精确",
+      "address": "0xd5b18",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterReminderEnabled.c",
+      "block_invoke": []
+    },
+    "waterRequestFriendHome": {
+      "level": "L3-引用",
+      "address": "0x4bd68",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterRequestFriendHome.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\0004bfe0_____42_[AntForestManager_waterRequestFriendHome]_block_invoke.c"
+      ]
+    },
+    "waterRequestLimit": {
+      "level": "L2-结构",
+      "address": "0x4c090",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterRequestLimit.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\0004c290_____37_[AntForestManager_waterRequestLimit]_block_invoke.c"
+      ]
+    },
+    "waterScheduledTimes": {
+      "level": "L1-精确",
+      "address": "0xd5bf0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterScheduledTimes.c",
+      "block_invoke": []
+    },
+    "waterSendRPC_body_": {
+      "level": "L3-引用",
+      "address": "0x4b8f8",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterSendRPC_body_.c",
+      "block_invoke": []
+    },
+    "waterStartNextFriend": {
+      "level": "L2-结构",
+      "address": "0x4c888",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterStartNextFriend.c",
+      "block_invoke": []
+    },
+    "waterStopWithReason_": {
+      "level": "L3-引用",
+      "address": "0x4b608",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterStopWithReason_.c",
+      "block_invoke": []
+    },
+    "waterTransferOnce": {
+      "level": "L3-引用",
+      "address": "0x4c340",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\waterTransferOnce.c",
+      "block_invoke": [
+        "capture\\decompiled-arm64\\c-functions\\0004c764_____37_[AntForestManager_waterTransferOnce]_block_invoke.c"
+      ]
+    },
+    "webView_decidePolicyForNavigationAction_decisionHandler_": {
+      "level": "L2-结构",
+      "address": "0x6c0c0",
+      "decomp": "capture\\decompiled-arm64\\objc-methods\\AntForestManager\\webView_decidePolicyForNavigationAction_decisionHandler_.c",
+      "block_invoke": []
+    }
+  }
+}

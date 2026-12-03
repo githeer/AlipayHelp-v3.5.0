@@ -1,0 +1,918 @@
+{
+  "total": 0,
+  "buckets": {
+    "<=20 lines": 0,
+    "21-80": 0,
+    "81-200": 0,
+    ">200": 0
+  },
+  "covered_by_skeleton": [
+    {
+      "selector": "_cxx_destruct",
+      "objc": "_cxx_destruct",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "addLog_",
+      "objc": "addLog:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "advanceTakeLookForFriend_",
+      "objc": "advanceTakeLookForFriend:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "afpDescribeProbe_",
+      "objc": "afpDescribeProbe:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "afpFindValueForKey_inObject_depth_",
+      "objc": "afpFindValueForKey:inObject:depth:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "afpOrchardTaobaoData_",
+      "objc": "afpOrchardTaobaoData:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "afpPickWuaFromProbe_",
+      "objc": "afpPickWuaFromProbe:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "afpProbeWuaFromNativeClasses",
+      "objc": "afpProbeWuaFromNativeClasses",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "answerManorClassroomQuestion",
+      "objc": "answerManorClassroomQuestion",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "applyOceanTask_sceneCode_taskTitle_",
+      "objc": "applyOceanTask:sceneCode:taskTitle:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "applyVitalityTask_sceneCode_",
+      "objc": "applyVitalityTask:sceneCode:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "applyVitalityTask_sceneCode_taskTitle_",
+      "objc": "applyVitalityTask:sceneCode:taskTitle:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "autoCollectBubbles",
+      "objc": "autoCollectBubbles",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "autoCollectBubblesOld",
+      "objc": "autoCollectBubblesOld",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "autoCollectBubblesV1",
+      "objc": "autoCollectBubblesV1",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "autoCollectBubblesWithRush_",
+      "objc": "autoCollectBubblesWithRush:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "checkAndRunManorAutomations",
+      "objc": "checkAndRunManorAutomations",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "checkAndTriggerPageActionsForUrl_",
+      "objc": "checkAndTriggerPageActionsForUrl:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "checkScheduledCollect",
+      "objc": "checkScheduledCollect",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "checkScheduledWater",
+      "objc": "checkScheduledWater",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "cleanFriendsOcean_",
+      "objc": "cleanFriendsOcean:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "cleanMyOcean",
+      "objc": "cleanMyOcean",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "cleanMyOceanThoroughly",
+      "objc": "cleanMyOceanThoroughly",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "clearProbeLogs",
+      "objc": "clearProbeLogs",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "closeManorTaskPanelOnWebView",
+      "objc": "closeManorTaskPanelOnWebView",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "collectBubbles_bubblesId_",
+      "objc": "collectBubbles:bubblesId:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "collectFarmChickenManure",
+      "objc": "collectFarmChickenManure",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "collectManorChickenManure",
+      "objc": "collectManorChickenManure",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "collectManorChickenManurePot_",
+      "objc": "collectManorChickenManurePot:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "collectMaturedWaitingBubbles",
+      "objc": "collectMaturedWaitingBubbles",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "collectMonopolyCreatureEnergyWithCode_shortDay_energy_name_",
+      "objc": "collectMonopolyCreatureEnergyWithCode:shortDay:energy:name:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "consumeTakeLookFriend_",
+      "objc": "consumeTakeLookFriend:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "doAwardCenter",
+      "objc": "doAwardCenter",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "doManorFarmTaskWithBizKey_",
+      "objc": "doManorFarmTaskWithBizKey:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "doOrchardChangeSeed",
+      "objc": "doOrchardChangeSeed",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "doTreasureBox",
+      "objc": "doTreasureBox",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "dumpLogSnapshot_",
+      "objc": "dumpLogSnapshot:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "dumpLogToFixedPath",
+      "objc": "dumpLogToFixedPath",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "effectiveUrlForBridge_",
+      "objc": "effectiveUrlForBridge:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "effectiveUrlForSceneCode_",
+      "objc": "effectiveUrlForSceneCode:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "enterManorFarm",
+      "objc": "enterManorFarm",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "exchangeVitalityTaskAsset_sceneCode_taskTitle_caQuotaId_",
+      "objc": "exchangeVitalityTaskAsset:sceneCode:taskTitle:caQuotaId:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "executeAIFishScriptOnWebView_",
+      "objc": "executeAIFishScriptOnWebView:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "executeClassroomAnswerScript",
+      "objc": "executeClassroomAnswerScript",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "executeFarmScriptOnWebView_",
+      "objc": "executeFarmScriptOnWebView:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "executeManorScriptOnWebView_",
+      "objc": "executeManorScriptOnWebView:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "executeManorTaskProcessScript",
+      "objc": "executeManorTaskProcessScript",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "executeMonopolyScriptOnWebView_",
+      "objc": "executeMonopolyScriptOnWebView:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "executeNextVitalityTask",
+      "objc": "executeNextVitalityTask",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "executeRewardTaskScriptOnWebView_",
+      "objc": "executeRewardTaskScriptOnWebView:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "extractNameFromDictionary_",
+      "objc": "extractNameFromDictionary:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "extractUserIdFromDictionary_",
+      "objc": "extractUserIdFromDictionary:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "feedManorChicken",
+      "objc": "feedManorChicken",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "finishManorTask_sceneCode_taskTitle_",
+      "objc": "finishManorTask:sceneCode:taskTitle:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "finishVitalityTask_sceneCode_taskTitle_",
+      "objc": "finishVitalityTask:sceneCode:taskTitle:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "friendDisplayNameForUser_",
+      "objc": "friendDisplayNameForUser:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "friendsName",
+      "objc": "friendsName",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "friendsRank",
+      "objc": "friendsRank",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "getNumberRandom_",
+      "objc": "getNumberRandom:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "getUserName_",
+      "objc": "getUserName:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "handleAutoReviveResponse_",
+      "objc": "handleAutoReviveResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleManorResponse_",
+      "objc": "handleManorResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleManorTaskList_",
+      "objc": "handleManorTaskList:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleOceanTaskListResponse_",
+      "objc": "handleOceanTaskListResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleOrchardManureIndexResponse_",
+      "objc": "handleOrchardManureIndexResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleOrchardManureSpreadResponse_",
+      "objc": "handleOrchardManureSpreadResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "handleWaterResponse_",
+      "objc": "handleWaterResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "intArrToStr_",
+      "objc": "intArrToStr:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "isAnimalEnergyCollectedTodayForCode_name_",
+      "objc": "isAnimalEnergyCollectedTodayForCode:name:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "isManorResponse_",
+      "objc": "isManorResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "isManorURL_",
+      "objc": "isManorURL:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "lastManorFarmId",
+      "objc": "lastManorFarmId",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "lastManorFoodStock",
+      "objc": "lastManorFoodStock",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "lastManorFoodStockLimit",
+      "objc": "lastManorFoodStockLimit",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "learnSceneCodesFromResponse_fallback_",
+      "objc": "learnSceneCodesFromResponse:fallback:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "markAnimalEnergyCollectedTodayForCode_name_reason_",
+      "objc": "markAnimalEnergyCollectedTodayForCode:name:reason:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "myUserId",
+      "objc": "myUserId",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "noteRpcSent",
+      "objc": "noteRpcSent",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "notifyActiveH5PageToRefresh",
+      "objc": "notifyActiveH5PageToRefresh",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "oceanSendNext",
+      "objc": "oceanSendNext",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "oceanStopWithReason_",
+      "objc": "oceanStopWithReason:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "openManorTaskPanelOnWebView",
+      "objc": "openManorTaskPanelOnWebView",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "probeAndRestoreBridges",
+      "objc": "probeAndRestoreBridges",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "probeRecords",
+      "objc": "probeRecords",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryAccount_",
+      "objc": "queryAccount:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryAIFishTaskList",
+      "objc": "queryAIFishTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryAIFishTaskListWithForce_",
+      "objc": "queryAIFishTaskListWithForce:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryFarmTaskList",
+      "objc": "queryFarmTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryFarmTaskListWithForce_",
+      "objc": "queryFarmTaskListWithForce:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryFriendsBubbles_",
+      "objc": "queryFriendsBubbles:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryLotteryTaskList",
+      "objc": "queryLotteryTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryLotteryTaskListWithForce_",
+      "objc": "queryLotteryTaskListWithForce:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryManorFarmTasks",
+      "objc": "queryManorFarmTasks",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryManorTaskList",
+      "objc": "queryManorTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryMonopolyTaskList",
+      "objc": "queryMonopolyTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryMonopolyTaskListWithForce_",
+      "objc": "queryMonopolyTaskListWithForce:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryMyBubbles",
+      "objc": "queryMyBubbles",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryOceanFriendList",
+      "objc": "queryOceanFriendList",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryOceanTaskList",
+      "objc": "queryOceanTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryOceanTaskListWithForce_",
+      "objc": "queryOceanTaskListWithForce:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryRankPage_",
+      "objc": "queryRankPage:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryRobFlag_",
+      "objc": "queryRobFlag:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryTotalRank",
+      "objc": "queryTotalRank",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryUsingCreatureInfo",
+      "objc": "queryUsingCreatureInfo",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queryVitalityTaskList",
+      "objc": "queryVitalityTaskList",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryVitalityTaskListThrottled",
+      "objc": "queryVitalityTaskListThrottled",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "queryVitalityTaskListWithForce_",
+      "objc": "queryVitalityTaskListWithForce:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "queueAutoReviveForUser_",
+      "objc": "queueAutoReviveForUser:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "receiveAnimalEnergyWithPropId_propType_animalId_",
+      "objc": "receiveAnimalEnergyWithPropId:propType:animalId:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "receiveAnimalEnergyWithPropId_propType_animalId_energy_name_isCollected_",
+      "objc": "receiveAnimalEnergyWithPropId:propType:animalId:energy:name:isCollected:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "receiveAnimalPartnerEnergy",
+      "objc": "receiveAnimalPartnerEnergy",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "receiveManorFarmTaskAwardWithTaskId_title_",
+      "objc": "receiveManorFarmTaskAwardWithTaskId:title:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "receiveManorTaskAward_sceneCode_taskTitle_awardName_",
+      "objc": "receiveManorTaskAward:sceneCode:taskTitle:awardName:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "receiveOceanTaskAward_sceneCode_taskTitle_awardName_",
+      "objc": "receiveOceanTaskAward:sceneCode:taskTitle:awardName:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "receiveVitalityTaskAward_sceneCode_taskTitle_awardName_",
+      "objc": "receiveVitalityTaskAward:sceneCode:taskTitle:awardName:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "recordCollectedEnergyFromResponse_",
+      "objc": "recordCollectedEnergyFromResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "recordStage_",
+      "objc": "recordStage:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "refreshWaterFriends",
+      "objc": "refreshWaterFriends",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "registerBridge_withUrl_",
+      "objc": "registerBridge:withUrl:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "releaseSelfPriorityForCycle_reason_",
+      "objc": "releaseSelfPriorityForCycle:reason:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "renewBackgroundTaskIfNeeded",
+      "objc": "renewBackgroundTaskIfNeeded",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "reportClickTime",
+      "objc": "reportClickTime",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "requestNextTakeLook",
+      "objc": "requestNextTakeLook",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "reviveEnergy_signId_",
+      "objc": "reviveEnergy:signId:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "reviveRefreshRewardIfNeeded",
+      "objc": "reviveRefreshRewardIfNeeded",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "reviveSendNext",
+      "objc": "reviveSendNext",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "reviveStopWithReason_",
+      "objc": "reviveStopWithReason:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "runExtraModuleQueries",
+      "objc": "runExtraModuleQueries",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "runManorTasks",
+      "objc": "runManorTasks",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "runOrchardDailyExtras",
+      "objc": "runOrchardDailyExtras",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "safeFlushBridge_message_url_",
+      "objc": "safeFlushBridge:message:url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "scanOceanForFriends_",
+      "objc": "scanOceanForFriends:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "scanRankedFriends_cycle_",
+      "objc": "scanRankedFriends:cycle:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "selectOrchardSeed_",
+      "objc": "selectOrchardSeed:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setAiFishH5Url_",
+      "objc": "setAiFishH5Url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setBridgeProbeHandler_",
+      "objc": "setBridgeProbeHandler:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setFarmH5Url_",
+      "objc": "setFarmH5Url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setFriendsName_",
+      "objc": "setFriendsName:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setFriendsRank_",
+      "objc": "setFriendsRank:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastCleanedOceanUserId_",
+      "objc": "setLastCleanedOceanUserId:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastManorAnimalId_",
+      "objc": "setLastManorAnimalId:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastManorFarmId_",
+      "objc": "setLastManorFarmId:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastManorFeedStatus_",
+      "objc": "setLastManorFeedStatus:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastManorFoodStock_",
+      "objc": "setLastManorFoodStock:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastManorFoodStockLimit_",
+      "objc": "setLastManorFoodStockLimit:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastManorManureCollectDate_",
+      "objc": "setLastManorManureCollectDate:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastRpcOperationType_",
+      "objc": "setLastRpcOperationType:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLastSilentRankCallbackId_",
+      "objc": "setLastSilentRankCallbackId:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setLotteryH5Url_",
+      "objc": "setLotteryH5Url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setManorH5Url_",
+      "objc": "setManorH5Url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setMonopolyH5Url_",
+      "objc": "setMonopolyH5Url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setMyUserId_",
+      "objc": "setMyUserId:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setOceanH5Url_",
+      "objc": "setOceanH5Url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setRewardTaskH5Url_",
+      "objc": "setRewardTaskH5Url:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "setRewardTaskStartTime_",
+      "objc": "setRewardTaskStartTime:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "sharedInstance",
+      "objc": "sharedInstance",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "sharedLock",
+      "objc": "sharedLock",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "signFarmDailyWithKey_",
+      "objc": "signFarmDailyWithKey:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "signManorDaily",
+      "objc": "signManorDaily",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "signVitalityTask_",
+      "objc": "signVitalityTask:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "signVitalityTask_sceneCode_",
+      "objc": "signVitalityTask:sceneCode:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "spreadOrchardManureIfPossible",
+      "objc": "spreadOrchardManureIfPossible",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "startAutoCollectTimerWithInterval_",
+      "objc": "startAutoCollectTimerWithInterval:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "startLaunchWateringThenCollect",
+      "objc": "startLaunchWateringThenCollect",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "startScheduledCollectTimer",
+      "objc": "startScheduledCollectTimer",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "startScheduledWaterTimer",
+      "objc": "startScheduledWaterTimer",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "startTakeLookContinuation",
+      "objc": "startTakeLookContinuation",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "startWateringSelectedFriendsWithReason_",
+      "objc": "startWateringSelectedFriendsWithReason:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "stopAutoCollectTimer",
+      "objc": "stopAutoCollectTimer",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "takeLook",
+      "objc": "takeLook",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "updateWaterFriendListFromResponse_",
+      "objc": "updateWaterFriendListFromResponse:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "urlForSceneCode_bridge_",
+      "objc": "urlForSceneCode:bridge:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "waterDisplayNameForUser_",
+      "objc": "waterDisplayNameForUser:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "waterFinishCurrentFriendWithStatus_",
+      "objc": "waterFinishCurrentFriendWithStatus:",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "waterRequestFriendHome",
+      "objc": "waterRequestFriendHome",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "waterRequestLimit",
+      "objc": "waterRequestLimit",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "waterSendRPC_body_",
+      "objc": "waterSendRPC:body:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "waterStartNextFriend",
+      "objc": "waterStartNextFriend",
+      "level": "L2-结构"
+    },
+    {
+      "selector": "waterStopWithReason_",
+      "objc": "waterStopWithReason:",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "waterTransferOnce",
+      "objc": "waterTransferOnce",
+      "level": "L3-引用"
+    },
+    {
+      "selector": "webView_decidePolicyForNavigationAction_decisionHandler_",
+      "objc": "webView:decidePolicyForNavigationAction:decisionHandler:",
+      "level": "L2-结构"
+    }
+  ],
+  "covered_count": 181,
+  "items": []
+}

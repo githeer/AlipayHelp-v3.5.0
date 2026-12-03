@@ -1,0 +1,345 @@
+// 恢复自 AntForestPort-v3.3.28-ci.dylib 符号表（只读静态取证）
+// 方法签名有符号证据；参数/返回类型无证据，以 id 占位并标注 TODO。
+// 本文件不含目标项目原始代码，不含 UI 文案/图标/资源。
+
+#import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
+
+@interface AntForestManager : NSObject
+
+#pragma mark - Instance methods
+- (id)addLog:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)advanceTakeLookForFriend:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)afpFindValueForKey:(id)arg0 inObject:(id)arg1 depth:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)afpOrchardTaobaoData:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)afpProbeWuaFromNativeClasses;  // TODO: 返回类型未从静态证据恢复
+- (id)aiFishBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)aiFishH5Url;  // TODO: 返回类型未从静态证据恢复
+- (id)answerManorClassroomQuestion;  // TODO: 返回类型未从静态证据恢复
+- (id)applyOceanTask:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)applyVitalityTask:(id)arg0 sceneCode:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)applyVitalityTask:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)autoCollectBubbles;  // TODO: 返回类型未从静态证据恢复
+- (id)autoCollectBubblesOld;  // TODO: 返回类型未从静态证据恢复
+- (id)autoCollectBubblesV1;  // TODO: 返回类型未从静态证据恢复
+- (id)autoCollectBubblesWithRush:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)autoCollectTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)bridgeProbeHandler;  // TODO: 返回类型未从静态证据恢复
+- (id)checkAndResetTodayEnergyIfNeeded;  // TODO: 返回类型未从静态证据恢复
+- (id)checkAndRunManorAutomations;  // TODO: 返回类型未从静态证据恢复
+- (id)checkAndTriggerPageActionsForUrl:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)checkScanDeadlockWatchdog;  // TODO: 返回类型未从静态证据恢复
+- (id)checkScheduledCollect;  // TODO: 返回类型未从静态证据恢复
+- (id)checkScheduledWater;  // TODO: 返回类型未从静态证据恢复
+- (id)claimAllVisibleAIFishRewardsOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)claimAllVisibleFarmRewardsOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)claimAllVisibleMonopolyRewardsOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)claimAllVisibleRewardTaskRewardsOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)claimVitalityStageAwardsIfNeeded;  // TODO: 返回类型未从静态证据恢复
+- (id)cleanFriendsOcean:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)cleanMyOcean;  // TODO: 返回类型未从静态证据恢复
+- (id)cleanMyOceanThoroughly;  // TODO: 返回类型未从静态证据恢复
+- (id)clearProbeLogs;  // TODO: 返回类型未从静态证据恢复
+- (id)closeManorTaskPanelOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)collectBubbles:(id)arg0 bubblesId:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)collectFarmChickenManure;  // TODO: 返回类型未从静态证据恢复
+- (id)collectInterval;  // TODO: 返回类型未从静态证据恢复
+- (id)collectManorChickenManure;  // TODO: 返回类型未从静态证据恢复
+- (id)collectManorChickenManurePot:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)collectMaturedWaitingBubbles;  // TODO: 返回类型未从静态证据恢复
+- (id)collectMonopolyCreatureEnergyWithCode:(id)arg0 shortDay:(id)arg1 energy:(id)arg2 name:(id)arg3;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)consumeTakeLookFriend:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)doAwardCenter;  // TODO: 返回类型未从静态证据恢复
+- (id)doManorFarmTaskWithBizKey:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)doOrchardChangeSeed;  // TODO: 返回类型未从静态证据恢复
+- (id)doTreasureBox;  // TODO: 返回类型未从静态证据恢复
+- (id)dumpLogSnapshot:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)dumpLogToFixedPath;  // TODO: 返回类型未从静态证据恢复
+- (id)effectiveUrlForBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)effectiveUrlForSceneCode:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)enableAutoAIFish;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoCollect;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoEarn;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoFarmTasks;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoManor;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoOceanTasks;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoPatrol;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoPatrolNew;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoRain;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoRevive;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoRewardTasks;  // TODO: 返回类型未从静态证据恢复
+- (id)enableAutoWater;  // TODO: 返回类型未从静态证据恢复
+- (id)enableBackgroundLoop;  // TODO: 返回类型未从静态证据恢复
+- (id)enableCleanOcean;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleAntstall;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleDodo;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleGoldenbean;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleLoanpromo;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleNeverland;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleReading;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleSesame;  // TODO: 返回类型未从静态证据恢复
+- (id)enableModuleSports;  // TODO: 返回类型未从静态证据恢复
+- (id)enableScheduledCollect;  // TODO: 返回类型未从静态证据恢复
+- (id)enableSelfCollect;  // TODO: 返回类型未从静态证据恢复
+- (id)enableWaterOnLaunch;  // TODO: 返回类型未从静态证据恢复
+- (id)ensureBackgroundPulseTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)ensureMaturedBubbleTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)enterManorFarm;  // TODO: 返回类型未从静态证据恢复
+- (id)exchangeVitalityTaskAsset:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2 caQuotaId:(id)arg3;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)executeAIFishScriptOnWebView:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)executeClassroomAnswerScript;  // TODO: 返回类型未从静态证据恢复
+- (id)executeFarmScriptOnWebView:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)executeManorScriptOnWebView:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)executeManorTaskProcessScript;  // TODO: 返回类型未从静态证据恢复
+- (id)executeMonopolyScriptOnWebView:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)executeNextVitalityTask;  // TODO: 返回类型未从静态证据恢复
+- (id)executeRewardTaskScriptOnWebView:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)failedTimes;  // TODO: 返回类型未从静态证据恢复
+- (id)farmBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)farmH5Url;  // TODO: 返回类型未从静态证据恢复
+- (id)feedManorChicken;  // TODO: 返回类型未从静态证据恢复
+- (id)finishManorTask:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)finishVitalityTask:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)friendDisplayNameForUser:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)friendsBubbles;  // TODO: 返回类型未从静态证据恢复
+- (id)friendsName;  // TODO: 返回类型未从静态证据恢复
+- (id)friendsRank;  // TODO: 返回类型未从静态证据恢复
+- (id)getUserName:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleAutoReviveResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleFarmResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleManorResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleManorTaskList:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleOceanTaskListResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleOrchardManureIndexResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleOrchardManureSpreadResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleVitalityTaskListResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)handleWaterResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)intArrToStr:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)isAnimalEnergyCollectedTodayForCode:(id)arg0 name:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)isManorChickenEating;  // TODO: 返回类型未从静态证据恢复
+- (id)isScanRunning;  // TODO: 返回类型未从静态证据恢复
+- (id)jsBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)lastCleanedOceanUserId;  // TODO: 返回类型未从静态证据恢复
+- (id)lastManorAnimalId;  // TODO: 返回类型未从静态证据恢复
+- (id)lastManorFarmId;  // TODO: 返回类型未从静态证据恢复
+- (id)lastManorFeedStatus;  // TODO: 返回类型未从静态证据恢复
+- (id)lastManorFoodStock;  // TODO: 返回类型未从静态证据恢复
+- (id)lastManorFoodStockLimit;  // TODO: 返回类型未从静态证据恢复
+- (id)lastManorManureCollectDate;  // TODO: 返回类型未从静态证据恢复
+- (id)lastManorNextFeedTime;  // TODO: 返回类型未从静态证据恢复
+- (id)lastPkInteractionTime;  // TODO: 返回类型未从静态证据恢复
+- (id)lastRankFetchedIndex;  // TODO: 返回类型未从静态证据恢复
+- (id)lastRpcOperationType;  // TODO: 返回类型未从静态证据恢复
+- (id)lastScanStartTime;  // TODO: 返回类型未从静态证据恢复
+- (id)lastSilentRankCallbackId;  // TODO: 返回类型未从静态证据恢复
+- (id)lastSilentTaskTransitTimestamp;  // TODO: 返回类型未从静态证据恢复
+- (id)learnSceneCodesFromResponse:(id)arg0 fallback:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)logRecord;  // TODO: 返回类型未从静态证据恢复
+- (id)lotteryBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)lotteryH5Url;  // TODO: 返回类型未从静态证据恢复
+- (id)manorBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)manorH5Url;  // TODO: 返回类型未从静态证据恢复
+- (id)manorManureIndexSentAt;  // TODO: 返回类型未从静态证据恢复
+- (id)manorManureOldTotal;  // TODO: 返回类型未从静态证据恢复
+- (id)manorManureSpreadSentAt;  // TODO: 返回类型未从静态证据恢复
+- (id)manorTaskPanelOpened;  // TODO: 返回类型未从静态证据恢复
+- (id)markAnimalEnergyCollectedTodayForCode:(id)arg0 name:(id)arg1 reason:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)matchFriendIdAndBubbles:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)monopolyBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)monopolyDrawerOpened;  // TODO: 返回类型未从静态证据恢复
+- (id)monopolyH5Url;  // TODO: 返回类型未从静态证据恢复
+- (id)myUserId;  // TODO: 返回类型未从静态证据恢复
+- (id)notifyActiveH5PageToRefresh;  // TODO: 返回类型未从静态证据恢复
+- (id)oceanBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)oceanH5Url;  // TODO: 返回类型未从静态证据恢复
+- (id)oceanSendNext;  // TODO: 返回类型未从静态证据恢复
+- (id)oceanStopWithReason:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)openFarmTaskPanelOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)openManorTaskPanelOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)openMonopolyTaskPanelOnWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)probeAndRestoreBridges;  // TODO: 返回类型未从静态证据恢复
+- (id)probeRecords;  // TODO: 返回类型未从静态证据恢复
+- (id)queryAIFishTaskList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryAIFishTaskListWithForce:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryAccount:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryFarmTaskList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryFarmTaskListWithForce:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryFriendsBubbles:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryLotteryTaskList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryLotteryTaskListWithForce:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryManorFarmTasks;  // TODO: 返回类型未从静态证据恢复
+- (id)queryManorTaskList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryMonopolyTaskList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryMonopolyTaskListWithForce:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryMyBubbles;  // TODO: 返回类型未从静态证据恢复
+- (id)queryOceanFriendList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryOceanTaskList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryOceanTaskListWithForce:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryRankPage:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryRobFlag:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queryTotalRank;  // TODO: 返回类型未从静态证据恢复
+- (id)queryUsingCreatureInfo;  // TODO: 返回类型未从静态证据恢复
+- (id)queryVitalityTaskList;  // TODO: 返回类型未从静态证据恢复
+- (id)queryVitalityTaskListThrottled;  // TODO: 返回类型未从静态证据恢复
+- (id)queryVitalityTaskListWithForce:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)queueAutoReviveForUser:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)receiveAnimalEnergyWithPropId:(id)arg0 propType:(id)arg1 animalId:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)receiveAnimalEnergyWithPropId:(id)arg0 propType:(id)arg1 animalId:(id)arg2 energy:(id)arg3 name:(id)arg4 isCollected:(id)arg5;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)receiveAnimalPartnerEnergy;  // TODO: 返回类型未从静态证据恢复
+- (id)receiveManorFarmTaskAwardWithTaskId:(id)arg0 title:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)receiveManorTaskAward:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2 awardName:(id)arg3;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)receiveOceanTaskAward:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2 awardName:(id)arg3;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)receiveVitalityTaskAward:(id)arg0 sceneCode:(id)arg1 taskTitle:(id)arg2 awardName:(id)arg3;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)recordCollectedEnergyFromResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)recordProbeLog:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)recordStage:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)refreshWaterFriends;  // TODO: 返回类型未从静态证据恢复
+- (id)registerBridge:(id)arg0 withUrl:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)releaseSelfPriorityForCycle:(id)arg0 reason:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)renewBackgroundTaskIfNeeded;  // TODO: 返回类型未从静态证据恢复
+- (id)reportClickTime;  // TODO: 返回类型未从静态证据恢复
+- (id)requestNextTakeLook;  // TODO: 返回类型未从静态证据恢复
+- (id)reviveEnergy:(id)arg0 signId:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)reviveRefreshRewardIfNeeded;  // TODO: 返回类型未从静态证据恢复
+- (id)reviveSendNext;  // TODO: 返回类型未从静态证据恢复
+- (id)reviveStopWithReason:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)rewardTaskBridge;  // TODO: 返回类型未从静态证据恢复
+- (id)rewardTaskH5Url;  // TODO: 返回类型未从静态证据恢复
+- (id)rewardTaskStartTime;  // TODO: 返回类型未从静态证据恢复
+- (id)runExtraModuleQueries;  // TODO: 返回类型未从静态证据恢复
+- (id)runManorTasks;  // TODO: 返回类型未从静态证据恢复
+- (id)runOrchardDailyExtras;  // TODO: 返回类型未从静态证据恢复
+- (id)safeFlushBridge:(id)arg0 message:(id)arg1 url:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)scanOceanForFriends:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)scanRankedFriends:(id)arg0 cycle:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)scheduledCollectTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)scheduledTimes;  // TODO: 返回类型未从静态证据恢复
+- (id)scheduledWaterTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)selectOrchardSeed:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setAiFishBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setAiFishH5Url:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setAutoCollectTimer:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setBridgeProbeHandler:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setCollectInterval:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoAIFish:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoCollect:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoEarn:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoFarmTasks:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoManor:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoOceanTasks:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoPatrol:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoPatrolNew:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoRain:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoRevive:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoRewardTasks:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableAutoWater:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableBackgroundLoop:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableCleanOcean:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleAntstall:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleDodo:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleGoldenbean:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleLoanpromo:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleNeverland:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleReading:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleSesame:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableModuleSports:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableScheduledCollect:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableSelfCollect:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setEnableWaterOnLaunch:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setFailedTimes:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setFarmBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setFarmH5Url:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setFriendsBubbles:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setFriendsName:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setFriendsRank:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setIsManorChickenEating:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setIsScanRunning:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setJsBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastCleanedOceanUserId:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastManorAnimalId:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastManorFarmId:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastManorFeedStatus:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastManorFoodStock:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastManorFoodStockLimit:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastManorManureCollectDate:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastManorNextFeedTime:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastPkInteractionTime:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastRankFetchedIndex:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastRpcOperationType:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastScanStartTime:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastSilentRankCallbackId:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLastSilentTaskTransitTimestamp:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLogRecord:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLotteryBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setLotteryH5Url:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setManorBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setManorH5Url:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setManorManureIndexSentAt:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setManorManureOldTotal:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setManorManureSpreadSentAt:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setManorTaskPanelOpened:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setMonopolyBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setMonopolyDrawerOpened:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setMonopolyH5Url:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setMyUserId:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setOceanBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setOceanH5Url:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setRewardTaskBridge:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setRewardTaskH5Url:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setRewardTaskStartTime:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setScheduledCollectTimer:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setScheduledTimes:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setScheduledWaterTimer:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setSilentBrowseWebView:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setTodayCollectedEnergy:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setTotalCollectedEnergy:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setWaterEnergyId:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setWaterFriendIds:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setWaterReminderEnabled:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)setWaterScheduledTimes:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)signFarmDailyWithKey:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)signManorDaily;  // TODO: 返回类型未从静态证据恢复
+- (id)signVitalityTask:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)signVitalityTask:(id)arg0 sceneCode:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)silentBrowseWebView;  // TODO: 返回类型未从静态证据恢复
+- (id)spreadOrchardManureIfPossible;  // TODO: 返回类型未从静态证据恢复
+- (id)startAutoCollectTimerWithInterval:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)startLaunchWateringThenCollect;  // TODO: 返回类型未从静态证据恢复
+- (id)startScheduledCollectTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)startScheduledWaterTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)startTakeLookContinuation;  // TODO: 返回类型未从静态证据恢复
+- (id)startWateringSelectedFriendsWithReason:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)stopAutoCollectTimer;  // TODO: 返回类型未从静态证据恢复
+- (id)takeLook;  // TODO: 返回类型未从静态证据恢复
+- (id)todayCollectedEnergy;  // TODO: 返回类型未从静态证据恢复
+- (id)totalCollectedEnergy;  // TODO: 返回类型未从静态证据恢复
+- (id)updateWaterFriendListFromResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)urlForSceneCode:(id)arg0 bridge:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)waterDisplayNameForUser:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)waterEnergyId;  // TODO: 返回类型未从静态证据恢复
+- (id)waterFinishCurrentFriendWithStatus:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)waterFriendIds;  // TODO: 返回类型未从静态证据恢复
+- (id)waterGrams;  // TODO: 返回类型未从静态证据恢复
+- (id)waterReminderEnabled;  // TODO: 返回类型未从静态证据恢复
+- (id)waterRequestFriendHome;  // TODO: 返回类型未从静态证据恢复
+- (id)waterRequestLimit;  // TODO: 返回类型未从静态证据恢复
+- (id)waterScheduledTimes;  // TODO: 返回类型未从静态证据恢复
+- (id)waterSendRPC:(id)arg0 body:(id)arg1;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)waterStartNextFriend;  // TODO: 返回类型未从静态证据恢复
+- (id)waterStopWithReason:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
+- (id)waterTransferOnce;  // TODO: 返回类型未从静态证据恢复
+- (id)webView:(id)arg0 decidePolicyForNavigationAction:(id)arg1 decisionHandler:(id)arg2;  // TODO: 参数/返回类型未从静态证据恢复
+
+#pragma mark - Class methods
++ (id)afpDescribeProbe:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
++ (id)afpPickWuaFromProbe:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
++ (id)extractNameFromDictionary:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
++ (id)extractUserIdFromDictionary:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
++ (id)getNumberRandom:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
++ (id)isManorResponse:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
++ (id)isManorURL:(id)arg0;  // TODO: 参数/返回类型未从静态证据恢复
++ (id)noteRpcSent;  // TODO: 返回类型未从静态证据恢复
++ (id)sharedInstance;  // TODO: 返回类型未从静态证据恢复
++ (id)sharedLock;  // TODO: 返回类型未从静态证据恢复
+
+@end

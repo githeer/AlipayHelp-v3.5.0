@@ -1,0 +1,110 @@
+# 能量雨「点进去一直 loading」修复说明
+
+> 对应问题：在森林首页点「能量雨」入口后，页面内容始终出不来，只有 loading 转圈。
+> 适用范围：`rebuild/` 源码（`alipayHelp-3.5.0` 产物）与 v4.0.12 融合层；本文只讲这一处修复。
+
+## 1. 现场事实（来自三次确认）
+
+1. 卡点在**点入口之后、页面渲染之前**，不是「立即开启」之后，也不是点插件设置里的「能量雨」开关。
+2. 卡住时**支付宝本身还能返回、能打开插件面板** → 不是主线程死锁，是页面在**等某条 RPC/回包**。
+3. 把「自动收取能量」「好友浇水」「后台循环」「领奖励 & 森林寻宝」「其他模块」全关掉，**仍然卡** → 功能级自动化不是元凶。
+4. `AntForestPort-v4.0.12-ci.dylib` 与自建 `alipayHelp-3.5.0` **两个包都卡** → 问题在两者共有的代码里。
+
+## 2. 先证伪的怀疑项（都做过证据核对）
+
+| 怀疑 | 结论 | 依据 |
+| --- | --- | --- |
+| 点插件「能量雨」开关触发导航/请求 | 不是 | `-[AntForestLogPanel toggleAutoRain:]` @ 0x21364 只写 `enableAutoRain` + NSUserDefaults，无导航无网络 |
+| 注入 JS 的 `bufferSubData` wrapper 吞掉上传导致不渲染 | 不是 | 脚本末尾 `catch(_){} return f.call(this,target,offset,data,...v)` 一定转发原实现 |
+| 悬浮按钮挡住触摸 | 不是 | `_addLogButton` 只加 48×48 按钮，无全屏遮罩、不改 `userInteractionEnabled` |
+| 计步 hook 干扰 | 不是 | `installAvailableHooks` 只 swizzle `APStepInfo/CMPedometerData/HKStatistics` 的步数 |
+| `updateBridgeReadyStatus` 顺序回归 | 不是 | 二进制与源码都是**先调 original** 再判断能量雨 |
+| 能量雨页面回包被 `transformResponseData` 的“森林启发式”改写 | 部分相关 | 识别成功时会整包透传；识别失败则落入森林分支（见 §3 第 2 项） |
+
+## 3. 真正能动回包的三处，按嫌疑排序
+
+### 3.1 `af_silent_` 回包被改写（主因）
+
+`portTransformResponseData` 里原来有：
+
+```objc
+NSString *respId = dict[@"responseId"] ?: dict[@"callbackId"];
+if (respId.length && [respId containsString:@"af_silent_"]) {
+    NSDictionary *safeResp = @{ @"resultStatus": @1000, @"resultCode": @"SUCCESS",
+                                @"success": @YES,
+                                @"resData": @{ @"success": @YES, @"resultCode": @"SUCCESS" },
+                                @"responseId": respId };
+    return originalTransformResponseData(self, _cmd, safeResp);
+}
+```
+
+`af_silent_` **不是插件独占前缀**：二进制里存在 `af_silent_collect_`(0x1321b8)、`af_silent_friend_`(0x132858)、
+`af_silent_rank_`(0x131a78)、`af_silent_ocean`(0x131398) 等常量，Manager 也用
+`[respId containsString:@"af_silent_collect_"]` 判断收取回包——说明 **H5 页面自己也会用这个前缀发起静默调用**。
+
+于是：页面初始化阶段的某条静默 RPC（回调 id 里带 `af_silent_`）一旦命中，插件就把真实回包替换成
+“空成功包”，页面拿不到数据 → **永久 loading**（正好符合“页面级等待、UI 不阻塞”）。
+
+修复后只改写插件自己发的那种 id：
+
+```objc
+if (respId.length && [respId hasPrefix:@"rpc_af_silent_"]
+    && (!ctrlUrl || isForestHomeURL(ctrlUrl))) { ... }
+```
+
+### 3.2 能量雨页识别不全 → 落入森林启发式
+
+`isEnergyRain` 原来只认 `energyrain/energy_rain/68687791/68687130/rain.html/energyrainhome` 等 URL，
+以及 controller 的 `title/appId/name` 里出现 `能量雨`。新版页面若换 URL（例如 GamesAPI 小游戏
+`2021005113684028`、`sljyd` 路径），就识别不到，页面会被当成森林页绑上 `jsBridge/rewardTaskBridge`。
+
+修复做了两件事：
+
+1. 识别 token 增加 `2021005113684028`、`sljyd`；
+2. 增加**运行期标记**：`_doFlushMessageQueue:url:` 里抽到 operationType 命中
+   `energyrain/energy_rain/sljyd` 时，在该 bridge 上打 `RainPageBridgeKey`；
+   `portTransformResponseData` 看到标记且该页不是森林首页 → 整包透传。
+
+### 3.3 插件逻辑抛异常时跳过 original 透传
+
+`portTransformResponseData` 的所有分支都依赖最后一行 `return originalTransformResponseData(...)`；
+若插件自身逻辑抛异常（数组越界、nil 转字典等），就会跳过这一行 → 回包丢失 → 页面等不到。
+
+修复：把插件主体包进 `@try { ... } @catch (NSException *e) { NSLog(...); }`，保证异常也能走到末尾透传。
+
+## 4. 变更清单（都在 `rebuild/` 内）
+
+| 文件 | 位置 | 内容 |
+| --- | --- | --- |
+| `PortEntryV3328Merged.m`（Makefile 实际编译） | `isEnergyRain` | controller/URL token 增加 `2021005113684028`、`sljyd` |
+| 同上 | 顶部 helper | `RainPageBridgeKey`、`isEnergyRainOperation`、`isRainPageBridge` |
+| 同上 | `portDoFlushMessageQueue` | 命中能量雨 operationType 时打标记（首次记录 `能量雨 · 检测到页面 RPC：%@`） |
+| 同上 | `portTransformResponseData` 入口 | 标记桥 + 非森林首页 → 直接透传 original |
+| 同上 | `portTransformResponseData` 中段 | `af_silent_` 改写收窄为 `rpc_af_silent_` 前缀 + 森林首页条件 |
+| 同上 | `portTransformResponseData` 主体 | `@try/@catch` 保证末尾 original 必被调用 |
+| `PortEntry.m` | 同上五处 | 同源镜像（不参与编译，保留以免下次还原覆盖） |
+
+## 5. 防覆盖（保证下一次合并/重生成不会丢掉修复）
+
+- `tools/portentry_overlay.py`：6 组锚点检查 + `--apply` 自动补回；`--check` 失败即红色。
+- `tools/apply_remaining.py`：生成链最后一跳强制 `enforce_rain_guard()`，失败抛
+  `RuntimeError("能量雨修复锚点缺失且无法自动恢复…")` 中止，不会写出“看起来成功”的产物。
+- `tools/selftest_overlay.py`：内存里模拟“修复被冲掉”，验证能补回、且补不回时必须报错。
+- `tools/negtest_rain_guard.py`：把源码真的改回旧写法，跑真实生成链，确认退出码 1（已实测通过）。
+- `rebuild/tests/check_energy_rain_guard.sh`：6 条 grep 锚点 + 禁止 `containsString:@"af_silent_"` 回归。
+- `tools/manager_v4_guard.py`：Manager 侧的 v4 接线（含海洋黑名单文案）同样有 7 条锚点。
+
+## 6. 设备上怎么验证
+
+1. 安装新产物后进入森林首页 → 点「能量雨」。
+2. 若修复生效：页面能正常出内容；日志里（Console.app 过滤 `alipayHelp`）应看到
+   `能量雨 · 检测到页面 RPC：<operationType>`（**每个页面桥只打一次**）。
+3. 若仍卡：先看是否有 `[AntForestPort] transformResponseData exception:`（说明是插件逻辑异常）；
+   再确认页面 URL/标题是否仍未被识别（把 Console 里的 `moduleIdForURL`/`effectiveUrlForBridge` 日志发出来即可）。
+
+## 7. 风险与未验证项
+
+- 本机没有 clang / iOS SDK，**修复未经编译**；编译验证需推仓库触发 macOS CI。
+- `af_silent_` 收窄后，插件自己那批 `rpc_af_silent_*` 回包仍按原逻辑改写（行为不变）；
+  但若某个页面回包恰好在森林首页上下文里使用 `rpc_af_silent_` 前缀，仍会被改写——概率极低，已在 §3.1 条件里加森林首页限定。
+- 能量雨页 URL 若再次变化，识别会失效；此时靠 `RainPageBridgeKey` 的运行期标记兜底，仍不命中就需要新增 token。

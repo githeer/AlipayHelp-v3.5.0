@@ -1,0 +1,17 @@
+ID AntForestManager::sharedInstance(ID param_1,SEL param_2)
+{
+  undefined **local_20;
+  local_20 = &local_58;
+  local_58 = PTR___NSConcreteStackBlock_00124210;
+  local_50 = 0xc0000000;
+  local_48 = ___34__AntForestManager_sharedInstance__block_invoke;
+  local_40 = &___block_descriptor_40_e5_v8__0l;
+  local_18 = &_sharedInstance_onceToken;
+  if (_sharedInstance_onceToken + 1 != 0) {
+    local_38 = param_1;
+    local_30 = param_2;
+    local_28 = param_1;
+    _dispatch_once(_sharedInstance_onceToken + 1,&_sharedInstance_onceToken,local_20);
+  }
+  return _afm;
+}

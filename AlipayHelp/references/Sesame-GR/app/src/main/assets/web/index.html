@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title></title>
+    <link rel="stylesheet" href="./css/vant.css?v=1" />
+    <link rel="stylesheet" href="./css/index.css?v=1" />
+    <script>
+      function onBackPressed() {
+        if (window.handleData && window.isCanSave) {
+          window.handleData();
+        }
+        if (window.Android) {
+          window.Android.onBackPressed();
+        }
+      }
+
+      function onExit() {
+        if (window.handleData && window.isCanSave) {
+          window.handleData();
+        }
+        if (window.Android) {
+          window.Android.onExit();
+        }
+      }
+      window.addEventListener("popstate", function (event) {
+        if (window.handleData && window.isCanSave) {
+          window.handleData();
+        }
+      });
+
+      window.history.pushState({ page: 1 }, "", "");
+      // 监听返回键事件
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Backspace" || event.key === "Escape") {
+          onBackPressed();
+        }
+      });
+
+      // 监听页面卸载事件
+      window.addEventListener("beforeunload", function (event) {
+        onExit();
+      });
+    </script>
+  </head>
+
+  <body>
+    <!-- 首屏占位: vue/vant脚本解析与桥接取数期间先给出反馈, Vue挂载后移除 -->
+    <div
+      id="boot-tip"
+      style="position: fixed; top: 35%; left: 0; right: 0; text-align: center; color: #969799; font-size: 14px;"
+    >
+      加载中...
+    </div>
+    <script src="./js/vue3.js"></script>
+    <script src="./js/vant.js"></script>
+    <div id="app" v-cloak>
+      <div class="content" v-if="tabs&&setData">
+        <div class="theme1" v-if="theme==='theme1'">
+          <van-collapse v-model="currentTab" accordion @change="changeCollapse">
+            <van-collapse-item
+              :name="tabs_index"
+              :key="tabs_item.modelCode"
+              :id="`collapse-item_${tabs_index}`"
+              v-for="(tabs_item,tabs_index) in tabs"
+            >
+              <template #title>
+                <div class="title-box">
+                  <div v-show="currentTab===tabs_index">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      :src="`./png/${tabs_index+'_ed'}.png`"
+                    />
+                  </div>
+                  <div v-show="currentTab!==tabs_index">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      :src="`./png/${tabs_index}.png`"
+                    />
+                  </div>
+                  <div>{{tabs_item.modelName}}</div>
+                </div>
+              </template>
+
+              <div class="content-box">
+                <div
+                  v-for="(item,index) in setData[tabs_index]"
+                  :key="item.name+index"
+                  v-show="isFieldVisible(tabs_index, item)"
+                  :class="{'sub-field': !!item.parentCode}"
+                >
+                  <div
+                    class="flex-space-between pdTB10"
+                    v-if="item.type==='BOOLEAN'"
+                  >
+                    <div class="title">{{item.name}}</div>
+                    <div class="flex-center">
+                      <van-switch
+                        v-model="item.configValue"
+                        size="20px"
+                        active-value="true"
+                        inactive-value="false"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex-space-between pdTB10"
+                    v-if="['MULTIPLY_INTEGER','LIST','MULTIPLY_INTEGER','INTEGER','STRING','TEXT'].includes(item.type)"
+                  >
+                    <div class="title">{{item.name}}</div>
+                    <div class="w120">
+                      <van-field
+                        v-model="item.configValue"
+                        placeholder="请输入..."
+                        :disabled="item.type==='TEXT'"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex-space-between pdTB10"
+                    v-if="['TEXT'].includes(item.type)"
+                  >
+                    <div class="title link" @click="clearValue(item)">
+                      清除-{{item.name}}
+                    </div>
+                  </div>
+
+                  <div class="pdTB10" v-if="item.type==='CHOICE'">
+                    <div class="title">{{item.name}}</div>
+                    <div class="flex-space-between">
+                      <van-radio-group
+                        v-model="item.configValue"
+                        direction="horizontal"
+                      >
+                        <van-radio
+                          icon-size="16px"
+                          :name="_index+''"
+                          v-for="(_item,_index) in item.expandKey"
+                          :key="_item+_index"
+                          >{{_item}}</van-radio
+                        >
+                      </van-radio-group>
+                    </div>
+                  </div>
+
+                  <div
+                    class="pdTB10"
+                    v-if="['SELECT','SELECT_AND_COUNT'].includes(item.type)"
+                  >
+                  <div class="flex-space-between" @click="()=>{loadList(tabs_item.modelCode,item.code,item.name,item.type)}">
+                    <div
+                    class="title"
+                  >
+                    {{item.name}}
+                  </div>
+                  <div  class="link" >
+                    已设置数：{{item.type==='SELECT'?JSON.parse(item.configValue).length:Object.keys(JSON.parse(item.configValue)).length}}
+                  </div>
+                  </div>
+                  </div>
+
+                  <div class="pdTB10" v-if="item.type==='ACCOUNT_LIST'">
+                    <div class="flex-space-between" @click="loadAccountList(tabs_item.modelCode,item.code,item.name)">
+                      <div class="title">{{item.name}}</div>
+                      <div class="link">账号数：{{accountCount(item)}} ›</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </van-collapse-item>
+
+            <van-collapse-item name="13" title="主题" id="collapse-item_13">
+              <template #title>
+                <div class="title-box">
+                  <div v-show="currentTab==13">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      src="./png/13_ed.png"
+                    />
+                  </div>
+                  <div v-show="currentTab!=13">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      src="./png/13.png"
+                    />
+                  </div>
+                  <div>主题</div>
+                </div>
+              </template>
+              <div class="content-box">
+                <div class="title">主题设置</div>
+                <div class="flex-space-between">
+                  <van-radio-group v-model="theme" direction="horizontal">
+                    <van-radio icon-size="16px" name="theme1"
+                      >折叠主题</van-radio
+                    >
+                    <van-radio icon-size="16px" name="theme2"
+                      >顶部导航主题</van-radio
+                    >
+                  </van-radio-group>
+                </div>
+              </div>
+            </van-collapse-item>
+
+            <van-collapse-item name="14" title="致谢">
+              <template #title>
+                <div class="title-box">
+                  <div>
+                    <div v-show="currentTab==14">
+                      <van-image
+                        width="20"
+                        height="20"
+                        fit="contain"
+                        class="list-icon"
+                        src="./svg/14_ed.svg"
+                      />
+                    </div>
+                    <div v-show="currentTab!=14">
+                      <van-image
+                        width="20"
+                        height="20"
+                        fit="contain"
+                        class="list-icon"
+                        src="./svg/14.svg"
+                      />
+                    </div>
+                  </div>
+                  <div>致谢</div>
+                </div>
+              </template>
+              <div class="content-box">
+                <div style="line-height: 20px;">
+                  感谢:<br/>
+                  <span class="light-label">@wh-990624</span> 开发新UI<br/>
+                  <span class="light-label">༒激༙྇流༙྇泉༙྇༒</span> 设计新UI<br/>
+                    <span class="light-label">TKaxv-7S</span> 撰写代码<br/>
+                </div>
+              </div>
+            </van-collapse-item>
+          </van-collapse>
+        </div>
+
+        <div class="theme2" v-else>
+          <van-tabs
+            v-model:active="currentTab"
+            swipeable
+            sticky
+            offset-top="1"
+            title-active-color="#216eee"
+          >
+            <van-tab
+              :name="tabs_index"
+              :key="tabs_item.modelCode"
+              v-for="(tabs_item,tabs_index) in tabs"
+            >
+              <template #title>
+                <div class="title-box">
+                  <div v-show="currentTab===tabs_index">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      :src="`./png/${tabs_index+'_ed'}.png`"
+                    />
+                  </div>
+                  <div v-show="currentTab!==tabs_index">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      :src="`./png/${tabs_index}.png`"
+                    />
+                  </div>
+                  <div class="list-label">{{tabs_item.modelName}}</div>
+                </div>
+              </template>
+              <div class="content-box">
+                <div
+                  v-for="(item,index) in setData[tabs_index]"
+                  :key="item.name+index"
+                  v-show="isFieldVisible(tabs_index, item)"
+                  :class="{'sub-field': !!item.parentCode}"
+                >
+                  <div
+                    class="flex-space-between pdTB10"
+                    v-if="item.type==='BOOLEAN'"
+                  >
+                    <div class="title">{{item.name}}</div>
+                    <div class="flex-center">
+                      <van-switch
+                        v-model="item.configValue"
+                        size="20px"
+                        active-value="true"
+                        inactive-value="false"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex-space-between pdTB10"
+                    v-if="['MULTIPLY_INTEGER','LIST','MULTIPLY_INTEGER','INTEGER','STRING','TEXT'].includes(item.type)"
+                  >
+                    <div class="title">{{item.name}}</div>
+                    <div class="w120">
+                      <van-field
+                        v-model="item.configValue"
+                        placeholder="请输入..."
+                        :disabled="item.type==='TEXT'"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="flex-space-between pdTB10"
+                    v-show="['TEXT'].includes(item.type)"
+                  >
+                    <div class="title link" @click="clearValue(item)">
+                      清除-{{item.name}}
+                    </div>
+                  </div>
+
+                  <div class="pdTB10" v-if="item.type==='CHOICE'">
+                    <div class="title">{{item.name}}</div>
+                    <div class="flex-space-between pdT6">
+                      <van-radio-group
+                        v-model="item.configValue"
+                        direction="horizontal"
+                      >
+                        <van-radio
+                          icon-size="16px"
+                          :name="_index+''"
+                          v-for="(_item,_index) in item.expandKey"
+                          :key="_item+_index"
+                          >{{_item}}</van-radio
+                        >
+                      </van-radio-group>
+                    </div>
+                  </div>
+
+                  <div
+                    class="pdTB10"
+                    v-if="['SELECT','SELECT_AND_COUNT'].includes(item.type)"
+                  >
+                  <div class="flex-space-between" @click="()=>{loadList(tabs_item.modelCode,item.code,item.name,item.type)}">
+                    <div
+                    class="title"
+                  >
+                    {{item.name}}
+                  </div>
+                  <div  class="link" >
+                    已设置数：{{item.type==='SELECT'?JSON.parse(item.configValue).length:Object.keys(JSON.parse(item.configValue)).length}}
+                  </div>
+                  </div>
+                  </div>
+
+                  <div class="pdTB10" v-if="item.type==='ACCOUNT_LIST'">
+                    <div class="flex-space-between" @click="loadAccountList(tabs_item.modelCode,item.code,item.name)">
+                      <div class="title">{{item.name}}</div>
+                      <div class="link">账号数：{{accountCount(item)}} ›</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </van-tab>
+
+            <van-tab name="13" title="主题">
+              <template #title>
+                <div class="title-box">
+                  <div v-show="currentTab==13">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      src="./png/13_ed.png"
+                    />
+                  </div>
+                  <div v-show="currentTab!=13">
+                    <van-image
+                      width="20"
+                      height="20"
+                      fit="contain"
+                      class="list-icon"
+                      src="./png/13.png"
+                    />
+                  </div>
+                  <div class="list-label">主题</div>
+                </div>
+              </template>
+              <div class="content-box">
+                <div class="title">主题设置</div>
+                <div class="flex-space-between">
+                  <van-radio-group v-model="theme" direction="horizontal">
+                    <van-radio icon-size="16px" name="theme1"
+                      >折叠主题</van-radio
+                    >
+                    <van-radio icon-size="16px" name="theme2"
+                      >顶部导航主题</van-radio
+                    >
+                  </van-radio-group>
+                </div>
+              </div>
+            </van-tab>
+
+            <van-tab name="14" title="致谢">
+              <template #title>
+                <div class="title-box">
+                  <div>
+                    <div v-show="currentTab==14">
+                      <van-image
+                        width="20"
+                        height="20"
+                        fit="contain"
+                        class="list-icon"
+                        src="./svg/14_ed.svg"
+                      />
+                    </div>
+                    <div v-show="currentTab!=14">
+                      <van-image
+                        width="20"
+                        height="20"
+                        fit="contain"
+                        class="list-icon"
+                        src="./svg/14.svg"
+                      />
+                    </div>
+                  </div>
+                  <div class="list-label">致谢</div>
+                </div>
+              </template>
+              <div class="content-box">
+                <div style="line-height: 20px;">
+                  感谢:<br/>
+                  <span class="light-label">@wh-990624</span> 开发新UI<br/>
+                  <span class="light-label">༒激༙྇流༙྇泉༙྇༒</span> 设计新UI<br/>
+                    <span class="light-label">TKaxv-7S</span> 撰写代码<br/>
+                </div>
+              </div>
+            </van-tab>
+          </van-tabs>
+        </div>
+      </div>
+
+      <!-- 列表弹窗 -->
+      <van-dialog
+        v-model:show="person_list.visible"
+        :title="person_list.title"
+        show-cancel-button
+        @confirm="handleSubmitBtn"
+        @cancel="handleCancelBtn"
+      >
+        <div class="flex-space-between">
+          <div>
+            <van-list>
+              <van-cell>
+                <van-checkbox
+                  @change="changeAll"
+                  v-model="person_list.check_all"
+                  shape="square"
+                  :disabled="person_list.type!=='SELECT'"
+                >
+                  <span class="link">列表全选/反选</span>
+                </van-checkbox>
+              </van-cell>
+            </van-list>
+          </div>
+          <div class="mr15 w120">
+            <van-field v-model="person_list.keys" placeholder="搜索..." />
+          </div>
+        </div>
+        <div class="dialog-list" ref="listBox" @scroll.passive="onListScroll">
+          <div
+            v-for="(item,index) in displayRows"
+            :key="item.id"
+            class="dl-row"
+            @click="toggleItem(item)"
+          >
+            <span class="dl-check" :class="{'dl-check-on':item.isChecked}"></span>
+            <img
+              v-if="item.icon"
+              :src="item.icon"
+              loading="lazy"
+              decoding="async"
+              class="dl-icon"
+            />
+            <span
+              v-else-if="item.iconText"
+              class="dl-icon dl-icon-text"
+            >{{item.iconText}}</span>
+            <span
+              class="dl-name"
+              :class="{'dl-name-on':item.count>0||item.isChecked}"
+            >{{index+1}}. {{item.name}}</span>
+            <input
+              v-if="person_list.type!=='SELECT'"
+              class="dl-count"
+              type="number"
+              v-model="item.count"
+              @click.stop
+            />
+          </div>
+        </div>
+      </van-dialog>
+
+      <!-- 切号账号列表弹窗 -->
+      <van-dialog
+        v-model:show="account_list.visible"
+        :title="account_list.title"
+        show-cancel-button
+        @confirm="confirmAccountList"
+        @cancel="cancelAccountList"
+      >
+        <div class="dialog-list" style="max-height:60vh;overflow-y:auto;">
+          <div
+            v-if="account_list.list.length"
+            class="pdTB10"
+            style="padding-left:16px;padding-right:16px;font-size:12px;opacity:.7;"
+          >
+            勾选的账号参与自动切换，顺序即切换顺序；用 ↑ ↓ 调整顺序
+          </div>
+          <div
+            v-for="(item,index) in account_list.list"
+            :key="item.uid"
+            class="flex-space-between pdTB10"
+            style="padding-left:16px;padding-right:16px;border-bottom:1px solid rgba(128,128,128,.25);"
+          >
+            <span
+              class="dl-check"
+              :class="{'dl-check-on': item.switchEnabled}"
+              @click.stop="item.switchEnabled = !item.switchEnabled"
+            ></span>
+            <div style="flex:1;min-width:0;margin-right:8px;">
+              <div
+                style="font-size:14px;color:black;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"
+              >{{item.showName}}</div>
+              <div
+                style="font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"
+              >{{item.name}}</div>
+            </div>
+            <van-button
+              size="mini"
+              style="width:24px;padding:0;flex:0 0 24px;"
+              :disabled="index===0"
+              @click="moveAccount(index,-1)"
+            >↑</van-button>
+            <van-button
+              size="mini"
+              style="width:24px;padding:0;flex:0 0 24px;margin-left:8px;"
+              :disabled="index===account_list.list.length-1"
+              @click="moveAccount(index,1)"
+            >↓</van-button>
+          </div>
+          <div v-if="!account_list.list.length" class="pdTB10" style="text-align:center;">
+            暂无账号，启动模块后会自动读取支付宝登录账号
+          </div>
+        </div>
+      </van-dialog>
+    </div>
+
+    <script>
+      const { createApp, ref, computed, onMounted, watch, watchEffect, nextTick } = Vue;
+      const { showToast } = vant;
+      createApp({
+        setup() {
+          // 左侧导航菜单
+          const tabs = ref(JSON.parse(window.HOOK.getTabs()));
+          const currentTab = ref(
+            localStorage.getItem("theme") === "theme1" ? null : 0
+          );
+          // 各页签字段按需加载: 首屏只取当前页签, 其余展开时再通过桥接读取
+          const setData = ref(tabs.value.map(() => []));
+
+          function ensureModel(index) {
+            const i = Number(index);
+            if (!Number.isInteger(i) || i < 0 || i >= tabs.value.length) {
+              return;
+            }
+            if (setData.value[i] && setData.value[i].length) {
+              return;
+            }
+            setData.value[i] = JSON.parse(
+              window.HOOK.getModel(tabs.value[i].modelCode)
+            );
+          }
+
+          watch(currentTab, (val) => {
+            if (val !== null && val !== undefined) {
+              ensureModel(val);
+            }
+          });
+
+          const theme = ref(localStorage.getItem("theme") || "theme2");
+
+          // 用户列表弹窗
+          const person_list = ref({
+            visible: false,
+            title: "",
+            code: "",
+            list: [],
+            filtered: [],
+            keys: "",
+            type: "",
+            modelName: "",
+            check_all: false,
+          });
+
+          watchEffect(() => {
+            localStorage.setItem("theme", theme.value);
+          });
+
+          // 列表原始数据缓存: 同一列表反复打开免去重复的桥接传输与 JSON 解析
+          const listCache = {};
+
+          // 切号账号列表弹窗
+          const account_list = ref({
+            visible: false,
+            title: "",
+            code: "",
+            modelName: "",
+            list: [],
+          });
+
+          function accountCount(item) {
+            try {
+              const value = JSON.parse(item.configValue);
+              return Array.isArray(value) ? value.length : 0;
+            } catch (e) {
+              return 0;
+            }
+          }
+
+          function loadAccountList(modelName, code, name) {
+            account_list.value.visible = true;
+            account_list.value.title = name;
+            account_list.value.code = code;
+            account_list.value.modelName = modelName;
+            account_list.value.list = [];
+            // 先渲染弹窗, 再同步读取列表(桥接调用会阻塞JS线程)
+            setTimeout(() => {
+              try {
+                const info = JSON.parse(window.HOOK.getField(modelName, code));
+                const expand = info.expandValue || [];
+                account_list.value.list = expand.map(a => ({
+                  uid: a.id,
+                  showName: a.showName || a.name,
+                  name: a.name,
+                  switchEnabled: a.switchEnabled !== false,
+                }));
+              } catch (e) {
+                account_list.value.list = [];
+              }
+            }, 0);
+          }
+
+          // 上下移动: 交换相邻两项
+          function moveAccount(index, delta) {
+            const list = account_list.value.list;
+            const target = index + delta;
+            if (target < 0 || target >= list.length) {
+              return;
+            }
+            const temp = list[index];
+            list[index] = list[target];
+            list[target] = temp;
+          }
+
+          function confirmAccountList() {
+            let item = null;
+            for (const rows of setData.value) {
+              const found = (rows || []).find(row => row.code === account_list.value.code);
+              if (found) {
+                item = found;
+                break;
+              }
+            }
+            if (item) {
+              item.configValue = JSON.stringify(
+                account_list.value.list.map(a => ({
+                  uid: a.uid,
+                  switchEnabled: !!a.switchEnabled,
+                }))
+              );
+            }
+            account_list.value.visible = false;
+          }
+
+          function cancelAccountList() {
+            account_list.value.visible = false;
+          }
+
+          function loadList(modelName, code, name, type) {
+            window.history.pushState({ list: 1 }, "", "");
+            person_list.value.visible = true;
+            person_list.value.list = [];
+            person_list.value.filtered = [];
+            person_list.value.keys = "";
+            person_list.value.title = name;
+            person_list.value.code = code;
+            person_list.value.modelName = modelName;
+            person_list.value.type = type;
+            resetList();
+            // 先让弹窗渲染出来, 再取列表数据(桥接取数是同步的, 会阻塞JS线程)
+            setTimeout(() => fillList(modelName, code, type), 0);
+          }
+
+          function fillList(modelName, code, type) {
+            const cacheKey = modelName + "\u0000" + code;
+            let expandValue = listCache[cacheKey];
+            if (!expandValue) {
+              // 后台清单数据未就绪时轮询等待, 不阻塞界面
+              if (!window.HOOK.isListsReady()) {
+                setTimeout(() => fillList(modelName, code, type), 100);
+                return;
+              }
+              expandValue = JSON.parse(window.HOOK.getField(modelName, code)).expandValue;
+              listCache[cacheKey] = expandValue;
+            }
+            if (!person_list.value.visible || person_list.value.code !== code) {
+              return;
+            }
+            let configValue = JSON.parse(
+              setData.value[currentTab.value].find((i) => i.code === code)
+                .configValue
+            );
+            let array = expandValue
+              .map((item) => {
+                return {
+                  ...item,
+                  isChecked:
+                    type === "SELECT"
+                      ? configValue.includes(item.id)
+                      : (configValue.key &&
+                          configValue.key.includes(item.id)) ||
+                        (type === "SELECT_AND_COUNT" && configValue[item.id]) ||
+                        false,
+                  count:
+                    (type === "SELECT_AND_COUNT" && configValue[item.id]) || "",
+                };
+              })
+              .sort((a, b) => a.name.localeCompare(b.name))
+              .sort((a, b) => b.isChecked - a.isChecked || b.count - a.count);
+
+            //一次性预加载全部图标到浏览器缓存, 避免滚动到后面时逐张等待网络
+            array.forEach((it) => {
+              if (it.icon) {
+                const img = new Image();
+                img.src = it.icon;
+              }
+            });
+
+            person_list.value.list = array;
+            person_list.value.filtered = array;
+            resetList();
+          }
+
+          // 搜索词变化时只过滤一次, 结果供列表渲染
+          watch(
+            () => person_list.value.keys,
+            (keys) => {
+              person_list.value.filtered = keys
+                ? person_list.value.list.filter((item) => item.name.includes(keys))
+                : person_list.value.list.slice();
+              resetList();
+            }
+          );
+
+          // 列表只先渲染前 N 条, 滚动到底部再追加, 避免一次性渲染上千行
+          const listBox = ref(null);
+          const listLimit = ref(80);
+          const displayRows = computed(() => person_list.value.filtered.slice(0, listLimit.value));
+          let listScrollRaf = null;
+
+          function onListScroll(e) {
+            const el = e.target;
+            if (listScrollRaf) {
+              return;
+            }
+            listScrollRaf = requestAnimationFrame(() => {
+              listScrollRaf = null;
+              if (el.scrollTop + el.clientHeight >= el.scrollHeight - 100) {
+                if (listLimit.value < person_list.value.filtered.length) {
+                  listLimit.value += 80;
+                }
+              }
+            });
+          }
+
+          function resetList() {
+            listLimit.value = 80;
+            nextTick(() => {
+              if (listBox.value) {
+                listBox.value.scrollTop = 0;
+              }
+            });
+          }
+
+          function toggleItem(item) {
+            item.isChecked = !item.isChecked;
+          }
+
+          function changeAll(bol) {
+            const keys = person_list.value.keys;
+            // 直接改原对象, 保持 list 与 filtered 引用一致
+            person_list.value.list.forEach((item) => {
+              if (item.name.includes(keys)) {
+                item.isChecked = bol;
+              }
+            });
+          }
+
+          function handleSubmitBtn() {
+            const refreshFrameCount = () => {
+              requestAnimationFrame(() => {
+                person_list.value.visible = false;
+                if (person_list.value.type === "SELECT") {
+                  let params = [];
+                  person_list.value.list
+                    .filter((item) => item.isChecked)
+                    .forEach((item) => {
+                      params.push(item.id);
+                    });
+                  setData.value[currentTab.value].find(
+                    (item) => item.code === person_list.value.code
+                  ).configValue = JSON.stringify(params);
+                } else if (person_list.value.type === "SELECT_AND_COUNT") {
+                  let params = {};
+                  person_list.value.list
+                    .filter((item) => Number(item.count))
+                    .forEach((item) => {
+                      params = {
+                        ...params,
+                        [item.id]: Number(item.count),
+                      };
+                    });
+                  setData.value[currentTab.value].find(
+                    (item) => item.code === person_list.value.code
+                  ).configValue = JSON.stringify(params);
+                }
+                person_list.value.keys = "";
+                person_list.value.code = "";
+                person_list.value.type = "";
+                person_list.value.modelName = "";
+                person_list.value.check_all = false;
+                window.history.go(-1);
+              });
+            };
+
+            refreshFrameCount();
+          }
+
+          function handleCancelBtn() {
+            person_list.value.visible = false;
+            person_list.value.keys = "";
+            window.history.go(-1);
+          }
+
+          function clearValue(item) {
+            item.configValue = "";
+          }
+
+          function isFieldVisible(tabIndex, item) {
+            if (!item || !item.parentCode) {
+              return true;
+            }
+            const list = setData.value[tabIndex] || [];
+            const parent = list.find((f) => f.code === item.parentCode);
+            return !!(parent && parent.configValue === "true");
+          }
+
+          function handleData() {
+            if (!setData.value) return;
+            tabs.value.forEach((item, index) => {
+              // 未展开过的页签没有改动, 不写回
+              if (!setData.value[index] || !setData.value[index].length) {
+                return;
+              }
+              let params = {};
+              setData.value[index].forEach((item) => {
+                params[item.code] = { configValue: item.configValue };
+              });
+              window.HOOK.setModel(item.modelCode, JSON.stringify(params));
+            });
+            window.HOOK.Log(JSON.stringify(tabs.value));
+          }
+
+          function changeCollapse(index) {
+            setTimeout(() => {
+              let dom = document.querySelector(`#collapse-item_${index}`);
+              if (dom) {
+                if (!isInViewPort(dom)) {
+                  document
+                    .querySelector(`#collapse-item_${index}`)
+                    .scrollIntoView();
+                }
+              }
+            }, 800);
+          }
+
+          function isInViewPort(element) {
+            const viewWidth =
+              window.innerWidth ||
+              document.documentElement.clientWidth ||
+              document.body.clientWidth;
+            const viewHeight =
+              window.innerHeight ||
+              document.documentElement.clientHeight ||
+              document.body.clientHeight;
+
+            const { top, right, bottom, left } =
+              element.getBoundingClientRect();
+            return top >= 0 && left >= 0;
+          }
+
+          window.handleData = handleData;
+          window.isCanSave = true;
+
+          onMounted(() => {
+            // 页面挂载后再取当前页签字段, 避免首次渲染被桥接初始化阻塞
+            if (currentTab.value !== null && currentTab.value !== undefined) {
+              ensureModel(currentTab.value);
+            }
+            const bootTip = document.getElementById("boot-tip");
+            if (bootTip) {
+              bootTip.remove();
+            }
+          });
+
+          return {
+            tabs,
+            currentTab,
+            setData,
+            person_list,
+            account_list,
+            accountCount,
+            loadAccountList,
+            moveAccount,
+            confirmAccountList,
+            cancelAccountList,
+            listBox,
+            displayRows,
+            onListScroll,
+            loadList,
+            toggleItem,
+            changeAll,
+            handleSubmitBtn,
+            handleCancelBtn,
+            clearValue,
+            isFieldVisible,
+            changeCollapse,
+            theme,
+          };
+        },
+      })
+        .use(vant)
+        .use(vant.Lazyload)
+        .mount("#app");
+    </script>
+  </body>
+</html>

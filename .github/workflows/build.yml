@@ -18,24 +18,65 @@ jobs:
       - name: Show Xcode
         run: xcodebuild -version
 
+      - name: Setup Python for structural gates
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install gate dependency (capstone)
+        run: python3 -m pip install --quiet capstone==5.0.7
+
+      - name: Structural checks (braces / rain overlay / v4 merge)
+        working-directory: AlipayHelp
+        run: |
+          set -o pipefail
+          python3 tools/check_braces.py rebuild/PortEntryV3328Merged.m
+          python3 tools/check_braces.py rebuild/PortEntry.m
+          python3 tools/check_braces.py rebuild/RecoveredV4012/classes/AFV4Modules.m
+          python3 tools/check_braces.py rebuild/antforest/AntForestManagerV3328Merged.m
+          python3 tools/portentry_overlay.py --check --quiet
+          python3 tools/selftest_overlay.py
+          python3 tools/check_imports.py
+          python3 tools/check_objc_refs.py
+          python3 tools/check_link_symbols.py
+          python3 tools/check_c_prototypes.py
+          python3 tools/check_v4012_strings.py
+          python3 tools/check_v4012_props.py
+          python3 tools/check_method_literals.py
+          python3 tools/check_method_selectors.py
+          python3 tools/check_format_args.py
+          python3 tools/check_mirror_v4.py
+          python3 tools/check_ci_paths.py
+          python3 tools/manager_v4_guard.py
+
       - name: Build arm64 + arm64e dylib
-        working-directory: antforestport-reverse/rebuild
+        working-directory: AlipayHelp/rebuild
         run: |
           set -o pipefail
           make 2>&1 | tee build.log
 
+      - name: Run rebuild tests
+        working-directory: AlipayHelp/rebuild
+        run: |
+          set -o pipefail
+          make test 2>&1 | tee test.log
+
       - name: Surface compiler errors in job summary
         if: failure()
-        working-directory: antforestport-reverse/rebuild
+        working-directory: AlipayHelp/rebuild
         run: |
           {
             echo '## Compiler diagnostics'
             echo '```text'
-            grep -a -E 'error:|fatal error:|make: \*\*\*|warning:' build.log | head -80 || true
+            (grep -a -E 'error:|fatal error:|make: \*\*\*|warning:' build.log 2>/dev/null || true) | head -80
+            echo '```'
+            echo '## Test log'
+            echo '```text'
+            (tail -40 test.log 2>/dev/null || true)
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           # Also emit workflow annotations, which are readable on the public run page.
-          grep -a -E 'error:|fatal error:|make: \*\*\*' build.log | head -20 | while IFS= read -r line; do
+          grep -a -E 'error:|fatal error:|make: \*\*\*' build.log 2>/dev/null | head -20 | while IFS= read -r line; do
             esc=$(printf '%s' "$line" | sed -e 's/%/%25/g' -e 's/\r/%0D/g')
             echo "::error::${esc}"
           done
@@ -44,5 +85,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: alipayHelp-3.5.0
-          path: antforestport-reverse/rebuild/build/*.dylib
+          path: AlipayHelp/rebuild/build/*.dylib
           if-no-files-found: error
