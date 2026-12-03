@@ -27,13 +27,10 @@ endif
 
 all: $(TARGET) $(IOS14_TARGET)
 
+# One gate list for local and CI: tools/run_ci_gates.py prints (and annotates) the
+# exact failing gate, then the 10 shell assertions run under macOS sh.
 test:
-	python3 ../tools/check_braces.py PortEntryV3328Merged.m
-	python3 ../tools/check_braces.py PortEntry.m
-	python3 ../tools/check_braces.py RecoveredV4012/classes/AFV4Modules.m
-	python3 ../tools/check_braces.py antforest/AntForestManagerV3328Merged.m
-	python3 ../tools/portentry_overlay.py --check --quiet
-	python3 ../tools/check_ci_paths.py
+	python3 ../tools/run_ci_gates.py
 	sh tests/check_water_gift_recheck.sh
 	sh tests/check_reward_patrol_paths.sh
 	sh tests/check_ocean_task_paths.sh
@@ -44,18 +41,6 @@ test:
 	sh tests/check_v4012_defaults.sh
 	sh tests/check_v4012_settings.sh
 	sh tests/check_v4012_dispatch_keys.sh
-	python3 ../tools/check_objc_refs.py
-	python3 ../tools/selftest_overlay.py
-	python3 ../tools/check_imports.py
-	python3 ../tools/check_link_symbols.py
-	python3 ../tools/check_c_prototypes.py
-	python3 ../tools/check_v4012_strings.py
-	python3 ../tools/check_v4012_props.py
-	python3 ../tools/check_method_literals.py
-	python3 ../tools/check_method_selectors.py
-	python3 ../tools/check_format_args.py
-	python3 ../tools/check_mirror_v4.py
-	python3 ../tools/manager_v4_guard.py
 
 $(TARGET): $(SOURCES)
 	@mkdir -p build
