@@ -792,7 +792,9 @@ static NSString *const kAFV4MakeSnackVersion = @"1.8.2302070202.46";
     if ([records isKindOfClass:[NSArray class]] && [(NSArray *)records count] > 0) {
         id first = [(NSArray *)records firstObject];
         if ([first isKindOfClass:[NSDictionary class]]) {
-            long long charityTime = [(NSDictionary *)first[@"charityTime"] longLongValue];
+            id rawTime = ((NSDictionary *)first)[@"charityTime"];
+            long long charityTime = [rawTime respondsToSelector:@selector(longLongValue)]
+                ? [rawTime longLongValue] : 0;
             if (charityTime > 0) {
                 // 小于 1e12 视为秒，否则视为毫秒（与二进制的 1.0/1000.0 分支一致）。
                 NSTimeInterval seconds = charityTime < 1000000000000LL
