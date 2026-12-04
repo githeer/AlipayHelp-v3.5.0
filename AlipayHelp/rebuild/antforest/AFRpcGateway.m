@@ -169,6 +169,7 @@ static NSString *AFGWRandom15(void) {
 
     NSTimeInterval timeout = self.timeout > 0 ? self.timeout : 20.0;
     __weak typeof(self) weakSelf = self;
+    id bridgeRef = bridge;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(timeout * NSEC_PER_SEC)),
                    dispatch_get_main_queue(), ^{
         typeof(self) self_ = weakSelf;
@@ -249,6 +250,9 @@ static NSString *AFGWRandom15(void) {
 
     NSDictionary *payload = [AFRpcGateway payloadOf:dict];
     BOOL ok = [self afgw_successOf:payload];
+    // 有回包就说明这个 bridge 是活的，清掉无回包计数。
+    self.muteStreak = 0;
+    self.muteBridge = nil;
     AFRpcCompletion block = entry[@"block"];
     if (block) {
         // 从前端回调里退一步再执行，避免在 responseData 转换过程中重入发包。
