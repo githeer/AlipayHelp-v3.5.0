@@ -7,7 +7,7 @@
 
 - 当前 `3.5.8` 的主要内容：把「收取自己能量」「自动能量雨」两个开关从日志页移进功能设置（位于好友浇水与自动复活之间）、日志页「今日/累计」统计字号 18→13、后台保活与「后台循环 + 自动收取」双绑定（任一开关关闭立即释放定位/音频/后台任务）。3.5.8 起保活优先使用 `location` 后台模式（iOS 17 配合 `CLBackgroundActivitySession`），定位不可用时回退低幅白噪声，并增加 30 秒心跳日志用于判断进程是否被挂起。
 
-## 3.5.19 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
+## 3.6.0 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
 
 ### 3.5.16：抽抽乐「停留类」机会任务
 
@@ -46,18 +46,23 @@ GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070
   （`enterDonationCompetitionRank` → `receiveDonationLevelReward`，`listCompetitionTask` → `receiveTaskAwardantfarm`）。
   每条 flow 都有「回包与超时谁先到谁推进」的 once 守卫，任何一条失败都不中断后面的步骤；自动轮次自带 10 分钟冷却
   （manager 的 15 秒体检会把签到、收蛋这类一天一次的动作反复发）。
-- `antforest/AFDodoModule.h/.m`：神奇物种模块，4 条纯 RPC flow —— 每日抽卡（`queryAnimalStatus` 判今日是否已收 →
+- `antforest/AFDodoModule.h/.m`：神奇物种模块，6 条纯 RPC flow —— 每日抽卡（`queryAnimalStatus` 判今日是否已收 →
   `homePage` 的 `DAILY_COLLECT.leftFreeQuota` → `collect`，单轮最多 5 次）、任务领奖（`taskList` 的
   `taskGroupInfoList[].taskInfoList[].taskBaseInfo`：`FINISHED` 直接 `receiveTaskAward`，`TODO` 先
   `finishTask` 成功再领）、图鉴合成勋章（`queryBookList` 翻页找 `medalGenerationStatus == CAN_GENERATE` →
-  `generateBookMedal`）、刮刮卡（`homePage.showSpeciesV2` 为真才刮，只刮 `scratchable && !scratched`）。
+  `generateBookMedal`）、刮刮卡（`homePage.showSpeciesV2` 为真才刮，只刮 `scratchable && !scratched`）；
+  3.6.0 新增道具（`propList` 逐个 `consumeProp`，`propGroup == UNIVERSAL_CARD` 的万能卡先翻
+  `queryBookList` 找「没集齐」的一本 → `queryBookInfo` 取未收集的动物 → 带 `extendInfo.animalId` 使用）
+  与帮好友抽卡（`queryFriend` 读 `extend.limit[].leftLimit` 与 `friends[]`，对 `dailyCollect == false`
+  的好友逐个 `collect`，单轮最多 3 位）。
 - `antforest/AFModuleDrawer.h/.m`：模块抽屉柜（**可折叠单页手风琴**）。设置页只留一行「模块抽屉柜」，进去是
   一屏里每个模块一节：点节标题展开/收起，展开后按模块内部小组列开关，最后一行是「立即执行一轮（无视开关）」；
   节标题下面的状态摘要（已开几项、bridge 是否绑定）随开关改动即时刷新。平铺列表不再增长。
 - 开关（NSUserDefaults 同名键）：庄园 `enableManorSign`、`enableManorHarvest`（默认 YES），
   `enableManorGift`、`enableManorToolAward`、`enableManorDrawMachine`、`enableManorGameCenter`、
   `enableManorKitchen`、`enableManorGameScore`、`enableManorCompetition`（默认 NO）；
-  物种 `enableDodoCollect`、`enableDodoTask`（默认 YES），`enableDodoMedal`、`enableDodoScratch`（默认 NO）。
+  物种 `enableDodoCollect`、`enableDodoTask`（默认 YES），`enableDodoMedal`、`enableDodoScratch`、
+  `enableDodoProp`、`enableDodoHelp`（默认 NO）。
 - 接线：`PortEntry` 的 `transformResponseData` 与 `AntForestManager` 的 `handleFarmResponse:` 各加一处
   `[[AFRpcGateway shared] dispatchResponse:]`；`isManorURL` / `[AFDodoModule isDodoURL:]` 命中时把该页 bridge
   交给对应模块（不看主开关，这样抽屉柜的「立即执行」在主开关关着时也能跑）；`checkAndRunManorAutomations`
@@ -71,6 +76,7 @@ GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070
   ⑥3.5.12：`功能未开启 / 次数不足 / 已用完` 这类「今天没得做」的回执改记 ⓘ 而不是 ✖，抽奖机遇到「次数不足」立刻停止剩余次数。
   ⑦3.5.13：日志面板新增「调试」tab——`保活 / 网关调试 / 后台场景 / 后台总控 / 后台循环 / 任务页` 开头的行不再混在业务记录里，分类器 `afLogCategoryForLine()` 现在返回 `forest/farm/manor/debug` 四类。
   ⑧3.5.14：`flowCompetition` 先查 `com.alipay.antfarm.queryCompetitionEntranceInfo`，`animationInfo.competitionProjectInfo.projectId` 为空即判定账号侧没有开放的捐蛋赛季，跳过 `enterDonationCompetitionRank/listCompetitionTask`（原来每轮盲发两条，服务端只回「功能未开启」）。
+  ⑨3.6.0：物种模块补「道具」与「好友」两组——万能卡按图鉴缺口使用、其余道具逐个 `consumeProp`；帮抽先看 `COLLECT_TO_FRIEND` 今日剩余次数，再挑还没被帮过的好友。两项默认关闭，避免一上手就消耗背包。
 
 
 ## 版本号规则

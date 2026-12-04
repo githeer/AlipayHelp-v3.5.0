@@ -1,6 +1,6 @@
 //
 //  AFDodoModule.m
-//  alipayHelp 3.5.9 — 神奇物种（antdodo）模块
+//  alipayHelp 3.6.0 — 神奇物种（antdodo）模块
 //
 //  每条 flow 的 operation / 请求体 / 判定字段，按 Sesame-M 的
 //  model/task/antDodo/AntDodoRpcCall.java 与 AntDodo.java 的实际调用抄录；
@@ -32,6 +32,12 @@ static NSArray<NSDictionary *> *AFDodoTable(void) {
 
             @{@"key": @"enableDodoScratch", @"section": @"刮卡",
               @"title": @"刮刮卡", @"detail": @"账号被灰度推送 showSpeciesV2 才生效", @"on": @NO},
+
+            @{@"key": @"enableDodoProp", @"section": @"道具",
+              @"title": @"自动用道具", @"detail": @"背包里的卡牌道具逐个使用，万能卡先补未集齐的图鉴", @"on": @NO},
+
+            @{@"key": @"enableDodoHelp", @"section": @"好友",
+              @"title": @"帮好友抽卡", @"detail": @"按服务端 COLLECT_TO_FRIEND 剩余次数帮好友抽", @"on": @NO},
         ];
     });
     return table;
@@ -108,6 +114,14 @@ static NSString *AFDodoAnimalInfo(id animal) {
           accumulated:(NSMutableArray<NSDictionary *> *)accumulated
                  done:(void (^)(void))done;
 - (void)flowScratch:(void (^)(void))done;
+- (void)flowProp:(void (^)(void))done;
+- (void)flowHelp:(void (^)(void))done;
+- (void)runProps:(NSArray<NSDictionary *> *)props index:(NSInteger)index done:(void (^)(void))done;
+- (void)useUniversalCard:(NSDictionary *)prop then:(void (^)(BOOL used))then;
+- (void)consumeProp:(NSString *)propId propType:(NSString *)propType animalId:(NSString *)animalId
+               then:(void (^)(BOOL ok, NSDictionary *payload))then;
+- (void)helpFriendRound:(NSInteger)round left:(NSInteger)left
+                  queue:(NSArray<NSDictionary *> *)queue done:(void (^)(void))done;
 @end
 
 @implementation AFDodoModule
@@ -170,7 +184,7 @@ static NSString *AFDodoAnimalInfo(id animal) {
 }
 
 - (NSArray<NSDictionary *> *)settingsGroups {
-    NSArray *order = @[@"每日日常", @"图鉴", @"刮卡"];
+    NSArray *order = @[@"每日日常", @"图鉴", @"刮卡", @"道具", @"好友"];
     NSMutableArray *groups = [NSMutableArray arrayWithCapacity:order.count];
     for (NSString *section in order) {
         NSMutableArray *items = [NSMutableArray array];
@@ -236,6 +250,8 @@ static NSString *AFDodoAnimalInfo(id animal) {
     if (force || [self switchOn:@"enableDodoTask"]) [steps addObject:@"task"];
     if (force || [self switchOn:@"enableDodoMedal"]) [steps addObject:@"medal"];
     if (force || [self switchOn:@"enableDodoScratch"]) [steps addObject:@"scratch"];
+    if (force || [self switchOn:@"enableDodoProp"]) [steps addObject:@"prop"];
+    if (force || [self switchOn:@"enableDodoHelp"]) [steps addObject:@"help"];
     if (!steps.count) return;
 
     self.roundSeq += 1;
@@ -283,6 +299,8 @@ static NSString *AFDodoAnimalInfo(id animal) {
     if ([name isEqualToString:@"task"]) { [self flowTask:done]; return; }
     if ([name isEqualToString:@"medal"]) { [self flowMedal:done]; return; }
     if ([name isEqualToString:@"scratch"]) { [self flowScratch:done]; return; }
+    if ([name isEqualToString:@"prop"]) { [self flowProp:done]; return; }
+    if ([name isEqualToString:@"help"]) { [self flowHelp:done]; return; }
     done();
 }
 
@@ -598,6 +616,248 @@ static NSString *AFDodoAnimalInfo(id animal) {
             return;
         }
         [self_ sendQueue:queue index:0 done:done];
+    }];
+}
+
+#pragma mark Flow · 4 道具背包
+
+- (void)flowProp:(void (^)(void))done {
+    __weak typeof(self) weakSelf = self;
+    [self send:@"alipay.antdodo.rpc.h5.propList" body:@{} tag:@"dodo_prop_list"
+           then:^(BOOL ok, NSDictionary *payload) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) return;
+        if (!ok) { done(); return; }
+        NSArray *rawProps = AFDodoArrayOf(payload[@"propList"]);
+        if (!rawProps.count) {
+            [self_ log:@"物种道具 ⓘ 背包里没有道具"];
+            done();
+            return;
+        }
+        NSMutableArray<NSDictionary *> *props = [NSMutableArray array];
+        for (id raw in rawProps) {
+            NSDictionary *prop = AFDodoDictionaryOf(raw);
+            if (!prop) continue;
+            NSString *propType = AFDodoStringOf(prop[@"propType"]);
+            if (!propType.length) continue;
+            NSDictionary *config = AFDodoDictionaryOf(prop[@"propConfig"]);
+            NSString *group = AFDodoStringOf(config[@"propGroup"]);
+            NSString *propId = AFDodoStringOf([AFDodoArrayOf(prop[@"propIdList"]) firstObject]);
+            [props addObject:@{ @"propType": propType,
+                                @"group": group.length ? group : @"",
+                                @"propId": propId,
+                                @"name": AFDodoStringOf(config[@"propName"]) }];
+            if (props.count >= 6) break;
+        }
+        if (!props.count) {
+            [self_ log:@"物种道具 ⓘ 背包里没有可用道具"];
+            done();
+            return;
+        }
+        [self_ log:[NSString stringWithFormat:@"物种道具：背包里 %lu 种待用",
+                     (unsigned long)props.count]];
+        [self_ runProps:props index:0 done:done];
+    }];
+}
+
+- (void)runProps:(NSArray<NSDictionary *> *)props index:(NSInteger)index done:(void (^)(void))done {
+    if (index >= props.count) { done(); return; }
+    NSDictionary *prop = props[index];
+    __weak typeof(self) weakSelf = self;
+    void (^next)(void) = ^{
+        typeof(self) self_ = weakSelf;
+        if (!self_) { done(); return; }
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(800 * NSEC_PER_MSEC)),
+                       dispatch_get_main_queue(), ^{
+            [self_ runProps:props index:index + 1 done:done];
+        });
+    };
+
+    if ([prop[@"group"] isEqualToString:@"UNIVERSAL_CARD"]) {
+        [self useUniversalCard:prop then:^(BOOL used) {
+            typeof(self) self_ = weakSelf;
+            if (!self_) { done(); return; }
+            if (!used) {
+                [self_ log:[NSString stringWithFormat:@"物种道具 ⓘ 万能卡没用出去（%@）",
+                            prop[@"name"] ?: @"万能卡"]];
+            }
+            next();
+        }];
+        return;
+    }
+
+    [self consumeProp:prop[@"propId"] propType:prop[@"propType"] animalId:@""
+                 then:^(BOOL ok, NSDictionary *payload) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) { done(); return; }
+        if (ok) {
+            NSDictionary *config = AFDodoDictionaryOf(payload[@"propConfig"]);
+            NSString *name = AFDodoStringOf(config[@"propName"]);
+            if (!name.length) name = prop[@"name"];
+            NSDictionary *useResult = AFDodoDictionaryOf(payload[@"useResult"]);
+            id animal = useResult[@"animal"];
+            [self_ log:[NSString stringWithFormat:@"物种道具 ✔ 使用「%@」%@",
+                        name.length ? name : @"道具", AFDodoAnimalInfo(animal)]];
+        } else {
+            [self_ log:[NSString stringWithFormat:@"物种道具 ⓘ 「%@」没使用成功",
+                        prop[@"name"] ?: prop[@"propType"]]];
+        }
+        next();
+    }];
+}
+
+- (void)consumeProp:(NSString *)propId propType:(NSString *)propType animalId:(NSString *)animalId
+               then:(void (^)(BOOL ok, NSDictionary *payload))then {
+    if (!propType.length) { if (then) then(NO, @{}); return; }
+    NSMutableDictionary *body = [NSMutableDictionary dictionary];
+    body[@"propId"] = propId ?: @"";
+    body[@"propType"] = propType;
+    if (animalId.length) {
+        body[@"extendInfo"] = @{ @"animalId": animalId };
+    }
+    [self send:@"alipay.antdodo.rpc.h5.consumeProp" body:body tag:@"dodo_prop_use" then:then];
+}
+
+/// 万能卡：翻图鉴找「还没集齐」的一本，取其中一只动物，把卡用在它身上。
+- (void)useUniversalCard:(NSDictionary *)prop then:(void (^)(BOOL used))then {
+    NSMutableDictionary *query = [NSMutableDictionary dictionary];
+    query[@"pageSize"] = @9;
+    query[@"pageStart"] = @"0";
+    query[@"v2"] = @"true";
+    __weak typeof(self) weakSelf = self;
+    [self send:@"alipay.antdodo.rpc.h5.queryBookList" body:query tag:@"dodo_card_books"
+           then:^(BOOL ok, NSDictionary *payload) {
+        typeof(self) self_ = weakSelf;
+        if (!self_ || !ok) { if (then) then(NO); return; }
+        NSArray *books = AFDodoArrayOf(payload[@"bookForUserList"]);
+        NSString *bookId = @"";
+        for (id raw in books) {
+            NSDictionary *book = AFDodoDictionaryOf(raw);
+            if (!book) continue;
+            NSString *collected = AFDodoStringOf(book[@"bookCollectedStatus"]);
+            if ([collected isEqualToString:@"COMPLETED"]) continue;
+            NSDictionary *result = AFDodoDictionaryOf(book[@"animalBookResult"]);
+            bookId = AFDodoStringOf(result[@"bookId"]);
+            if (bookId.length) break;
+        }
+        if (!bookId.length) {
+            [self_ log:@"物种道具 ⓘ 图鉴都已集齐，万能卡暂时没用处"];
+            if (then) then(NO);
+            return;
+        }
+        [self_ send:@"alipay.antdodo.rpc.h5.queryBookInfo" body:@{ @"bookId": bookId }
+               tag:@"dodo_card_info"
+              then:^(BOOL ok2, NSDictionary *info) {
+            typeof(self) s = weakSelf;
+            if (!s || !ok2) { if (then) then(NO); return; }
+            NSArray *animals = AFDodoArrayOf(info[@"animalForUserList"]);
+            NSString *animalId = @"";
+            for (id raw in animals) {
+                NSDictionary *entry = AFDodoDictionaryOf(raw);
+                if (!entry) continue;
+                NSDictionary *detail = AFDodoDictionaryOf(entry[@"collectDetail"]);
+                BOOL hasCollected = AFDodoBoolOf(detail[@"hasCollected"]);
+                NSDictionary *animal = AFDodoDictionaryOf(entry[@"animal"]);
+                NSString *aid = AFDodoStringOf(animal[@"animalId"]);
+                if (!aid.length) continue;
+                // 优先补「还没收集过」的那只。
+                if (!hasCollected) { animalId = aid; break; }
+                if (!animalId.length) animalId = aid;
+            }
+            if (!animalId.length) {
+                [s log:@"物种道具 ⓘ 这本图鉴没有可补的动物"];
+                if (then) then(NO);
+                return;
+            }
+            [s consumeProp:prop[@"propId"] propType:prop[@"propType"] animalId:animalId
+                      then:^(BOOL ok3, __unused NSDictionary *usedPayload) {
+                if (ok3) {
+                    [s log:[NSString stringWithFormat:@"物种道具 ✔ 万能卡补图鉴 %@", bookId]];
+                }
+                if (then) then(ok3);
+            }];
+        }];
+    }];
+}
+
+#pragma mark Flow · 5 帮好友抽卡
+
+- (void)flowHelp:(void (^)(void))done {
+    __weak typeof(self) weakSelf = self;
+    [self send:@"alipay.antdodo.rpc.h5.queryFriend" body:@{ @"sceneCode": @"EXCHANGE" }
+           tag:@"dodo_friend_list"
+          then:^(BOOL ok, NSDictionary *payload) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) return;
+        if (!ok) { done(); return; }
+
+        NSInteger left = 0;
+        NSDictionary *extend = AFDodoDictionaryOf(payload[@"extend"]);
+        for (id raw in AFDodoArrayOf(extend[@"limit"]) ?: @[]) {
+            NSDictionary *limit = AFDodoDictionaryOf(raw);
+            if (!limit) continue;
+            if (![AFDodoStringOf(limit[@"actionCode"]) isEqualToString:@"COLLECT_TO_FRIEND"]) continue;
+            left = AFDodoIntOf(limit[@"leftLimit"], 0);
+            long long startTime = [limit[@"startTime"] longLongValue];
+            if (startTime > (long long)([[NSDate date] timeIntervalSince1970] * 1000)) {
+                [self_ log:@"物种帮抽 ⓘ 今天的帮抽还没开始"];
+                done();
+                return;
+            }
+            break;
+        }
+        if (left <= 0) {
+            [self_ log:@"物种帮抽 ⓘ 今日帮抽次数已用完"];
+            done();
+            return;
+        }
+
+        NSMutableArray<NSDictionary *> *queue = [NSMutableArray array];
+        for (id raw in AFDodoArrayOf(payload[@"friends"]) ?: @[]) {
+            NSDictionary *friend = AFDodoDictionaryOf(raw);
+            if (!friend) continue;
+            if (AFDodoBoolOf(friend[@"dailyCollect"])) continue;
+            NSString *uid = AFDodoStringOf(friend[@"userId"]);
+            if (!uid.length) continue;
+            [queue addObject:@{ @"uid": uid,
+                                @"name": AFDodoStringOf(friend[@"userName"]) }];
+            if (queue.count >= MIN(left, 3)) break;
+        }
+        if (!queue.count) {
+            [self_ log:@"物种帮抽 ⓘ 今天没有可帮的好友"];
+            done();
+            return;
+        }
+        [self_ log:[NSString stringWithFormat:@"物种帮抽：可帮 %lu 位好友（剩余 %ld 次）",
+                     (unsigned long)queue.count, (long)left]];
+        [self_ helpFriendRound:0 left:MIN(left, (NSInteger)queue.count) queue:queue done:done];
+    }];
+}
+
+- (void)helpFriendRound:(NSInteger)round left:(NSInteger)left
+                  queue:(NSArray<NSDictionary *> *)queue done:(void (^)(void))done {
+    if (round >= left || round >= (NSInteger)queue.count) { done(); return; }
+    NSDictionary *friend = queue[(NSUInteger)round];
+    NSString *uid = friend[@"uid"];
+    NSMutableDictionary *body = [NSMutableDictionary dictionary];
+    body[@"targetUserId"] = @([uid longLongValue]);
+    __weak typeof(self) weakSelf = self;
+    [self send:@"alipay.antdodo.rpc.h5.collect" body:body tag:@"dodo_help_collect"
+           then:^(BOOL ok, NSDictionary *payload) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) { done(); return; }
+        if (ok) {
+            NSDictionary *animal = AFDodoDictionaryOf(payload[@"animal"]);
+            [self_ log:[NSString stringWithFormat:@"物种帮抽 ✔ %@ %@",
+                        friend[@"name"] ?: @"好友", AFDodoAnimalInfo(animal)]];
+        } else {
+            [self_ log:[NSString stringWithFormat:@"物种帮抽 ⓘ %@ 今天已经帮过了",
+                        friend[@"name"] ?: @"好友"]];
+        }
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(600 * NSEC_PER_MSEC)),
+                       dispatch_get_main_queue(), ^{
+            [self_ helpFriendRound:round + 1 left:left queue:queue done:done];
+        });
     }];
 }
 
