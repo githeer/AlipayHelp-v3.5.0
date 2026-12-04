@@ -77,4 +77,21 @@ for mod in sorted(third_party):
 if third_party:
     print(f"[CI] third-party deps installed: {sorted(third_party)}")
 
+
+# Artifact / release names must follow the Makefile VERSION, otherwise a version
+# bump silently keeps publishing an old-named zip (the 3.5.9 build produced a
+# `alipayHelp-3.5.8` artifact because the workflow was not bumped).
+vm = re.search(r"VERSION\s*:=\s*(\S+)", mk)
+if not vm:
+    print("[CI] FAILED Makefile has no VERSION")
+    sys.exit(1)
+version = vm.group(1)
+if ("name: alipayHelp-" + version) not in wf:
+    print(f"[CI] FAILED workflow upload artifact name must follow VERSION {version}")
+    sys.exit(1)
+if ("v" + version + "-test") not in wf:
+    print(f"[CI] FAILED workflow release tag must follow VERSION {version}")
+    sys.exit(1)
+print(f"[CI] artifact/tag names follow VERSION {version}")
+
 print("[CI] ok")

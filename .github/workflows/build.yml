@@ -74,7 +74,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alipayHelp-3.5.8
+          name: alipayHelp-3.5.9
           path: AlipayHelp/rebuild/build/*.dylib
           if-no-files-found: error
 
@@ -82,8 +82,8 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.5.8-test-${{ github.run_number }}
-          name: alipayHelp 3.5.8 test build ${{ github.run_number }}
+          tag_name: v3.5.9-test-${{ github.run_number }}
+          name: alipayHelp 3.5.9 test build ${{ github.run_number }}
           prerelease: true
           body: |
             Automated test build from commit ${{ github.sha }}.
@@ -91,5 +91,5 @@ jobs:
             - 定位优先 + 低幅白噪声 + 30 秒心跳
             - 移除 ImmortalizerJailed，仅注入本 dylib
           files: |
-            AlipayHelp/rebuild/build/alipayHelp-3.5.8.dylib
-            AlipayHelp/rebuild/build/alipayHelp-3.5.8-iOS14.dylib
+            AlipayHelp/rebuild/build/alipayHelp-3.5.9.dylib
+            AlipayHelp/rebuild/build/alipayHelp-3.5.9-iOS14.dylib
