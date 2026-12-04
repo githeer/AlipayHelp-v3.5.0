@@ -4354,7 +4354,17 @@ static NSInteger extractTaskBrowseSeconds(NSDictionary *baseInfo, NSDictionary *
             }
             if (!alreadyFailed) {
                 NSString *displayTitle = (gCurrentExecutingTaskTitle.length && ![gCurrentExecutingTaskTitle containsString:@"#"]) ? [NSString stringWithFormat:@"“%@”", gCurrentExecutingTaskTitle] : @"当前任务";
-                [self recordStage:[NSString stringWithFormat:@"%@：%@需手动交互完成，已自动跳过", moduleTag, displayTitle]];
+                // 服务端的拒绝原因要带出来，否则日志只有一句「已跳过」，看不出是外站任务还是协议不支持。
+                NSString *rejectReason = resDesc.length ? resDesc : ([resCode isEqualToString:@"400000040"] ? @"服务端不支持该 rpc 调用" : @"任务全局配置不存在");
+                NSString *codeText = resCode.length ? [NSString stringWithFormat:@"%@ ", resCode] : @"";
+                NSString *lowerKey = resolvedKey.lowercaseString ?: @"";
+                BOOL needsExternalApp = [lowerKey containsString:@"taobao"] || [lowerKey containsString:@"diantao"] || [lowerKey containsString:@"gyg"] ||
+                                        [lowerKey containsString:@"kuaishou"] || [lowerKey containsString:@"xianyu"];
+                if (needsExternalApp) {
+                    [self recordStage:[NSString stringWithFormat:@"%@：%@要在对应 App 里手动完成（%@%@），今日不再重试", moduleTag, displayTitle, codeText, rejectReason]];
+                } else {
+                    [self recordStage:[NSString stringWithFormat:@"%@：%@需手动交互完成（%@%@），已自动跳过", moduleTag, displayTitle, codeText, rejectReason]];
+                }
             }
         }
         

@@ -7,7 +7,7 @@
 
 - 当前 `3.5.8` 的主要内容：把「收取自己能量」「自动能量雨」两个开关从日志页移进功能设置（位于好友浇水与自动复活之间）、日志页「今日/累计」统计字号 18→13、后台保活与「后台循环 + 自动收取」双绑定（任一开关关闭立即释放定位/音频/后台任务）。3.5.8 起保活优先使用 `location` 后台模式（iOS 17 配合 `CLBackgroundActivitySession`），定位不可用时回退低幅白噪声，并增加 30 秒心跳日志用于判断进程是否被挂起。
 
-## 3.6.0 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
+## 3.6.1 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
 
 ### 3.5.16：抽抽乐「停留类」机会任务
 
@@ -77,6 +77,7 @@ GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070
   ⑦3.5.13：日志面板新增「调试」tab——`保活 / 网关调试 / 后台场景 / 后台总控 / 后台循环 / 任务页` 开头的行不再混在业务记录里，分类器 `afLogCategoryForLine()` 现在返回 `forest/farm/manor/debug` 四类。
   ⑧3.5.14：`flowCompetition` 先查 `com.alipay.antfarm.queryCompetitionEntranceInfo`，`animationInfo.competitionProjectInfo.projectId` 为空即判定账号侧没有开放的捐蛋赛季，跳过 `enterDonationCompetitionRank/listCompetitionTask`（原来每轮盲发两条，服务端只回「功能未开启」）。
   ⑨3.6.0：物种模块补「道具」与「好友」两组——万能卡按图鉴缺口使用、其余道具逐个 `consumeProp`；帮抽先看 `COLLECT_TO_FRIEND` 今日剩余次数，再挑还没被帮过的好友。两项默认关闭，避免一上手就消耗背包。
+  ⑩3.6.1：模块绑定的 bridge 没有页面 URL 时沿用上一次的地址（网关日志不再出现 `url=(nil)`）；「领奖励」被服务端拒绝时把 code 与原因写进日志，外站任务（淘宝/快手/闲鱼）直接说明「要在对应 App 里手动完成」，不再只留一句「已跳过」。
 
 
 ## 版本号规则

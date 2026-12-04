@@ -1,6 +1,6 @@
 //
 //  AFDodoModule.m
-//  alipayHelp 3.6.0 — 神奇物种（antdodo）模块
+//  alipayHelp 3.6.1 — 神奇物种（antdodo）模块
 //
 //  每条 flow 的 operation / 请求体 / 判定字段，按 Sesame-M 的
 //  model/task/antDodo/AntDodoRpcCall.java 与 AntDodo.java 的实际调用抄录；
@@ -219,7 +219,16 @@ static NSString *AFDodoAnimalInfo(id animal) {
     if (!bridge) return;
     if (bridge != self.bridge) [[AFRpcGateway shared] cancelPendingWithTagPrefix:@"dodo_"];
     self.bridge = bridge;
-    self.bridgeURL = url.length ? url : nil;
+    // 回包分支拿不到页面 URL 时，沿用上一次绑定到的地址，避免网关日志出现 url=(nil)。
+    NSString *resolvedURL = url.length ? url : self.bridgeURL;
+    if (!resolvedURL.length) {
+        AntForestManager *manager = [AntForestManager sharedInstance];
+        if ([manager respondsToSelector:@selector(effectiveUrlForBridge:)]) {
+            NSString *effective = [manager effectiveUrlForBridge:bridge];
+            if (effective.length) resolvedURL = effective;
+        }
+    }
+    self.bridgeURL = resolvedURL.length ? resolvedURL : nil;
     self.bridgeUsable = YES;
 }
 
