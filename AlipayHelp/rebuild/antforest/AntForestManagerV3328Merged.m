@@ -6377,6 +6377,9 @@ static NSInteger extractTaskBrowseSeconds(NSDictionary *baseInfo, NSDictionary *
 }
 
 - (void)handleManorResponse:(NSDictionary *)dict {
+    // 模块网关的回包匹配：transform 里已经喂过一次，这里再喂一次是幂等兜底，
+    // 避免某些回包走到 handleManorResponse 却没经过 dispatchResponse 的情况。
+    [[AFRpcGateway shared] dispatchResponse:dict];
     if (!self.enableAutoManor) return;
     if (![dict isKindOfClass:NSDictionary.class]) return;
     

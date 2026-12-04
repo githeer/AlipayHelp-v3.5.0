@@ -34,6 +34,9 @@ static NSString *AFGWRandom15(void) {
 @property (nonatomic, strong) NSMutableDictionary<NSString *, NSMutableDictionary *> *pending;
 // 未命中回包只记前 12 条，避免页面一刷新就刷屏。
 @property (nonatomic, assign) NSInteger orphanLogged;
+// 发送/回包形状诊断各记前 8 条。
+@property (nonatomic, assign) NSInteger traceSendLogged;
+@property (nonatomic, assign) NSInteger traceRecvLogged;
 // 先声明再使用：dispatchResponse: 里同步判定，晚于本方法定义会退化成未知 selector（ARC 下 id→BOOL 直接报错）。
 - (BOOL)afgw_successOf:(NSDictionary *)payload;
 - (NSString *)afgw_errorTextOf:(NSDictionary *)payload;
@@ -131,6 +134,17 @@ static NSString *AFGWRandom15(void) {
         self.pending[cbId] = entry;
     }
 
+    // 诊断：真机上「包到底发出去没有、发给谁」只能靠这几行。只记前 8 条，正常跑一次不会刷屏。
+    if (self.traceSendLogged < 8) {
+        self.traceSendLogged += 1;
+        NSString *urlHost = url.length ? url : @"(nil)";
+        NSString *cls = NSStringFromClass([bridge class]);
+        BOOL flushable = [bridge respondsToSelector:@selector(_doFlushMessageQueue:url:)];
+        [[AntForestManager sharedInstance] addLog:[NSString stringWithFormat:
+            @"网关调试 · 发送 %@ → bridge=%@ flush=%d url=%@ cid=%@",
+            operation, cls, (int)flushable, urlHost, cbId]];
+    }
+
     [[AntForestManager sharedInstance] safeFlushBridge:bridge message:message url:url];
 
     NSTimeInterval timeout = self.timeout > 0 ? self.timeout : 20.0;
@@ -153,6 +167,14 @@ static NSString *AFGWRandom15(void) {
 
 - (void)dispatchResponse:(id)response {
     NSDictionary *dict = [self afgw_responseDictFrom:response];
+    // 诊断：有在飞请求时，把进来的回包形状记前 8 条（含没有 id 字段的），否则 timeout 无从判断。
+    if (dict && self.pending.count > 0 && self.traceRecvLogged < 8) {
+        self.traceRecvLogged += 1;
+        NSArray *keys = [dict.allKeys sortedArrayUsingSelector:@selector(compare:)];
+        [[AntForestManager sharedInstance] addLog:[NSString stringWithFormat:
+            @"网关调试 · 回包 keys=[%@] pend=%lu",
+            [keys componentsJoinedByString:@","], (unsigned long)self.pending.count]];
+    }
     if (!dict) return;
     id respId = dict[@"responseId"] ?: dict[@"callbackId"];
     if (respId == nil) return;
