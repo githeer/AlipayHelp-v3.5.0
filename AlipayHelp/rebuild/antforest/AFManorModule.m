@@ -539,6 +539,11 @@ static NSString *AFManorMD5(NSString *input) {
             // 收麦子的门槛：subFarmVO 里有 giftRecord（AntFarm.java:788）。
             self_.hasGiftRecord = (subFarm[@"giftRecord"] != nil);
             self_.bridgeUsable = YES;
+            [self_ log:[NSString stringWithFormat:@"庄园同步 ✔ 饲料 %ld/%ld · 爱心值 %ld%@",
+                         (long)manager.lastManorFoodStock,
+                         (long)manager.lastManorFoodStockLimit,
+                         (long)self_.benevolenceScore,
+                         self_.hasGiftRecord ? @" · 有麦子可收" : @""]];
         } else {
             self_.bridgeUsable = NO;
             [self_ log:@"庄园首页没有回包（当前页面可能不是庄园首页，例如星星球），本轮跳过其余环节"];

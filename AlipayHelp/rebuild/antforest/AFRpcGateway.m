@@ -47,6 +47,7 @@ static NSString *AFGWRandom15(void) {
 - (NSDictionary *)afgw_responseDictFrom:(id)response;
 - (void)afgw_noteOrphanResponse:(NSString *)key;
 - (void)afgw_finishEntry:(NSDictionary *)entry response:(NSDictionary *)dict;
+- (BOOL)afgw_isBenignDuplicate:(NSString *)text;
 @end
 
 @implementation AFRpcGateway
@@ -282,6 +283,11 @@ static NSString *AFGWRandom15(void) {
 - (void)afgw_finishEntry:(NSDictionary *)entry response:(NSDictionary *)dict {
     NSDictionary *payload = [AFRpcGateway payloadOf:dict];
     BOOL ok = [self afgw_successOf:payload];
+    // 「重复签到/已领取」这类不是失败：动作幂等，服务端只是告诉我们今天已经做过。
+    NSString *benign = ok ? nil : [self afgw_errorTextOf:payload];
+    if (!ok && [self afgw_isBenignDuplicate:benign]) {
+        ok = YES;
+    }
     // 有回包就说明这个 bridge 是活的，清掉无回包计数。
     self.muteStreak = 0;
     self.muteBridge = nil;
@@ -293,6 +299,15 @@ static NSString *AFGWRandom15(void) {
             block(ok, payload, reason);
         });
     }
+}
+
+/// 幂等动作的「已经做过」不算错误（真机 sign 会回 memo=重复签到）。
+- (BOOL)afgw_isBenignDuplicate:(NSString *)text {
+    if (!text.length) return NO;
+    for (NSString *word in @[@"重复", @"已签到", @"已领取", @"已经领取", @"今日已", @"已参与", @"已结束"]) {
+        if ([text rangeOfString:word].location != NSNotFound) return YES;
+    }
+    return NO;
 }
 
 - (NSDictionary *)afgw_responseDictFrom:(id)response {

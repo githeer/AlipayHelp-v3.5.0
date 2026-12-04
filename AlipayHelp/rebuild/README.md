@@ -7,7 +7,7 @@
 
 - 当前 `3.5.8` 的主要内容：把「收取自己能量」「自动能量雨」两个开关从日志页移进功能设置（位于好友浇水与自动复活之间）、日志页「今日/累计」统计字号 18→13、后台保活与「后台循环 + 自动收取」双绑定（任一开关关闭立即释放定位/音频/后台任务）。3.5.8 起保活优先使用 `location` 后台模式（iOS 17 配合 `CLBackgroundActivitySession`），定位不可用时回退低幅白噪声，并增加 30 秒心跳日志用于判断进程是否被挂起。
 
-## 3.5.9 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
+## 3.5.10 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
 
 按 `references/SESAME-M-ASSESSMENT.md` 的结论开始逐模块移植，已接入庄园与物种两个模块。这一版**没有逐行翻译**
 GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070202.46"`）、`AntFarm.java`、
@@ -15,10 +15,12 @@ GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070
 每条 flow 的出处都写在实现文件的注释里。
 
 - `antforest/AFRpcGateway.h/.m`：通用 H5 RPC 收发网关。Sesame-M 的 `ApplicationHook.requestString` 是同步调用，
-  iOS 的 bridge 只有异步 flush，所以这里用 `callbackId` 把「请求 → 回包」配成一次异步事务：
-  发包登记 `rpc_af_gw_<tag>_<随机>`，回包在 `transformResponseData` / `handleFarmResponse:` 里按
-  `responseId ?: callbackId` 找回完成回调，另有 20s 超时兜底。换页时按 tag 前缀取消（庄园 `manor_`、
-  物种 `dodo_`），一个模块换页不会误杀另一个模块在飞的请求。
+  iOS 的 bridge 只有异步 flush，所以这里把「请求 → 回包」配成一次异步事务：发包登记 `rpc_<毫秒>.<随机>`
+  （与宿主自己发的报文同形），回包在 `transformResponseData` / `handleFarmResponse:` 里交回。
+  真机上庄园的回包**不带 `responseId`/`callbackId`**（实测形状是 `[ariverRpcTraceId,header,resData]`），
+  因此没有 id 时按「在飞请求的先后顺序」认领最早一条（各 flow 顺序发包），另有 20s 超时、`bridge-mute` 熔断
+  （同一 bridge 连续 3 次无回包就跳过本轮剩余请求）、以及「重复签到/已领取」这类幂等回执的良性判定。
+  换页时按 tag 前缀取消（庄园 `manor_`、物种 `dodo_`），一个模块换页不会误杀另一个模块在飞的请求。
 - `antforest/AFManorModule.h/.m`：庄园模块，10 条纯 RPC flow —— 同步庄园状态（`enterFarm`）、签到、收爱心鸡蛋
   （`harvestProduce`，爱心值 ≥1 才发）、收麦子（`acceptGift`，礼包有 `giftRecord` 且饲料槽剩 ≥10 才发）、
   工具任务领奖（`listToolTaskDetails` → `receiveToolTaskReward`）、装扮抽抽乐（`queryDrawMachineActivity` +
@@ -44,8 +46,11 @@ GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070
   `[[AFRpcGateway shared] dispatchResponse:]`；`isManorURL` / `[AFDodoModule isDodoURL:]` 命中时把该页 bridge
   交给对应模块（不看主开关，这样抽屉柜的「立即执行」在主开关关着时也能跑）；`checkAndRunManorAutomations`
   末尾加第 6 步启动庄园模块。原有 1–5 步是页面元素点击式的，与模块的纯 RPC flow 互补。
-- 本机无 clang / iOS SDK，新代码只做了结构性校验：`python tools/run_ci_gates.py` 20/20 全绿（含 braces、
-  imports、link-symbols、method-selectors、settings-layout、mirror-v4），**真机编译仍需 macOS/CI 跑 `make`**。
+- 本机无 clang / iOS SDK，新代码只做了结构性校验：`python tools/run_ci_gates.py` 21/21 全绿（含 braces、
+  encoding、imports、link-symbols、method-selectors、settings-layout、mirror-v4），**真机编译由 macOS CI 跑 `make`**。
+- 3.5.10 真机修正（对应 alipayHelp 3.5.9 起的日志）：①回包无 id → 顺序认领；②`bridge-mute` 熔断与
+  「sync 探针失败即跳过整轮」（星星球等子页的 bridge 不服务庄园主接口）；③`重复签到` 之类幂等回执不再记 ✖；
+  ④`enterFarm` 成功时补一行「庄园同步 ✔ 饲料 x/y · 爱心值 n」确认字段解析链路。
 
 
 ## 版本号规则
