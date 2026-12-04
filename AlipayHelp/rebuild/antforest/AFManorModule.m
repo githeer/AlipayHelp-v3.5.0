@@ -95,6 +95,69 @@ static BOOL AFManorSkippableText(NSString *text) {
 // （AntFarmRpcCall.getUuid()/getMD5()）。取错位置服务端校验 md5 会直接判改分无效。
 // Java 是 UUID.toString().split("-") 的 5 段各取后一半：8/4/4/4/12 → 4/2/2/2/6，共 16 字符。
 /// finishTask 的 outBizNo 需要 8 位随机十六进制（AntFarmRpcCall.finishTask）。
+/// 抽抽乐「去 XX 逛一逛 15s」这类浏览任务：森林寻宝那边（silentlyPrefetchTaskUrl）的做法是
+/// 先把任务 jumpUrl 在离屏 WebView 里真加载一次（服务端按页面访问记时），再按标题里的秒数等够
+/// 才申报。这里搬同一套，仅当任务项真的带 url 字段时才用。
+static WKWebView *sAFManorSilentWebView = nil;
+
+static void AFManorSilentPrefetch(NSString *jumpUrl) {
+    if (!jumpUrl.length) return;
+    NSString *cleanUrl = jumpUrl;
+    if ([jumpUrl containsString:@"url="]) {
+        NSRange r = [jumpUrl rangeOfString:@"url="];
+        NSString *sub = [jumpUrl substringFromIndex:r.location + 4];
+        NSRange amp = [sub rangeOfString:@"&"];
+        NSString *candidate = (amp.location != NSNotFound) ? [sub substringToIndex:amp.location] : sub;
+        NSString *dec = [candidate stringByRemovingPercentEncoding] ?: candidate;
+        if ([dec hasPrefix:@"http://"] || [dec hasPrefix:@"https://"]) cleanUrl = dec;
+        else cleanUrl = [sub stringByRemovingPercentEncoding] ?: sub;
+    }
+    if (!([cleanUrl hasPrefix:@"http://"] || [cleanUrl hasPrefix:@"https://"])) return;
+
+    NSURL *reqUrl = [NSURL URLWithString:cleanUrl];
+    if (!reqUrl) return;
+    NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:reqUrl
+                                                      cachePolicy:NSURLRequestReloadIgnoringLocalCacheData
+                                                  timeoutInterval:8.0];
+    NSString *ua = @"Mozilla/5.0 (iPhone; CPU iPhone OS 16_2 like Mac OS X) AppleWebKit/605.1.15 "
+                   @"(KHTML, like Gecko) Mobile/15E148 Nebula AlipayDefined(nt:WIFI) "
+                   @"AliApp(AP/12.12.16.6000) AlipayClient/12.12.16.6000 Language/zh-Hans";
+    [req setValue:ua forHTTPHeaderField:@"User-Agent"];
+    [[[NSURLSession sharedSession] dataTaskWithRequest:req
+                                   completionHandler:^(__unused NSData *d, __unused NSURLResponse *res, __unused NSError *err) {}] resume];
+
+    dispatch_async(dispatch_get_main_queue(), ^{
+        @try {
+            if (!sAFManorSilentWebView) {
+                WKWebViewConfiguration *config = [[WKWebViewConfiguration alloc] init];
+                config.applicationNameForUserAgent = @"Nebula AliApp(AP/12.12.16.6000) AlipayClient/12.12.16.6000";
+                sAFManorSilentWebView = [[WKWebView alloc] initWithFrame:CGRectMake(0, 0, 1, 1) configuration:config];
+                sAFManorSilentWebView.customUserAgent = ua;
+                sAFManorSilentWebView.alpha = 0.01;
+                sAFManorSilentWebView.hidden = YES;
+            }
+            [sAFManorSilentWebView loadRequest:req];
+        } @catch (NSException *e) {}
+    });
+}
+
+/// 从标题里读停留秒数：「逛一逛 15s」「浏览30s」→ 15/30；没有就返回 0。
+static NSInteger AFManorSecondsInTitle(NSString *title) {
+    if (!title.length) return 0;
+    static NSRegularExpression *re = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        re = [NSRegularExpression regularExpressionWithPattern:@"(\\d{1,3})\\s*(s|S|秒)"
+                                                      options:0
+                                                        error:NULL];
+    });
+    NSTextCheckingResult *m = [re firstMatchInString:title options:0 range:NSMakeRange(0, title.length)];
+    if (!m) return 0;
+    NSString *num = [title substringWithRange:[m rangeAtIndex:1]];
+    NSInteger sec = num.integerValue;
+    return (sec > 0 && sec <= 120) ? sec : 0;
+}
+
 static NSString *AFManorRandomHex8(void) {
     static const char *pool = "0123456789abcdef";
     char buf[9];
@@ -895,45 +958,66 @@ static NSString *AFManorMD5(NSString *input) {
     }
 
     // TODO：finishTask 的 taskType 字段上游传的就是 taskId（AntFarmRpcCall.finishTask(taskId, taskSceneCode)）。
-    NSMutableDictionary *fin = [NSMutableDictionary dictionary];
-    fin[@"outBizNo"] = [NSString stringWithFormat:@"%@_%lld_%@",
-                        taskId,
-                        (long long)([[NSDate date] timeIntervalSince1970] * 1000),
-                        AFManorRandomHex8()];
-    fin[@"requestType"] = @"RPC";
-    fin[@"sceneCode"] = taskSceneCode;
-    fin[@"source"] = @"ADBASICLIB";
-    fin[@"taskType"] = taskId;
-
-    [self send:@"com.alipay.antiep.finishTask" body:fin tag:@"manor_draw_task_fin"
-          then:^(BOOL ok, NSDictionary *p) {
+    void (^declare)(void) = ^{
         typeof(self) self_ = weakSelf;
         if (!self_) { done(); return; }
-        if (ok) {
-            [self_ log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
-            [self_ claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
-            return;
-        }
-        if (!bizKey.length) {
-            [self_ log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
-            next();
-            return;
-        }
-        NSMutableDictionary *fb = AFManorBody(@"H5", nil);
-        fb[@"bizKey"] = bizKey;
-        [self_ send:@"com.alipay.antfarm.doFarmTask" body:fb tag:@"manor_draw_task_biz"
-              then:^(BOOL ok2, NSDictionary *p2) {
-            typeof(self) s2 = weakSelf;
-            if (!s2) { done(); return; }
-            if (ok2) {
-                [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
-                [s2 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
-            } else {
-                [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
-                next();
+        NSMutableDictionary *fin = [NSMutableDictionary dictionary];
+        fin[@"outBizNo"] = [NSString stringWithFormat:@"%@_%lld_%@",
+                            taskId,
+                            (long long)([[NSDate date] timeIntervalSince1970] * 1000),
+                            AFManorRandomHex8()];
+        fin[@"requestType"] = @"RPC";
+        fin[@"sceneCode"] = taskSceneCode;
+        fin[@"source"] = @"ADBASICLIB";
+        fin[@"taskType"] = taskId;
+
+        [self_ send:@"com.alipay.antiep.finishTask" body:fin tag:@"manor_draw_task_fin"
+              then:^(BOOL ok, NSDictionary *p) {
+            typeof(self) s1 = weakSelf;
+            if (!s1) { done(); return; }
+            if (ok) {
+                [s1 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
+                [s1 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
+                return;
             }
+            if (!bizKey.length) {
+                [s1 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
+                next();
+                return;
+            }
+            NSMutableDictionary *fb = AFManorBody(@"H5", nil);
+            fb[@"bizKey"] = bizKey;
+            [s1 send:@"com.alipay.antfarm.doFarmTask" body:fb tag:@"manor_draw_task_biz"
+                 then:^(BOOL ok2, NSDictionary *p2) {
+                typeof(self) s2 = weakSelf;
+                if (!s2) { done(); return; }
+                if (ok2) {
+                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
+                    [s2 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
+                } else {
+                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
+                    next();
+                }
+            }];
         }];
-    }];
+    };
+
+    // 浏览/停留类机会任务（例：「去杂货铺逛一逛 15s」）：照森林寻宝 silentlyPrefetchTaskUrl 的做法，
+    // 先把任务跳转链在离屏 WebView 里真加载一次（服务端按页面访问记时），按标题里的秒数等够再申报。
+    NSString *jumpUrl = AFManorStringOf(task[@"jumpUrl"]);
+    if (!jumpUrl.length) jumpUrl = AFManorStringOf(task[@"taskJumpUrl"]);
+    if (!jumpUrl.length) jumpUrl = AFManorStringOf(task[@"taskUrl"]);
+    if (!jumpUrl.length) jumpUrl = AFManorStringOf(task[@"url"]);
+    if (!jumpUrl.length) { declare(); return; }
+
+    NSInteger dwellSec = AFManorSecondsInTitle(title);
+    if (dwellSec <= 0) dwellSec = 8;
+    AFManorSilentPrefetch(jumpUrl);
+    [self log:[NSString stringWithFormat:@"抽抽乐任务 · 停留 %lds「%@」", (long)dwellSec, title]];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((dwellSec + 2) * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{
+        declare();
+    });
 }
 
 - (void)claimDrawTaskAward:(NSString *)taskId
