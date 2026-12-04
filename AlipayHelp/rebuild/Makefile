@@ -13,7 +13,7 @@ RECOVERED_CLASSES := $(wildcard RecoveredV3328/classes/*.m)
 RECOVERED_C := $(wildcard RecoveredV3328/c-functions/*.m)
 # v4.0.12 merge layer (AFV4Modules and later classes), see V4012-MERGE.md
 RECOVERED_V4012 := $(wildcard RecoveredV4012/classes/*.m)
-SOURCES := PortEntryV3328Merged.m antforest/AntForestManagerV3328Merged.m antforest/StepSimulator.m antforest/BackgroundKeepAlive.m antforest/DebugTool/Tool.m antforest/DebugTool/UIView+Toast.m $(RECOVERED_CLASSES) $(RECOVERED_C) $(RECOVERED_V4012)
+SOURCES := PortEntryV3328Merged.m antforest/AntForestManagerV3328Merged.m antforest/StepSimulator.m antforest/BackgroundKeepAlive.m antforest/DebugTool/Tool.m antforest/DebugTool/UIView+Toast.m antforest/AFRpcGateway.m antforest/AFModuleDrawer.m antforest/AFManorModule.m antforest/AFDodoModule.m $(RECOVERED_CLASSES) $(RECOVERED_C) $(RECOVERED_V4012)
 
 # Fail fast with a readable message instead of a wall of undefined-symbol errors.
 ifeq ($(strip $(SDK)),)

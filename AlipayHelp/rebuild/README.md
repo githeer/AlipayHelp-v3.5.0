@@ -7,6 +7,47 @@
 
 - 当前 `3.5.8` 的主要内容：把「收取自己能量」「自动能量雨」两个开关从日志页移进功能设置（位于好友浇水与自动复活之间）、日志页「今日/累计」统计字号 18→13、后台保活与「后台循环 + 自动收取」双绑定（任一开关关闭立即释放定位/音频/后台任务）。3.5.8 起保活优先使用 `location` 后台模式（iOS 17 配合 `CLBackgroundActivitySession`），定位不可用时回退低幅白噪声，并增加 30 秒心跳日志用于判断进程是否被挂起。
 
+## 3.5.9 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
+
+按 `references/SESAME-M-ASSESSMENT.md` 的结论开始逐模块移植，已接入庄园与物种两个模块。这一版**没有逐行翻译**
+GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070202.46"`）、`AntFarm.java`、
+`AntDodoRpcCall.java`（`VERSION = "20241203"`）、`AntDodo.java` 重写 operation、请求体、判定字段与时序；
+每条 flow 的出处都写在实现文件的注释里。
+
+- `antforest/AFRpcGateway.h/.m`：通用 H5 RPC 收发网关。Sesame-M 的 `ApplicationHook.requestString` 是同步调用，
+  iOS 的 bridge 只有异步 flush，所以这里用 `callbackId` 把「请求 → 回包」配成一次异步事务：
+  发包登记 `rpc_af_gw_<tag>_<随机>`，回包在 `transformResponseData` / `handleFarmResponse:` 里按
+  `responseId ?: callbackId` 找回完成回调，另有 20s 超时兜底。换页时按 tag 前缀取消（庄园 `manor_`、
+  物种 `dodo_`），一个模块换页不会误杀另一个模块在飞的请求。
+- `antforest/AFManorModule.h/.m`：庄园模块，10 条纯 RPC flow —— 同步庄园状态（`enterFarm`）、签到、收爱心鸡蛋
+  （`harvestProduce`，爱心值 ≥1 才发）、收麦子（`acceptGift`，礼包有 `giftRecord` 且饲料槽剩 ≥10 才发）、
+  工具任务领奖（`listToolTaskDetails` → `receiveToolTaskReward`）、装扮抽抽乐（`queryDrawMachineActivity` +
+  `drawMachine` ×2）、小鸡乐园宝箱（`queryGameList` → `drawGameCenterAward`）、小鸡厨房（`enterKitchen` →
+  今日食材 / 农场食材 / 厨余 / `cook` / 爱心食材店）、小鸡乐园改分（`initFarmGame` → `recordFarmGame`，
+  星星球/登山赛/飞行赛/揍小鸡，飞行赛单独一套 RPC/FLAYGAME 报文）、爱心鸡结号赛季奖励
+  （`enterDonationCompetitionRank` → `receiveDonationLevelReward`，`listCompetitionTask` → `receiveTaskAwardantfarm`）。
+  每条 flow 都有「回包与超时谁先到谁推进」的 once 守卫，任何一条失败都不中断后面的步骤；自动轮次自带 10 分钟冷却
+  （manager 的 15 秒体检会把签到、收蛋这类一天一次的动作反复发）。
+- `antforest/AFDodoModule.h/.m`：神奇物种模块，4 条纯 RPC flow —— 每日抽卡（`queryAnimalStatus` 判今日是否已收 →
+  `homePage` 的 `DAILY_COLLECT.leftFreeQuota` → `collect`，单轮最多 5 次）、任务领奖（`taskList` 的
+  `taskGroupInfoList[].taskInfoList[].taskBaseInfo`：`FINISHED` 直接 `receiveTaskAward`，`TODO` 先
+  `finishTask` 成功再领）、图鉴合成勋章（`queryBookList` 翻页找 `medalGenerationStatus == CAN_GENERATE` →
+  `generateBookMedal`）、刮刮卡（`homePage.showSpeciesV2` 为真才刮，只刮 `scratchable && !scratched`）。
+- `antforest/AFModuleDrawer.h/.m`：模块抽屉柜（**可折叠单页手风琴**）。设置页只留一行「模块抽屉柜」，进去是
+  一屏里每个模块一节：点节标题展开/收起，展开后按模块内部小组列开关，最后一行是「立即执行一轮（无视开关）」；
+  节标题下面的状态摘要（已开几项、bridge 是否绑定）随开关改动即时刷新。平铺列表不再增长。
+- 开关（NSUserDefaults 同名键）：庄园 `enableManorSign`、`enableManorHarvest`（默认 YES），
+  `enableManorGift`、`enableManorToolAward`、`enableManorDrawMachine`、`enableManorGameCenter`、
+  `enableManorKitchen`、`enableManorGameScore`、`enableManorCompetition`（默认 NO）；
+  物种 `enableDodoCollect`、`enableDodoTask`（默认 YES），`enableDodoMedal`、`enableDodoScratch`（默认 NO）。
+- 接线：`PortEntry` 的 `transformResponseData` 与 `AntForestManager` 的 `handleFarmResponse:` 各加一处
+  `[[AFRpcGateway shared] dispatchResponse:]`；`isManorURL` / `[AFDodoModule isDodoURL:]` 命中时把该页 bridge
+  交给对应模块（不看主开关，这样抽屉柜的「立即执行」在主开关关着时也能跑）；`checkAndRunManorAutomations`
+  末尾加第 6 步启动庄园模块。原有 1–5 步是页面元素点击式的，与模块的纯 RPC flow 互补。
+- 本机无 clang / iOS SDK，新代码只做了结构性校验：`python tools/run_ci_gates.py` 20/20 全绿（含 braces、
+  imports、link-symbols、method-selectors、settings-layout、mirror-v4），**真机编译仍需 macOS/CI 跑 `make`**。
+
+
 ## 版本号规则
 
 - 每次改动都递增一个版本号（`3.5.1` → `3.5.2` → …），**版本号同时体现在产物文件名里**：

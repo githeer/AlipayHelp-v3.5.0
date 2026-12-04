@@ -13,6 +13,8 @@
 #import "AFP33Support.h"
 #import "AntForestExtModules.h"
 #import "AFV4Modules.h"
+#import "AFRpcGateway.h"
+#import "AFManorModule.h"
 
 // 前置声明：这三个 C 助手在文件后面的 @implementation 体内才定义，但方法体里先用到了。
 // 不声明的话 clang 会报 “call to undeclared function”（在 C99/C11 下 modern clang 直接当错误）。
@@ -6364,6 +6366,14 @@ static NSInteger extractTaskBrowseSeconds(NSDictionary *baseInfo, NSDictionary *
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(4000 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
         [self queryManorFarmTasks];
     });
+    
+    // 6. Sesame-M 庄园模块（签到 / 收爱心鸡蛋 / 收麦子 / 工具领奖 / 抽抽乐 / 小鸡乐园宝箱 /
+    //    小鸡厨房 / 改分 / 爱心鸡结号赛季奖励）。它自己按开关逐条跑，与本函数上面的
+    //    页面点击式流程互补：这里的 1–5 步依赖 WebView 元素，模块那 9 条是纯 RPC。
+    if (self.manorBridge) {
+        [[AFManorModule shared] attachBridge:self.manorBridge url:self.manorH5Url];
+        [[AFManorModule shared] runAutoFlowsIfNeeded];
+    }
 }
 
 - (void)handleManorResponse:(NSDictionary *)dict {
@@ -6621,6 +6631,9 @@ static void extractFarmTasksRecursive(id obj, int depth, NSMutableArray *outTask
     //   x2 = 回包 dict。也就是说 v4 的场景回包是「农场回包处理」送进 AFV4 的，
     //   而不是从 PortEntry 的 transformResponseData: 触发（此前那是暂接点）。
     [[AFV4Modules shared] dispatchResponse:dict];
+    // Sesame-M 移植层：模块用 callbackId 配对等回包，见 AFRpcGateway.h 的说明。
+    // 放在同一处是有意的——这里已经是所有 H5 回包汇进 manager 的位置。
+    [[AFRpcGateway shared] dispatchResponse:dict];
     @try {
         initDailyTaskCache();
         NSDictionary *data = dict;

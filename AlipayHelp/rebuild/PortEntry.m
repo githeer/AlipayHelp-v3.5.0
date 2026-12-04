@@ -8,6 +8,10 @@
 #import "antforest/StepSimulator.h"
 #import "AntForestExtModules.h"
 #import "AFV4Modules.h"
+#import "antforest/AFRpcGateway.h"
+#import "antforest/AFManorModule.h"
+#import "antforest/AFDodoModule.h"
+#import "antforest/AFModuleDrawer.h"
 
 static void simulateNativeTapOnView(UIView *view, CGPoint point); // 能量雨采集器轮询时用合成 UITouch 点击
 
@@ -1688,6 +1692,8 @@ static BOOL v4SwitchOn(NSString *key) {
     UIButton *schedule = [self settingsButtonWithTitle:@"定时收取设置" detail:@"管理每日固定收取时刻" icon:@"calendar" action:@selector(showSchedule)];
     UIButton *step = [self settingsButtonWithTitle:@"步数模拟设置" detail:@"独立配置支付宝可见步数" icon:@"figure.walk" action:@selector(showStepSimulator)];
     UIButton *water = [self settingsButtonWithTitle:@"好友浇水设置" detail:@"选择好友、克数与定时任务" icon:@"drop.fill" action:@selector(showWater)];
+    // 模块抽屉柜：新模块的开关不再往这张平铺列表里加行，全部收进抽屉柜的模块详情页。
+    UIButton *moduleDrawerRow = [self settingsButtonWithTitle:@"模块抽屉柜" detail:@"可折叠的模块抽屉（蚂蚁庄园、神奇物种）" icon:@"square.stack.3d.up.fill" action:@selector(showModuleDrawer)];
     UIButton *selfCollectRow = [self settingsButtonWithTitle:@"收取自己能量" detail:@"优先收取本人森林产生的成熟能量" icon:@"person.fill" action:nil];
     UISwitch *selfCollectSwitch = [[UISwitch alloc] init]; selfCollectSwitch.on = AntForestManager.sharedInstance.enableSelfCollect; selfCollectSwitch.translatesAutoresizingMaskIntoConstraints = NO; [selfCollectSwitch addTarget:self action:@selector(toggleSelfCollect:) forControlEvents:UIControlEventValueChanged]; [selfCollectRow addSubview:selfCollectSwitch];
     UIButton *autoRainRow = [self settingsButtonWithTitle:@"自动能量雨" detail:@"手动进入能量雨后自动点击能量雨滴" icon:@"cloud.rain.fill" action:nil];
@@ -1752,7 +1758,7 @@ static BOOL v4SwitchOn(NSString *key) {
         ]];
         [v4Stack addArrangedSubview:rowButton];
     }
-[contentView addSubview:schedule]; [contentView addSubview:step]; [contentView addSubview:water]; [contentView addSubview:selfCollectRow]; [contentView addSubview:autoRainRow]; [contentView addSubview:revive]; [contentView addSubview:earn]; [contentView addSubview:ocean]; [contentView addSubview:oceanTasks]; [contentView addSubview:reward]; [contentView addSubview:aiFish]; [contentView addSubview:farmTasks]; [contentView addSubview:manorTasks]; [contentView addSubview:patrolNew];
+[contentView addSubview:schedule]; [contentView addSubview:step]; [contentView addSubview:water]; [contentView addSubview:moduleDrawerRow]; [contentView addSubview:selfCollectRow]; [contentView addSubview:autoRainRow]; [contentView addSubview:revive]; [contentView addSubview:earn]; [contentView addSubview:ocean]; [contentView addSubview:oceanTasks]; [contentView addSubview:reward]; [contentView addSubview:aiFish]; [contentView addSubview:farmTasks]; [contentView addSubview:manorTasks]; [contentView addSubview:patrolNew];
     [contentView addSubview:v4Stack];
     [NSLayoutConstraint activateConstraints:@[
         [contentView.topAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.topAnchor],
@@ -1764,7 +1770,8 @@ static BOOL v4SwitchOn(NSString *key) {
         [schedule.topAnchor constraintEqualToAnchor:contentView.topAnchor constant:16], [schedule.leadingAnchor constraintEqualToAnchor:contentView.leadingAnchor constant:16], [schedule.trailingAnchor constraintEqualToAnchor:contentView.trailingAnchor constant:-16], [schedule.heightAnchor constraintEqualToConstant:70],
         [step.topAnchor constraintEqualToAnchor:schedule.bottomAnchor constant:12], [step.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [step.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [step.heightAnchor constraintEqualToConstant:70],
         [water.topAnchor constraintEqualToAnchor:step.bottomAnchor constant:12], [water.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [water.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [water.heightAnchor constraintEqualToConstant:70],
-        [selfCollectRow.topAnchor constraintEqualToAnchor:water.bottomAnchor constant:12], [selfCollectRow.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [selfCollectRow.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [selfCollectRow.heightAnchor constraintEqualToConstant:70],
+        [moduleDrawerRow.topAnchor constraintEqualToAnchor:water.bottomAnchor constant:12], [moduleDrawerRow.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [moduleDrawerRow.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [moduleDrawerRow.heightAnchor constraintEqualToConstant:70],
+        [selfCollectRow.topAnchor constraintEqualToAnchor:moduleDrawerRow.bottomAnchor constant:12], [selfCollectRow.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [selfCollectRow.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [selfCollectRow.heightAnchor constraintEqualToConstant:70],
         [autoRainRow.topAnchor constraintEqualToAnchor:selfCollectRow.bottomAnchor constant:12], [autoRainRow.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [autoRainRow.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [autoRainRow.heightAnchor constraintEqualToConstant:70],
         [revive.topAnchor constraintEqualToAnchor:autoRainRow.bottomAnchor constant:12], [revive.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [revive.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [revive.heightAnchor constraintEqualToConstant:70],
         [earn.topAnchor constraintEqualToAnchor:revive.bottomAnchor constant:12], [earn.leadingAnchor constraintEqualToAnchor:schedule.leadingAnchor], [earn.trailingAnchor constraintEqualToAnchor:schedule.trailingAnchor], [earn.heightAnchor constraintEqualToConstant:70],
@@ -1857,6 +1864,14 @@ static BOOL v4SwitchOn(NSString *key) {
         [weakSelf updateRewardButtonDetail];
     }]];
     [self presentViewController:alert animated:YES completion:nil];
+}
+- (void)showModuleDrawer {
+    // 每个模块在自己的详情页里管自己的开关；这里只负责把已接入的模块登记进抽屉柜。
+    [AFModuleDrawer registerProvider:[AFManorModule shared]];
+    [AFModuleDrawer registerProvider:[AFDodoModule shared]];
+    AFModuleDrawer *drawer = [AFModuleDrawer sharedDrawer];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:drawer];
+    [self presentViewController:nav animated:YES completion:nil];
 }
 - (void)toggleAutoRevive:(UISwitch *)sender { AntForestManager.sharedInstance.enableAutoRevive = sender.on; [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableAutoRevive"]; [AntForestManager.sharedInstance recordStage:[NSString stringWithFormat:@"复活能量 · 功能已%@", sender.on ? @"开启" : @"关闭"]]; }
 - (void)toggleAutoEarn:(UISwitch *)sender { AntForestManager.sharedInstance.enableAutoEarn = sender.on; [NSUserDefaults.standardUserDefaults setBool:sender.on forKey:@"enableAutoEarn"]; [AntForestManager.sharedInstance recordStage:[NSString stringWithFormat:@"打地鼠 · 功能已%@", sender.on ? @"开启" : @"关闭"]]; }
@@ -2908,18 +2923,32 @@ static void portViewDidAppear(id self, SEL _cmd, BOOL animated) {
             });
         }
     }
-    if ([AntForestManager isManorURL:url] && manager.enableAutoManor) {
+    if ([AntForestManager isManorURL:url]) {
         id bridge = rewardBridgeFromController(self) ?: forestBridgeFromController(self);
         if (bridge && [bridge respondsToSelector:@selector(_doFlushMessageQueue:url:)]) {
             if (manager.manorBridge != bridge) {
                 manager.manorBridge = bridge;
                 manager.manorH5Url = url.absoluteString;
-                [manager recordStage:@"蚂蚁庄园：进入庄园，已就绪 Bridge，开始自动体检与任务调度..."];
+                if (manager.enableAutoManor) {
+                    [manager recordStage:@"蚂蚁庄园：进入庄园，已就绪 Bridge，开始自动体检与任务调度..."];
+                }
             }
+            [[AFManorModule shared] attachBridge:bridge url:url.absoluteString];
         }
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(500 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
-            [manager checkAndRunManorAutomations];
-        });
+        if (manager.enableAutoManor) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(500 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
+                [manager checkAndRunManorAutomations];
+            });
+        }
+    }
+    if ([AFDodoModule isDodoURL:url.absoluteString]) {
+        id bridge = rewardBridgeFromController(self) ?: forestBridgeFromController(self);
+        if (bridge && [bridge respondsToSelector:@selector(_doFlushMessageQueue:url:)]) {
+            [[AFDodoModule shared] attachBridge:bridge url:url.absoluteString];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(600 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
+                [[AFDodoModule shared] runAutoFlowsIfNeeded];
+            });
+        }
     }
     // V4 扩展模块调度（v3.3.28 与 v4.0.12 都存在，之前的还原漏掉了这一段）：
     // 证据：___portViewDidAppear(0x31f84) 调用 +[AntForestExtModules moduleIdForURL:]、
@@ -3225,6 +3254,8 @@ static id portTransformResponseData(id self, SEL _cmd, id value) {
     AntForestManager *manager = [AntForestManager sharedInstance];
     NSDictionary *dict = [value isKindOfClass:NSDictionary.class] ? value : nil;
     NSDictionary *resData = [dict[@"resData"] isKindOfClass:NSDictionary.class] ? dict[@"resData"] : nil;
+    // 模块网关：模块发出的请求都带 callbackId，回包先喂给它们（不命中静默忽略），再走原有 H5 逻辑。
+    [[AFRpcGateway shared] dispatchResponse:dict ?: value];
 
     NSURL *ctrlUrl = [controller respondsToSelector:@selector(url)] ? [controller url] : nil;
     if (!ctrlUrl) {
@@ -3323,6 +3354,14 @@ static id portTransformResponseData(id self, SEL _cmd, id value) {
                 });
             }
             [manager handleManorResponse:dict ?: resData];
+        }
+        if (isManor) {
+            // 庄园回包会带到当前页面的 bridge：模块借此一直指向「用户真正打开的那个庄园页」。
+            [[AFManorModule shared] attachBridge:self url:ctrlUrl ? ctrlUrl.absoluteString : manager.manorH5Url];
+        }
+        BOOL isDodoByUrl = ctrlUrl && [AFDodoModule isDodoURL:ctrlUrl.absoluteString];
+        if (isDodoByUrl) {
+            [[AFDodoModule shared] attachBridge:self url:ctrlUrl.absoluteString];
         }
         BOOL isOceanResp = !isForest && self != manager.jsBridge && (isOceanURL(ctrlUrl) || (ctrlUrl && [ctrlUrl.absoluteString containsString:@"2021003115672468"]));
         if (isOceanResp && (resData[@"antOceanTaskVOList"] || [dict[@"antOceanTaskVOList"] isKindOfClass:NSArray.class] || [gLastRpcOperationType containsString:@"antocean"])) {
