@@ -362,7 +362,7 @@ static NSString *AFGWRandom15(void) {
 
 - (NSString *)afgw_errorTextOf:(NSDictionary *)payload {
     if (![payload isKindOfClass:[NSDictionary class]]) return @"bad-response";
-    id msg = payload[@"error"] ?: payload[@"errorMsg"] ?: payload[@"memo"] ?: payload[@"resultMsg"];
+    id msg = payload[@"error"] ?: payload[@"errorMessage"] ?: payload[@"errorMsg"] ?: payload[@"memo"] ?: payload[@"resultMsg"];
     if ([msg isKindOfClass:[NSString class]] && [(NSString *)msg length]) return (NSString *)msg;
     id code = payload[@"resultCode"];
     if (code != nil) {
@@ -370,6 +370,10 @@ static NSString *AFGWRandom15(void) {
                 [code isKindOfClass:[NSString class]] ? (NSString *)code : [code description]];
     }
     return @"failed";
+}
+
++ (NSString *)errorTextOfPayload:(NSDictionary *)payload {
+    return [[AFRpcGateway shared] afgw_errorTextOf:payload];
 }
 
 - (void)cancelPendingWithTagPrefix:(NSString *)prefix {

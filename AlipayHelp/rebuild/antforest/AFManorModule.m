@@ -82,6 +82,15 @@ static NSString *AFManorStringOf(id obj) {
     return [obj description];
 }
 
+/// 服务端「今天没得做」的文案：不是故障，打 ⓘ 而不是 ✖，免得日志里一片红。
+static BOOL AFManorSkippableText(NSString *text) {
+    if (!text.length) return NO;
+    for (NSString *word in @[@"功能未开启", @"次数不足", @"已用完", @"未开启", @"已满", @"无剩余", @"已领完"]) {
+        if ([text rangeOfString:word].location != NSNotFound) return YES;
+    }
+    return NO;
+}
+
 // Sesame-M：uuid = UUID 四段各取后半段拼接（每段 8 hex → 取 4 个），md5 = 该串的小写 MD5
 // （AntFarmRpcCall.getUuid()/getMD5()）。取错位置服务端校验 md5 会直接判改分无效。
 // Java 是 UUID.toString().split("-") 的 5 段各取后一半：8/4/4/4/12 → 4/2/2/2/6，共 16 字符。
@@ -432,8 +441,10 @@ static NSString *AFManorMD5(NSString *input) {
         typeof(self) self_ = weakSelf;
         if (!self_) return;
         if (!ok && error.length && ![error isEqualToString:@"no-bridge"]) {
+            BOOL skippable = AFManorSkippableText(error);
             dispatch_async(dispatch_get_main_queue(), ^{
-                [self_ log:[NSString stringWithFormat:@"%@ ✖ %@（%@）", tag, operation, error]];
+                [self_ log:[NSString stringWithFormat:@"%@ %@ %@（%@）",
+                             tag, skippable ? @"ⓘ" : @"✖", operation, error]];
             });
         }
         if (then) then(ok, payload);
@@ -545,8 +556,18 @@ static NSString *AFManorMD5(NSString *input) {
                          (long)self_.benevolenceScore,
                          self_.hasGiftRecord ? @" · 有麦子可收" : @""]];
         } else {
-            self_.bridgeUsable = NO;
-            [self_ log:@"庄园首页没有回包（当前页面可能不是庄园首页，例如星星球），本轮跳过其余环节"];
+            // 服务端回了包但结果失败（常见：同一秒与 3.5.8 旧链路的 enterFarm 撞车，回包是
+            // [error,errorMessage,success]）。这只说明这次请求没成，不等于 bridge 不可用 ——
+            // 只有真超时/熔断才该跳过整轮，否则一次撞车会把 9 个环节全砍成 4 个。
+            if (p.count > 0) {
+                NSString *why = [AFRpcGateway errorTextOfPayload:p];
+                self_.bridgeUsable = YES;
+                [self_ log:[NSString stringWithFormat:@"庄园首页回包失败（%@），继续执行其余环节",
+                             why.length ? why : @"未知原因"]];
+            } else {
+                self_.bridgeUsable = NO;
+                [self_ log:@"庄园首页没有回包（当前页面可能不是庄园首页，例如星星球），本轮跳过其余环节"];
+            }
         }
         once();
     }];
@@ -764,6 +785,15 @@ static NSString *AFManorMD5(NSString *input) {
         if (ok) {
             BOOL isIP = [scene isEqualToString:@"ipDrawMachine"];
             [self_ log:isIP ? @"庄园 IP 抽奖机 ✔" : @"庄园每日抽奖机 ✔"];
+        } else if (p.count > 0) {
+            // 「抽奖次数不足」是当日额度用完，不是故障：记一条说明，别把剩余次数连发成两条 ✖。
+            NSString *why = [AFRpcGateway errorTextOfPayload:p];
+            if ([why rangeOfString:@"次数不足"].location != NSNotFound ||
+                [why rangeOfString:@"已用完"].location != NSNotFound) {
+                [self_ log:[NSString stringWithFormat:@"庄园抽奖机：%@", why]];
+                done();
+                return;
+            }
         }
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1500 * NSEC_PER_MSEC)),
                        dispatch_get_main_queue(), ^{

@@ -58,6 +58,9 @@ typedef void (^AFRpcCompletion)(BOOL ok, NSDictionary *payload, NSString *error)
 /// 解包：优先 resData，其次 data，最后原字典。
 + (NSDictionary *)payloadOf:(NSDictionary *)response;
 
+/// 回包里的失败文案（error/errorMessage/errorMsg/memo/resultMsg），模块用来区分「可跳过」与真失败。
++ (NSString *)errorTextOfPayload:(NSDictionary *)payload;
+
 /// 只取消某个模块的挂起请求（按 tag 前缀，例如 @"manor_"），避免换页时误杀别的模块在飞的请求。
 - (void)cancelPendingWithTagPrefix:(NSString *)prefix;
 

@@ -7,7 +7,7 @@
 
 - 当前 `3.5.8` 的主要内容：把「收取自己能量」「自动能量雨」两个开关从日志页移进功能设置（位于好友浇水与自动复活之间）、日志页「今日/累计」统计字号 18→13、后台保活与「后台循环 + 自动收取」双绑定（任一开关关闭立即释放定位/音频/后台任务）。3.5.8 起保活优先使用 `location` 后台模式（iOS 17 配合 `CLBackgroundActivitySession`），定位不可用时回退低幅白噪声，并增加 30 秒心跳日志用于判断进程是否被挂起。
 
-## 3.5.11 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
+## 3.5.12 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
 
 按 `references/SESAME-M-ASSESSMENT.md` 的结论开始逐模块移植，已接入庄园与物种两个模块。这一版**没有逐行翻译**
 GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070202.46"`）、`AntFarm.java`、
@@ -50,7 +50,9 @@ GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070
   encoding、imports、link-symbols、method-selectors、settings-layout、mirror-v4），**真机编译由 macOS CI 跑 `make`**。
 - 3.5.10 真机修正（对应 alipayHelp 3.5.9 起的日志）：①回包无 id → 顺序认领；②`bridge-mute` 熔断与
   「sync 探针失败即跳过整轮」（星星球等子页的 bridge 不服务庄园主接口）；③`重复签到` 之类幂等回执不再记 ✖；
-  ④`enterFarm` 成功时补一行「庄园同步 ✔ 饲料 x/y · 爱心值 n」确认字段解析链路。
+  ④`enterFarm` 成功时补一行「庄园同步 ✔ 饲料 x/y · 爱心值 n」确认字段解析链路；
+  ⑤3.5.12：`enterFarm` 回包失败但**确实回了包**时不再判定 bridge 不可用（与 3.5.8 旧链路撞车会回 `[error,errorMessage,success]`，原先会把 9 个环节砍成 4 个），只有真超时/熔断才跳过整轮；
+  ⑥3.5.12：`功能未开启 / 次数不足 / 已用完` 这类「今天没得做」的回执改记 ⓘ 而不是 ✖，抽奖机遇到「次数不足」立刻停止剩余次数。
 
 
 ## 版本号规则
