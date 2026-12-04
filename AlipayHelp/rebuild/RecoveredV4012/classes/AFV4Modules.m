@@ -7,6 +7,7 @@
 
 #import "AFV4Modules.h"
 #import "AntForestManager.h"
+#import "AFStallModule.h"
 #import <UIKit/UIKit.h>
 
 @interface AFV4Modules ()
@@ -734,6 +735,9 @@ static NSString *const kAFV4YouthFallbackUrl =
         ^{ [self runYouthIfPossible]; },
         ^{ [self runSupportAgriIfPossible]; },
         ^{ [self runMakeSnackIfPossible]; },
+        // 3.6.2：第 13 个场景接模块移植层（蚂蚁新村）。v4.0.12 原始只有 12 个块，
+        // 这一块是本项目新增的扩展位，走 AFStallModule 自己的开关与冷却。
+        ^{ [[AFStallModule shared] runAutoFlowsIfNeeded]; },
     ];
     for (NSUInteger i = 0; i < scenes.count; i++) {
         void (^scene)(void) = scenes[i];

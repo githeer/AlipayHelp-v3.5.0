@@ -11,6 +11,7 @@
 #import "antforest/AFRpcGateway.h"
 #import "antforest/AFManorModule.h"
 #import "antforest/AFDodoModule.h"
+#import "antforest/AFStallModule.h"
 #import "antforest/AFModuleDrawer.h"
 
 static void simulateNativeTapOnView(UIView *view, CGPoint point); // 能量雨采集器轮询时用合成 UITouch 点击
@@ -1693,7 +1694,7 @@ static BOOL v4SwitchOn(NSString *key) {
     UIButton *step = [self settingsButtonWithTitle:@"步数模拟设置" detail:@"独立配置支付宝可见步数" icon:@"figure.walk" action:@selector(showStepSimulator)];
     UIButton *water = [self settingsButtonWithTitle:@"好友浇水设置" detail:@"选择好友、克数与定时任务" icon:@"drop.fill" action:@selector(showWater)];
     // 模块抽屉柜：新模块的开关不再往这张平铺列表里加行，全部收进抽屉柜的模块详情页。
-    UIButton *moduleDrawerRow = [self settingsButtonWithTitle:@"模块抽屉柜" detail:@"可折叠的模块抽屉（蚂蚁庄园、神奇物种）" icon:@"square.stack.3d.up.fill" action:@selector(showModuleDrawer)];
+    UIButton *moduleDrawerRow = [self settingsButtonWithTitle:@"模块抽屉柜" detail:@"可折叠的模块抽屉（蚂蚁庄园、神奇物种、蚂蚁新村）" icon:@"square.stack.3d.up.fill" action:@selector(showModuleDrawer)];
     UIButton *selfCollectRow = [self settingsButtonWithTitle:@"收取自己能量" detail:@"优先收取本人森林产生的成熟能量" icon:@"person.fill" action:nil];
     UISwitch *selfCollectSwitch = [[UISwitch alloc] init]; selfCollectSwitch.on = AntForestManager.sharedInstance.enableSelfCollect; selfCollectSwitch.translatesAutoresizingMaskIntoConstraints = NO; [selfCollectSwitch addTarget:self action:@selector(toggleSelfCollect:) forControlEvents:UIControlEventValueChanged]; [selfCollectRow addSubview:selfCollectSwitch];
     UIButton *autoRainRow = [self settingsButtonWithTitle:@"自动能量雨" detail:@"手动进入能量雨后自动点击能量雨滴" icon:@"cloud.rain.fill" action:nil];
@@ -1869,6 +1870,7 @@ static BOOL v4SwitchOn(NSString *key) {
     // 每个模块在自己的详情页里管自己的开关；这里只负责把已接入的模块登记进抽屉柜。
     [AFModuleDrawer registerProvider:[AFManorModule shared]];
     [AFModuleDrawer registerProvider:[AFDodoModule shared]];
+    [AFModuleDrawer registerProvider:[AFStallModule shared]];
     AFModuleDrawer *drawer = [AFModuleDrawer sharedDrawer];
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:drawer];
     [self presentViewController:nav animated:YES completion:nil];
@@ -2062,7 +2064,7 @@ static NSString *afLogCategoryForLine(NSString *line) {
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
-    versionLabel.text = @"当前版本：v3.6.1";
+    versionLabel.text = @"当前版本：v3.6.2";
     versionLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
     versionLabel.textColor = [UIColor systemGray2Color];
     versionLabel.textAlignment = NSTextAlignmentCenter;
@@ -2958,6 +2960,15 @@ static void portViewDidAppear(id self, SEL _cmd, BOOL animated) {
             });
         }
     }
+    if ([AFStallModule isStallURL:url.absoluteString]) {
+        id bridge = rewardBridgeFromController(self) ?: forestBridgeFromController(self);
+        if (bridge && [bridge respondsToSelector:@selector(_doFlushMessageQueue:url:)]) {
+            [[AFStallModule shared] attachBridge:bridge url:url.absoluteString];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(600 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
+                [[AFStallModule shared] runAutoFlowsIfNeeded];
+            });
+        }
+    }
     // V4 扩展模块调度（v3.3.28 与 v4.0.12 都存在，之前的还原漏掉了这一段）：
     // 证据：___portViewDidAppear(0x31f84) 调用 +[AntForestExtModules moduleIdForURL:]、
     // -[AntForestExtModules registerBridge:url:moduleId:]，1.2s 后 ___portViewDidAppear_block_invoke_8(0x413d0)
@@ -3370,6 +3381,10 @@ static id portTransformResponseData(id self, SEL _cmd, id value) {
         BOOL isDodoByUrl = ctrlUrl && [AFDodoModule isDodoURL:ctrlUrl.absoluteString];
         if (isDodoByUrl) {
             [[AFDodoModule shared] attachBridge:self url:ctrlUrl.absoluteString];
+        }
+        // 新村页面可能藏在小程序容器里没有 URL，用回包特征补绑一次。
+        if ([AFStallModule isStallPayload:resData ?: dict]) {
+            [[AFStallModule shared] attachBridge:self url:ctrlUrl ? ctrlUrl.absoluteString : nil];
         }
         BOOL isOceanResp = !isForest && self != manager.jsBridge && (isOceanURL(ctrlUrl) || (ctrlUrl && [ctrlUrl.absoluteString containsString:@"2021003115672468"]));
         if (isOceanResp && (resData[@"antOceanTaskVOList"] || [dict[@"antOceanTaskVOList"] isKindOfClass:NSArray.class] || [gLastRpcOperationType containsString:@"antocean"])) {

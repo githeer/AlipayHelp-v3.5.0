@@ -5,7 +5,7 @@ LIPO := $(shell xcrun --sdk iphoneos --find lipo)
 # is the reverse-engineering SOURCE binary and keeps that name in capture/ and
 # in the evidence documents -- it is not this project's release version.
 PRODUCT := alipayHelp
-VERSION := 3.6.1
+VERSION := 3.6.2
 TARGET := build/$(PRODUCT)-$(VERSION).dylib
 IOS14_TARGET := build/$(PRODUCT)-$(VERSION)-iOS14.dylib
 # alipayHelp 3.5.3 build: merged skeleton + 5 new classes + 1669 C stubs
@@ -13,7 +13,7 @@ RECOVERED_CLASSES := $(wildcard RecoveredV3328/classes/*.m)
 RECOVERED_C := $(wildcard RecoveredV3328/c-functions/*.m)
 # v4.0.12 merge layer (AFV4Modules and later classes), see V4012-MERGE.md
 RECOVERED_V4012 := $(wildcard RecoveredV4012/classes/*.m)
-SOURCES := PortEntryV3328Merged.m antforest/AntForestManagerV3328Merged.m antforest/StepSimulator.m antforest/BackgroundKeepAlive.m antforest/DebugTool/Tool.m antforest/DebugTool/UIView+Toast.m antforest/AFRpcGateway.m antforest/AFModuleDrawer.m antforest/AFManorModule.m antforest/AFDodoModule.m $(RECOVERED_CLASSES) $(RECOVERED_C) $(RECOVERED_V4012)
+SOURCES := PortEntryV3328Merged.m antforest/AntForestManagerV3328Merged.m antforest/StepSimulator.m antforest/BackgroundKeepAlive.m antforest/DebugTool/Tool.m antforest/DebugTool/UIView+Toast.m antforest/AFRpcGateway.m antforest/AFModuleDrawer.m antforest/AFManorModule.m antforest/AFDodoModule.m antforest/AFStallModule.m $(RECOVERED_CLASSES) $(RECOVERED_C) $(RECOVERED_V4012)
 
 # Fail fast with a readable message instead of a wall of undefined-symbol errors.
 ifeq ($(strip $(SDK)),)

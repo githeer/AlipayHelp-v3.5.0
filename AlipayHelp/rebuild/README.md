@@ -7,7 +7,30 @@
 
 - 当前 `3.5.8` 的主要内容：把「收取自己能量」「自动能量雨」两个开关从日志页移进功能设置（位于好友浇水与自动复活之间）、日志页「今日/累计」统计字号 18→13、后台保活与「后台循环 + 自动收取」双绑定（任一开关关闭立即释放定位/音频/后台任务）。3.5.8 起保活优先使用 `location` 后台模式（iOS 17 配合 `CLBackgroundActivitySession`），定位不可用时回退低幅白噪声，并增加 30 秒心跳日志用于判断进程是否被挂起。
 
-## 3.6.1 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
+## 3.6.2 模块化移植：蚂蚁庄园 + 神奇物种 + 蚂蚁新村 + 模块抽屉柜
+
+### 3.6.2：蚂蚁新村（antstall）
+
+第四个接入抽屉柜的模块，按 `AntStallRpcCall.java`（`VERSION = "0.1.2409191354.26"`，
+通用壳带 `systemType: "android"`）与 `AntStall.java` 重写，共 10 条 flow：
+
+| 分组 | 开关 | flow | 关键接口 |
+| --- | --- | --- | --- |
+| 日常 | `enableStallCollect`（默认开） | 收木兰币 | `self.home` → `self.settle`（`fullShow` 或收益 > 100 才结算） |
+| 日常 | `enableStallSign`（默认开） | 每日签到 | `task.list` 的 `signListModel.currentKeySigned` → `sign.today` |
+| 日常 | `enableStallTask`（默认开） | 任务领奖 | `task.list` → `com.alipay.antiep.finishTask` → `receiveTaskAward` |
+| 日常 | `enableStallManure`（默认开） | 收肥料 | `manure.queryManureInfo` → `manure.collectManure` |
+| 互动 | `enableStallThrow`（默认关） | 丢肥料 | `dynamic.loss` → `manure.throwManure`（5 条一批） |
+| 互动 | `enableStallTicket`（默认关） | 贴罚单 | `friend.nextTicketFriend` → `friend.home` → `friend.paste.ticket` |
+| 互动 | `enableStallSendBack`（默认关） | 请走小摊 | `friend.shop.sendback.pre` → `friend.shop.sendback` |
+| 经营 | `enableStallOpenShop`（默认关） | 摆摊 | `shop.list` → `rank.coin.donate` → `friend.home` → `user.shop.open` |
+| 经营 | `enableStallCloseShop`（默认关） | 收摊 | `shop.list` → `user.shop.close.pre` → `user.shop.close` |
+| 公益 | `enableStallDonate`（默认关） | 助力就业 | `letter.list` → `project.list` → `project.detail` → `project.donate` |
+
+`self.home` 是第一探针：没有回包说明当前页面的 bridge 不服务新村 RPC，整轮跳过；
+回包失败（例如账号还没开通新村）只记一行说明，其余环节继续。分享/邀请/淘系/快手这类
+必须在别的 App 或真页面完成的任务直接记 ⓘ，不做无效重试。后台总控从 12 个场景扩到 13 个，
+最后一块交给 `AFStallModule`。
 
 ### 3.5.16：抽抽乐「停留类」机会任务
 
