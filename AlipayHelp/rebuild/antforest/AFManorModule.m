@@ -142,6 +142,35 @@ static void AFManorSilentPrefetch(NSString *jumpUrl) {
 }
 
 /// 从标题里读停留秒数：「逛一逛 15s」「浏览30s」→ 15/30；没有就返回 0。
+
+/// 任务项里的跳转链可能不在顶层：森林任务那边就是挂在 `bizInfo`（服务端下发的是 JSON 字符串）
+/// 的 `taskJumpUrl` 上（AntForestTask.java:611 的判据）。这里把顶层与 bizInfo/taskExt/extra 里
+/// 的候选键都扫一遍，取第一个 http(s) 链接。
+static NSString *AFManorTaskJumpURL(NSDictionary *task) {
+    if (![task isKindOfClass:[NSDictionary class]]) return nil;
+    NSArray *keys = @[@"jumpUrl", @"taskJumpUrl", @"taskUrl", @"url", @"appUrl", @"targetUrl"];
+    NSMutableArray *pools = [NSMutableArray arrayWithObject:task];
+    for (NSString *wrap in @[@"bizInfo", @"taskExt", @"extra", @"extInfo"]) {
+        id v = task[wrap];
+        if ([v isKindOfClass:[NSDictionary class]]) {
+            [pools addObject:v];
+        } else if ([v isKindOfClass:[NSString class]] && [v length]) {
+            NSData *d = [v dataUsingEncoding:NSUTF8StringEncoding];
+            id parsed = d ? [NSJSONSerialization JSONObjectWithData:d options:0 error:NULL] : nil;
+            if ([parsed isKindOfClass:[NSDictionary class]]) [pools addObject:parsed];
+        }
+    }
+    for (NSDictionary *pool in pools) {
+        for (NSString *k in keys) {
+            NSString *v = AFManorStringOf(pool[k]);
+            if ([v hasPrefix:@"http://"] || [v hasPrefix:@"https://"] || [v containsString:@"url="]) {
+                return v;
+            }
+        }
+    }
+    return nil;
+}
+
 static NSInteger AFManorSecondsInTitle(NSString *title) {
     if (!title.length) return 0;
     static NSRegularExpression *re = nil;
@@ -314,6 +343,12 @@ static NSString *AFManorMD5(NSString *input) {
                  awardType:(NSString *)awardType
                  sceneCode:(NSString *)taskSceneCode
                      title:(NSString *)title
+                      then:(void (^)(void))then;
+- (void)claimDrawTaskAward:(NSString *)taskId
+                 awardType:(NSString *)awardType
+                 sceneCode:(NSString *)taskSceneCode
+                     title:(NSString *)title
+                   attempt:(NSInteger)attempt
                       then:(void (^)(void))then;
 - (void)queryDrawMachineOtherScenes:(NSString *)otherScenes
                               scene:(NSString *)scene
@@ -995,7 +1030,10 @@ static NSString *AFManorMD5(NSString *input) {
                     [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
                     [s2 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
                 } else {
-                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
+                    NSString *why = [[AFRpcGateway errorTextOfPayload:p2] lowercaseString];
+                    BOOL noEntry = [why containsString:@"任务不存在"] || [why containsString:@"not exist"];
+                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（%@）",
+                              title, noEntry ? @"这类任务没有可申报入口，需真页面操作" : @"服务端要求真页面操作"]];
                     next();
                 }
             }];
@@ -1004,11 +1042,14 @@ static NSString *AFManorMD5(NSString *input) {
 
     // 浏览/停留类机会任务（例：「去杂货铺逛一逛 15s」）：照森林寻宝 silentlyPrefetchTaskUrl 的做法，
     // 先把任务跳转链在离屏 WebView 里真加载一次（服务端按页面访问记时），按标题里的秒数等够再申报。
-    NSString *jumpUrl = AFManorStringOf(task[@"jumpUrl"]);
-    if (!jumpUrl.length) jumpUrl = AFManorStringOf(task[@"taskJumpUrl"]);
-    if (!jumpUrl.length) jumpUrl = AFManorStringOf(task[@"taskUrl"]);
-    if (!jumpUrl.length) jumpUrl = AFManorStringOf(task[@"url"]);
-    if (!jumpUrl.length) { declare(); return; }
+    NSString *jumpUrl = AFManorTaskJumpURL(task);
+    if (!jumpUrl.length) {
+        NSString *fields = [task.allKeys componentsJoinedByString:@","];
+        if (fields.length > 70) fields = [fields substringToIndex:70];
+        [self log:[NSString stringWithFormat:@"抽抽乐任务 · 「%@」没有跳转链（字段 %@），直接申报", title, fields]];
+        declare();
+        return;
+    }
 
     NSInteger dwellSec = AFManorSecondsInTitle(title);
     if (dwellSec <= 0) dwellSec = 8;
@@ -1025,6 +1066,20 @@ static NSString *AFManorMD5(NSString *input) {
                  sceneCode:(NSString *)taskSceneCode
                      title:(NSString *)title
                       then:(void (^)(void))then {
+    [self claimDrawTaskAward:taskId
+                   awardType:awardType
+                   sceneCode:taskSceneCode
+                       title:title
+                     attempt:0
+                        then:then];
+}
+
+- (void)claimDrawTaskAward:(NSString *)taskId
+                 awardType:(NSString *)awardType
+                 sceneCode:(NSString *)taskSceneCode
+                     title:(NSString *)title
+                   attempt:(NSInteger)attempt
+                      then:(void (^)(void))then {
     NSMutableDictionary *body = [NSMutableDictionary dictionary];
     body[@"awardType"] = awardType ?: @"";
     body[@"requestType"] = @"RPC";
@@ -1037,12 +1092,32 @@ static NSString *AFManorMD5(NSString *input) {
     [self send:@"com.alipay.antfarm.receiveFarmTaskAward" body:body tag:@"manor_draw_award"
           then:^(BOOL ok, NSDictionary *p) {
         typeof(self) self_ = weakSelf;
-        if (self_ && ok) {
+        if (!self_) { then(); return; }
+        if (ok) {
             NSInteger times = AFManorIntOf(p[@"drawTimes"], -1);
             [self_ log:(times > 0
                        ? [NSString stringWithFormat:@"抽抽乐机会 ✔ %@（现有 %ld 次）", title, (long)times]
                        : [NSString stringWithFormat:@"抽抽乐机会 ✔ %@", title])];
+            then();
+            return;
         }
+        // 「服务器正在开小差，请稍后再试」是服务端限流，不是任务失败：隔 1.8s 再试一次，
+        // 仍然失败才记一行 ⓘ，避免一次连发刷出两条红叉。
+        if (attempt < 1) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.8 * NSEC_PER_SEC)),
+                           dispatch_get_main_queue(), ^{
+                typeof(self) s = weakSelf;
+                if (!s) { then(); return; }
+                [s claimDrawTaskAward:taskId
+                            awardType:awardType
+                            sceneCode:taskSceneCode
+                                title:title
+                              attempt:attempt + 1
+                                 then:then];
+            });
+            return;
+        }
+        [self_ log:[NSString stringWithFormat:@"抽抽乐机会 ⓘ %@（领奖稍后再试）", title]];
         then();
     }];
 }
