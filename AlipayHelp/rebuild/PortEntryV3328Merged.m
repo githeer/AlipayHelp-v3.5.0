@@ -2133,6 +2133,10 @@ static BOOL v4SwitchOn(NSString *key) {
 // 奖励/AI/能量雨/v4）→ 森林。
 static NSString *afLogCategoryForLine(NSString *line) {
     if (!line.length) return @"forest";
+    // 调试类：保活/网关/后台调度是排障信息，单独进「调试」栏，免得把业务结果淹没。
+    if ([line hasPrefix:@"保活"] || [line hasPrefix:@"网关调试"] ||
+        [line hasPrefix:@"后台场景"] || [line hasPrefix:@"后台总控"] ||
+        [line hasPrefix:@"后台循环"] || [line hasPrefix:@"任务页："]) return @"debug";
     if ([line containsString:@"芭芭农场"] || [line containsString:@"农场"] ||
         [line containsString:@"肥料"] || [line containsString:@"菜地"]) return @"farm";
     if ([line containsString:@"蚂蚁庄园"] || [line containsString:@"庄园"] ||
@@ -2258,14 +2262,14 @@ static NSString *afLogCategoryForLine(NSString *line) {
     self.tableView.translatesAutoresizingMaskIntoConstraints = NO;
 
     // 日志分类 tab（对齐 4.0.12 日志面板：全部/森林/庄园/农场）
-    self.categoryControl = [[UISegmentedControl alloc] initWithItems:@[@"全部记录", @"森林记录", @"庄园记录", @"农场记录"]];
+    self.categoryControl = [[UISegmentedControl alloc] initWithItems:@[@"全部记录", @"森林记录", @"庄园记录", @"农场记录", @"调试记录"]];
     self.categoryControl.selectedSegmentIndex = 0;
     self.categoryControl.translatesAutoresizingMaskIntoConstraints = NO;
     if (@available(iOS 13.0, *)) {
         self.categoryControl.selectedSegmentTintColor = [UIColor colorWithRed:0.07 green:0.31 blue:0.18 alpha:1.0];
     }
     self.categoryControl.tintColor = [UIColor colorWithRed:0.07 green:0.31 blue:0.18 alpha:1.0];
-    [self.categoryControl setTitleTextAttributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold]} forState:UIControlStateNormal];
+    [self.categoryControl setTitleTextAttributes:@{NSFontAttributeName: [UIFont systemFontOfSize:11 weight:UIFontWeightSemibold]} forState:UIControlStateNormal];
     [self.categoryControl addTarget:self action:@selector(onCategoryChanged:) forControlEvents:UIControlEventValueChanged];
     self.logEmptyLabel = [[UILabel alloc] init];
     self.logEmptyLabel.numberOfLines = 0;
@@ -2285,7 +2289,7 @@ static NSString *afLogCategoryForLine(NSString *line) {
 
     [self.view addSubview:grabber];
     UILabel *versionLabel = [[UILabel alloc] init];
-    versionLabel.text = @"当前版本：v3.5.12";
+    versionLabel.text = @"当前版本：v3.5.13";
     versionLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
     versionLabel.textColor = [UIColor systemGray2Color];
     versionLabel.textAlignment = NSTextAlignmentCenter;
@@ -2438,13 +2442,14 @@ static NSString *afLogCategoryForLine(NSString *line) {
 - (void)refreshLogs {
     AntForestManager *manager = [AntForestManager sharedInstance];
     NSArray<NSString *> *all = manager.logRecord;
-    NSUInteger forest = 0, manor = 0, farm = 0;
+    NSUInteger forest = 0, manor = 0, farm = 0, debug = 0;
     NSInteger index = self.categoryControl.selectedSegmentIndex;
-    NSString *wanted = index == 1 ? @"forest" : (index == 2 ? @"manor" : (index == 3 ? @"farm" : nil));
+    NSString *wanted = index == 1 ? @"forest" : (index == 2 ? @"manor" : (index == 3 ? @"farm" : (index == 4 ? @"debug" : nil)));
     NSMutableArray<NSString *> *filtered = [NSMutableArray arrayWithCapacity:all.count];
     for (NSString *line in all) {
         NSString *category = afLogCategoryForLine(line);
-        if ([category isEqualToString:@"farm"]) farm++;
+        if ([category isEqualToString:@"debug"]) debug++;
+        else if ([category isEqualToString:@"farm"]) farm++;
         else if ([category isEqualToString:@"manor"]) manor++;
         else forest++;
         if (!wanted || [category isEqualToString:wanted]) [filtered addObject:line];
@@ -2454,6 +2459,7 @@ static NSString *afLogCategoryForLine(NSString *line) {
     [self.categoryControl setTitle:[NSString stringWithFormat:@"森林 %lu", (unsigned long)forest] forSegmentAtIndex:1];
     [self.categoryControl setTitle:[NSString stringWithFormat:@"庄园 %lu", (unsigned long)manor] forSegmentAtIndex:2];
     [self.categoryControl setTitle:[NSString stringWithFormat:@"农场 %lu", (unsigned long)farm] forSegmentAtIndex:3];
+    [self.categoryControl setTitle:[NSString stringWithFormat:@"调试 %lu", (unsigned long)debug] forSegmentAtIndex:4];
     self.logEmptyLabel.hidden = filtered.count > 0;
     if (filtered.count == 0) {
         if (index == 1) {
@@ -2462,6 +2468,8 @@ static NSString *afLogCategoryForLine(NSString *line) {
             self.logEmptyLabel.text = @"暂无庄园日志\n未开启「蚂蚁庄园」开关，或本次运行还没进过蚂蚁庄园页面。";
         } else if (index == 3) {
             self.logEmptyLabel.text = @"暂无农场日志\n未开启「芭芭农场 · 做任务」开关，或本次运行还没进过芭芭农场页面。";
+        } else if (index == 4) {
+            self.logEmptyLabel.text = @"暂无调试日志\n保活心跳、网关收发与后台调度记录会出现在这里。";
         } else {
             self.logEmptyLabel.text = @"暂无日志\n进一次蚂蚁森林或芭芭农场即可产生记录。";
         }
