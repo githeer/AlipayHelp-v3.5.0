@@ -315,6 +315,10 @@ static NSString *AFManorMD5(NSString *input) {
           body:(NSDictionary *)body
            tag:(NSString *)tag
           then:(void (^)(BOOL ok, NSDictionary *payload))then;
+- (void)sendQuiet:(NSString *)operation
+             body:(NSDictionary *)body
+              tag:(NSString *)tag
+             then:(void (^)(BOOL ok, NSDictionary *payload))then;
 - (void (^)(void))onceGuard:(void (^)(void))done;
 - (void)guardTimeout:(void (^)(void))once seconds:(double)seconds;
 - (void)log:(NSString *)text;
@@ -565,6 +569,20 @@ static NSString *AFManorMD5(NSString *input) {
                              tag, skippable ? @"ⓘ" : @"✖", operation, error]];
             });
         }
+        if (then) then(ok, payload);
+    }];
+}
+
+/// 抽抽乐任务内部用：失败不逐条打红叉，由调用方汇总成一行结果（避免一个任务刷三条日志）。
+- (void)sendQuiet:(NSString *)operation
+             body:(NSDictionary *)body
+              tag:(NSString *)tag
+             then:(void (^)(BOOL ok, NSDictionary *payload))then {
+    __weak typeof(self) weakSelf = self;
+    [[AFRpcGateway shared] sendOperation:operation body:body tag:tag bridge:self.bridge url:self.bridgeURL
+                               completion:^(BOOL ok, NSDictionary *payload, __unused NSString *error) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) return;
         if (then) then(ok, payload);
     }];
 }
@@ -981,7 +999,7 @@ static NSString *AFManorMD5(NSString *input) {
     void (^next)(void) = ^{
         typeof(self) self_ = weakSelf;
         if (!self_) { done(); return; }
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(700 * NSEC_PER_MSEC)),
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1600 * NSEC_PER_MSEC)),
                        dispatch_get_main_queue(), ^{
             [self_ runDrawTaskAt:index + 1 queue:queue sceneCode:taskSceneCode done:done];
         });
@@ -1006,7 +1024,7 @@ static NSString *AFManorMD5(NSString *input) {
         fin[@"source"] = @"ADBASICLIB";
         fin[@"taskType"] = taskId;
 
-        [self_ send:@"com.alipay.antiep.finishTask" body:fin tag:@"manor_draw_task_fin"
+        [self_ sendQuiet:@"com.alipay.antiep.finishTask" body:fin tag:@"manor_draw_task_fin"
               then:^(BOOL ok, NSDictionary *p) {
             typeof(self) s1 = weakSelf;
             if (!s1) { done(); return; }
@@ -1015,14 +1033,16 @@ static NSString *AFManorMD5(NSString *input) {
                 [s1 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
                 return;
             }
-            if (!bizKey.length) {
-                [s1 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
+            NSString *finWhy = [AFRpcGateway errorTextOfPayload:p];
+            if (!bizKey.length || [finWhy containsString:@"任务不存在"]) {
+                [s1 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端：%@）",
+                          title, finWhy.length ? finWhy : @"需真页面操作"]];
                 next();
                 return;
             }
             NSMutableDictionary *fb = AFManorBody(@"H5", nil);
             fb[@"bizKey"] = bizKey;
-            [s1 send:@"com.alipay.antfarm.doFarmTask" body:fb tag:@"manor_draw_task_biz"
+            [s1 sendQuiet:@"com.alipay.antfarm.doFarmTask" body:fb tag:@"manor_draw_task_biz"
                  then:^(BOOL ok2, NSDictionary *p2) {
                 typeof(self) s2 = weakSelf;
                 if (!s2) { done(); return; }
@@ -1030,10 +1050,9 @@ static NSString *AFManorMD5(NSString *input) {
                     [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
                     [s2 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
                 } else {
-                    NSString *why = [[AFRpcGateway errorTextOfPayload:p2] lowercaseString];
-                    BOOL noEntry = [why containsString:@"任务不存在"] || [why containsString:@"not exist"];
-                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（%@）",
-                              title, noEntry ? @"这类任务没有可申报入口，需真页面操作" : @"服务端要求真页面操作"]];
+                    NSString *why = [AFRpcGateway errorTextOfPayload:p2];
+                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端：%@）",
+                              title, why.length ? why : @"需真页面操作"]];
                     next();
                 }
             }];
@@ -1054,7 +1073,8 @@ static NSString *AFManorMD5(NSString *input) {
     NSInteger dwellSec = AFManorSecondsInTitle(title);
     if (dwellSec <= 0) dwellSec = 8;
     AFManorSilentPrefetch(jumpUrl);
-    [self log:[NSString stringWithFormat:@"抽抽乐任务 · 停留 %lds「%@」", (long)dwellSec, title]];
+    [self log:[NSString stringWithFormat:@"抽抽乐任务 · 停留 %lds「%@」→ %@",
+              (long)dwellSec, title, [NSURL URLWithString:jumpUrl].host ?: @"页面"]];
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((dwellSec + 2) * NSEC_PER_SEC)),
                    dispatch_get_main_queue(), ^{
         declare();
@@ -1104,7 +1124,7 @@ static NSString *AFManorMD5(NSString *input) {
         // 「服务器正在开小差，请稍后再试」是服务端限流，不是任务失败：隔 1.8s 再试一次，
         // 仍然失败才记一行 ⓘ，避免一次连发刷出两条红叉。
         if (attempt < 1) {
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.8 * NSEC_PER_SEC)),
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3.0 * NSEC_PER_SEC)),
                            dispatch_get_main_queue(), ^{
                 typeof(self) s = weakSelf;
                 if (!s) { then(); return; }
