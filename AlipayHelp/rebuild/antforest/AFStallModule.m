@@ -458,7 +458,9 @@ static BOOL AFStallTaskNeedsManual(NSString *taskType, NSString *actionType) {
         }
 
         id hasRegister = p[@"hasRegister"];
-        if (hasRegister != nil && ![AFStallBoolOf(hasRegister)] && ![AFStallStringOf(p[@"villageName"]) length]) {
+        BOOL registered = hasRegister ? AFStallBoolOf(hasRegister) : YES;
+        NSString *villageName = AFStallStringOf(p[@"villageName"]);
+        if (!registered && villageName.length == 0) {
             [self_ log:@"蚂蚁新村：账号还没开通新村，先手动进一次新村完成开通"];
             self_.bridgeUsable = YES;
             done();
