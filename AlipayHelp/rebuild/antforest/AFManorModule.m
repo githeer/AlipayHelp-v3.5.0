@@ -191,6 +191,9 @@ static NSString *AFManorMD5(NSString *input) {
 // 自动轮次的冷却：manager 的 15s 体检会反复调 runAutoFlowsIfNeeded，
 // 这里再兜一层 10 分钟，避免签到/收蛋这类一天一次的动作被反复发。
 @property (nonatomic, assign) NSTimeInterval lastAutoRunAt;
+// 当前 bridge 能不能真正收发庄园 RPC：在「星星球」这类子页上绑到的 bridge 不回包，
+// 拿不到 enterFarm 回包时就把整轮跳掉，别让每个 flow 各等 20 秒。
+@property (nonatomic, assign) BOOL bridgeUsable;
 @end
 
 // 私有方法前置声明：实现都写在本文件下方，先声明可避免旧 clang 把未声明的 selector
@@ -321,7 +324,9 @@ static NSString *AFManorMD5(NSString *input) {
     }
     self.bridge = bridge;
     self.bridgeURL = url.length ? url : nil;
-    }
+    // 换页面就重新试探一次：新 bridge 可能是庄园首页，也可能仍是子页。
+    self.bridgeUsable = YES;
+}
 
 - (void)runAutoFlowsIfNeeded {
     BOOL anyOn = NO;
@@ -395,6 +400,12 @@ static NSString *AFManorMD5(NSString *input) {
 }
 
 - (void)performStep:(NSString *)name done:(void (^)(void))done {
+    // sync 是探针：它拿不到回包就说明这个页面的 bridge 不服务庄园 RPC，后面全部跳过。
+    if (![name isEqualToString:@"sync"] && !self.bridgeUsable) {
+        self.running = NO;
+        done();
+        return;
+    }
     if ([name isEqualToString:@"sync"]) { [self flowSyncFarm:done]; return; }
     if ([name isEqualToString:@"sign"]) { [self flowSign:done]; return; }
     if ([name isEqualToString:@"harvest"]) { [self flowHarvest:done]; return; }
@@ -527,6 +538,10 @@ static NSString *AFManorMD5(NSString *input) {
                                                   AFManorIntOf(subFarm[@"benevolenceScore"], 0));
             // 收麦子的门槛：subFarmVO 里有 giftRecord（AntFarm.java:788）。
             self_.hasGiftRecord = (subFarm[@"giftRecord"] != nil);
+            self_.bridgeUsable = YES;
+        } else {
+            self_.bridgeUsable = NO;
+            [self_ log:@"庄园首页没有回包（当前页面可能不是庄园首页，例如星星球），本轮跳过其余环节"];
         }
         once();
     }];

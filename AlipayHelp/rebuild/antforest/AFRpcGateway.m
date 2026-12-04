@@ -37,6 +37,10 @@ static NSString *AFGWRandom15(void) {
 // 发送/回包形状诊断各记前 8 条。
 @property (nonatomic, assign) NSInteger traceSendLogged;
 @property (nonatomic, assign) NSInteger traceRecvLogged;
+// 同一个 bridge 连续多少次没有回包：真机在庄园「星星球」这类子页上绑到的 bridge 不回包，
+// 不熔断的话每个 flow 都要干等 20 秒，一轮下来好几分钟。
+@property (nonatomic, weak) id muteBridge;
+@property (nonatomic, assign) NSInteger muteStreak;
 // 先声明再使用：dispatchResponse: 里同步判定，晚于本方法定义会退化成未知 selector（ARC 下 id→BOOL 直接报错）。
 - (BOOL)afgw_successOf:(NSDictionary *)payload;
 - (NSString *)afgw_errorTextOf:(NSDictionary *)payload;
@@ -111,6 +115,22 @@ static NSString *AFGWRandom15(void) {
         }
         return NO;
     }
+    if (![bridge respondsToSelector:@selector(_doFlushMessageQueue:url:)]) {
+        if (completion) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                completion(NO, nil, @"no-flush");
+            });
+        }
+        return NO;
+    }
+    if (bridge == self.muteBridge && self.muteStreak >= 3) {
+        if (completion) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                completion(NO, nil, @"bridge-mute");
+            });
+        }
+        return NO;
+    }
 
     // callbackId 必须和宿主自己发的报文同构：`rpc_<毫秒时间戳>.<随机数>`。
     // 3.5.8 里能稳定收到回包的庄园请求（enterFarm/feedAnimal/syncAnimalStatus）全是这个形状；
@@ -160,6 +180,17 @@ static NSString *AFGWRandom15(void) {
         }
         if (!pendingEntry) return;
         AFRpcCompletion block = pendingEntry[@"block"];
+        // 同一个 bridge 连续无回包 → 熔断，后面的 flow 立刻失败而不是各等 20 秒。
+        if (bridgeRef == self_.muteBridge) {
+            self_.muteStreak += 1;
+        } else {
+            self_.muteBridge = bridgeRef;
+            self_.muteStreak = 1;
+        }
+        if (self_.muteStreak == 3) {
+            [[AntForestManager sharedInstance] addLog:
+                @"网关 · 这个页面的 bridge 连续 3 次没有回包，本轮剩余请求直接跳过（回到庄园首页再试）"];
+        }
         if (block) block(NO, nil, @"timeout");
     });
     return YES;
