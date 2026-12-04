@@ -232,6 +232,7 @@ static NSString *AFManorMD5(NSString *input) {
 - (void)flowGameScore:(void (^)(void))done;
 - (void)flowCompetition:(void (^)(void))done;
 - (void)afterDailyDrawWithInfo:(NSDictionary *)dailyInfo done:(void (^)(void))done;
+- (void)runCompetitionNow:(void (^)(void))once;
 - (void)queryDrawMachineOtherScenes:(NSString *)otherScenes
                               scene:(NSString *)scene
                                then:(void (^)(NSDictionary *info))then;
@@ -1060,8 +1061,28 @@ static NSString *AFManorMD5(NSString *input) {
 
 - (void)flowCompetition:(void (^)(void))done {
     void (^once)(void) = [self onceGuard:done];
-    [self guardTimeout:once seconds:20];
+    [self guardTimeout:once seconds:25];
 
+    // 「爱心鸡结号」是服务端赛季制活动：账号没开放赛季时，排名/任务两个接口都只回「功能未开启」。
+    // 先查入口信息，没有 competitionProjectInfo 就本轮跳过，别每轮盲发两条制造噪音。
+    __weak typeof(self) weakSelf = self;
+    [self send:@"com.alipay.antfarm.queryCompetitionEntranceInfo" body:AFManorBody(@"H5", nil)
+           tag:@"manor_comp_entry"
+          then:^(BOOL ok, NSDictionary *entry) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) { once(); return; }
+        NSDictionary *anim = AFManorDictionaryOf(entry[@"animationInfo"]);
+        NSDictionary *project = AFManorDictionaryOf(anim[@"competitionProjectInfo"]);
+        if (!ok || !AFManorStringOf(project[@"projectId"]).length) {
+            [self_ log:@"爱心鸡结号：账号侧没有开放的捐蛋赛季（服务端返回「功能未开启」），本轮跳过；开关已开，无需再动"];
+            once();
+            return;
+        }
+        [self_ runCompetitionNow:once];
+    }];
+}
+
+- (void)runCompetitionNow:(void (^)(void))once {
     __weak typeof(self) weakSelf = self;
     [self send:@"com.alipay.antfarm.enterDonationCompetitionRank" body:AFManorBody(@"H5", nil)
            tag:@"manor_comp_rank"
