@@ -46,6 +46,7 @@ static NSString *AFGWRandom15(void) {
 - (NSString *)afgw_errorTextOf:(NSDictionary *)payload;
 - (NSDictionary *)afgw_responseDictFrom:(id)response;
 - (void)afgw_noteOrphanResponse:(NSString *)key;
+- (void)afgw_finishEntry:(NSDictionary *)entry response:(NSDictionary *)dict;
 @end
 
 @implementation AFRpcGateway
@@ -208,8 +209,35 @@ static NSString *AFGWRandom15(void) {
             [keys componentsJoinedByString:@","], (unsigned long)self.pending.count]];
     }
     if (!dict) return;
+    // 真机上 3.5.8 的庄园回包（XRJsBridge / render.alipay.com 页）长这样：
+    //   keys=[ariverRpcTraceId,header,resData] 或 [ariverRpcTraceId,memo,resultCode,success]
+    // **没有 responseId / callbackId**，所以按 id 匹配永远打不中。改成：只有一条在飞请求时直接认领，
+    // 多条在飞时按 FIFO 认领最早的一条（各 flow 是顺序发包，decoys 极少）。
     id respId = dict[@"responseId"] ?: dict[@"callbackId"];
-    if (respId == nil) return;
+    if (respId == nil || (![respId isKindOfClass:[NSString class]] && ![respId isKindOfClass:[NSNumber class]])) {
+        NSMutableDictionary *claimedKey = nil;
+        NSMutableDictionary *claimedEntry = nil;
+        @synchronized(self) {
+            if (self.pending.count > 0) {
+                NSArray *ordered = [self.pending.allKeys sortedArrayUsingComparator:^NSComparisonResult(id a, id b) {
+                    NSNumber *ta = self.pending[a][@"at"] ?: @0;
+                    NSNumber *tb = self.pending[b][@"at"] ?: @0;
+                    return [ta compare:tb];
+                }];
+                NSString *firstKey = ordered.firstObject;
+                claimedEntry = self.pending[firstKey];
+                if (claimedEntry) [self.pending removeObjectForKey:firstKey];
+            }
+        }
+        if (!claimedEntry) return;
+        if (self.traceRecvLogged < 8) {
+            self.traceRecvLogged += 1;
+            [[AntForestManager sharedInstance] addLog:[NSString stringWithFormat:
+                @"网关调试 · 无 id 回包按顺序认领 %@", claimedEntry[@"operation"] ?: @"?"]];
+        }
+        [self afgw_finishEntry:claimedEntry response:dict];
+        return;
+    }
     NSString *key = [respId isKindOfClass:[NSString class]]
         ? (NSString *)respId : [respId description];
     if (!key.length) return;
@@ -247,7 +275,11 @@ static NSString *AFGWRandom15(void) {
         [self afgw_noteOrphanResponse:key];
         return;
     }
+    [self afgw_finishEntry:entry response:dict];
+}
 
+/// 命中/认领到回包后的统一收尾：解析 payload、判成败、清熔断、回调。
+- (void)afgw_finishEntry:(NSDictionary *)entry response:(NSDictionary *)dict {
     NSDictionary *payload = [AFRpcGateway payloadOf:dict];
     BOOL ok = [self afgw_successOf:payload];
     // 有回包就说明这个 bridge 是活的，清掉无回包计数。
