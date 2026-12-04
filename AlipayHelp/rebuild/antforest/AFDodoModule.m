@@ -86,6 +86,8 @@ static NSString *AFDodoAnimalInfo(id animal) {
 @property (nonatomic, assign) BOOL running;
 @property (nonatomic, assign) NSUInteger roundSeq;
 @property (nonatomic, strong) NSDate *lastRunAt;
+// 第一探针（queryAnimalStatus）没回包就说明这个页面的 bridge 不服务物种 RPC，整轮跳过。
+@property (nonatomic, assign) BOOL bridgeUsable;
 @end
 
 @interface AFDodoModule (Private)
@@ -204,7 +206,8 @@ static NSString *AFDodoAnimalInfo(id animal) {
     if (bridge != self.bridge) [[AFRpcGateway shared] cancelPendingWithTagPrefix:@"dodo_"];
     self.bridge = bridge;
     self.bridgeURL = url.length ? url : nil;
-    }
+    self.bridgeUsable = YES;
+}
 
 - (void)runAutoFlowsIfNeeded {
     BOOL anyOn = NO;
@@ -271,6 +274,11 @@ static NSString *AFDodoAnimalInfo(id animal) {
 }
 
 - (void)performStep:(NSString *)name done:(void (^)(void))done {
+    if (![name isEqualToString:@"collect"] && !self.bridgeUsable) {
+        self.running = NO;
+        done();
+        return;
+    }
     if ([name isEqualToString:@"collect"]) { [self flowCollect:done]; return; }
     if ([name isEqualToString:@"task"]) { [self flowTask:done]; return; }
     if ([name isEqualToString:@"medal"]) { [self flowMedal:done]; return; }
@@ -330,7 +338,12 @@ static NSString *AFDodoAnimalInfo(id animal) {
            then:^(BOOL ok, NSDictionary *status) {
         typeof(self) self_ = weakSelf;
         if (!self_) return;
-        if (!ok) { done(); return; }
+        if (!ok) {
+            self_.bridgeUsable = NO;
+            [self_ log:@"物种首页没有回包（当前页面可能不是物种首页），本轮跳过其余环节"];
+            done();
+            return;
+        }
         if (AFDodoBoolOf(status[@"collect"])) {
             [self_ log:@"物种：今日卡片已收集完成"];
             done();
