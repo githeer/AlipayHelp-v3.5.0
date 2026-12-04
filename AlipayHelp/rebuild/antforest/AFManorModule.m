@@ -94,6 +94,15 @@ static BOOL AFManorSkippableText(NSString *text) {
 // Sesame-M：uuid = UUID 四段各取后半段拼接（每段 8 hex → 取 4 个），md5 = 该串的小写 MD5
 // （AntFarmRpcCall.getUuid()/getMD5()）。取错位置服务端校验 md5 会直接判改分无效。
 // Java 是 UUID.toString().split("-") 的 5 段各取后一半：8/4/4/4/12 → 4/2/2/2/6，共 16 字符。
+/// finishTask 的 outBizNo 需要 8 位随机十六进制（AntFarmRpcCall.finishTask）。
+static NSString *AFManorRandomHex8(void) {
+    static const char *pool = "0123456789abcdef";
+    char buf[9];
+    for (int i = 0; i < 8; i++) buf[i] = pool[arc4random_uniform(16)];
+    buf[8] = 0;
+    return [NSString stringWithUTF8String:buf];
+}
+
 static NSString *AFManorUuid(void) {
     NSString *raw = [[NSUUID UUID].UUIDString stringByReplacingOccurrencesOfString:@"-" withString:@""];
     // 每段在 raw 里的起始位置与段长（对应 8-4-4-4-12）；取每段后半。
@@ -233,6 +242,16 @@ static NSString *AFManorMD5(NSString *input) {
 - (void)flowCompetition:(void (^)(void))done;
 - (void)afterDailyDrawWithInfo:(NSDictionary *)dailyInfo done:(void (^)(void))done;
 - (void)runCompetitionNow:(void (^)(void))once;
+- (void)runDrawTasks:(NSString *)taskSceneCode then:(void (^)(void))then;
+- (void)runDrawTaskAt:(NSUInteger)index
+                queue:(NSArray *)queue
+            sceneCode:(NSString *)taskSceneCode
+                 done:(void (^)(void))done;
+- (void)claimDrawTaskAward:(NSString *)taskId
+                 awardType:(NSString *)awardType
+                 sceneCode:(NSString *)taskSceneCode
+                     title:(NSString *)title
+                      then:(void (^)(void))then;
 - (void)queryDrawMachineOtherScenes:(NSString *)otherScenes
                               scene:(NSString *)scene
                                then:(void (^)(NSDictionary *info))then;
@@ -714,10 +733,12 @@ static NSString *AFManorMD5(NSString *input) {
 
 - (void)flowDrawMachine:(void (^)(void))done {
     void (^once)(void) = [self onceGuard:done];
-    // 两个抽奖机各可连抽：Sesame-M 用 query 回包的 drawTimes 决定次数（AntFarm.java:3393）。
-    [self guardTimeout:once seconds:30];
+    // 两个抽奖机各可连抽：Sesame-M 用 query 回包的 drawTimes 决定次数（AntFarm.java:3393），
+    // 抽之前先做「抽抽乐机会任务」（drawMachine() 的第一步就是 doFarmDrawTask）。
+    [self guardTimeout:once seconds:120];
 
     __weak typeof(self) weakSelf = self;
+    [self runDrawTasks:@"ANTFARM_DAILY_DRAW_TASK" then:^{
     [self queryDrawMachineOtherScenes:@"ipDrawMachine" scene:@"dailyDrawMachine"
                                 then:^(NSDictionary *dailyInfo) {
         typeof(self) self_ = weakSelf;
@@ -731,6 +752,7 @@ static NSString *AFManorMD5(NSString *input) {
             [self2 afterDailyDrawWithInfo:dailyInfo done:once];
         }];
     }];
+    }];
 }
 
 /// 只在 otherDrawMachineActivityIds 非空时才开 IP 抽奖机（AntFarm.java:3355）。
@@ -739,6 +761,7 @@ static NSString *AFManorMD5(NSString *input) {
     if (!others.count) { done(); return; }
 
     __weak typeof(self) weakSelf = self;
+    [self runDrawTasks:@"ANTFARM_IP_DRAW_TASK" then:^{
     [self queryDrawMachineOtherScenes:@"dailyDrawMachine" scene:@"ipDrawMachine"
                                 then:^(NSDictionary *ipInfo) {
         typeof(self) self_ = weakSelf;
@@ -747,6 +770,7 @@ static NSString *AFManorMD5(NSString *input) {
         if (times <= 0) times = 1;
         times = MIN(times, 3);
         [self_ drawMachineScene:@"ipDrawMachine" remaining:times done:done];
+    }];
     }];
 }
 
@@ -800,6 +824,142 @@ static NSString *AFManorMD5(NSString *input) {
                        dispatch_get_main_queue(), ^{
             [self_ drawMachineScene:scene remaining:remaining - 1 done:done];
         });
+    }];
+}
+
+
+#pragma mark 抽抽乐机会任务
+
+/// 抽抽乐机会任务：`listFarmTask(taskSceneCode)` → TODO 先 `finishTask` 申报、失败再用 bizKey 走
+/// `doFarmTask` → 每条结束都尝试领奖（对应 AntFarm.java:3409 doFarmDrawTask）。
+/// 「去杂货铺逛 15s / 玩小游戏」这类要真页面的任务服务端通常拒绝申报，这里只记 ⓘ 跳过。
+- (void)runDrawTasks:(NSString *)taskSceneCode then:(void (^)(void))then {
+    NSMutableDictionary *body = [NSMutableDictionary dictionary];
+    body[@"requestType"] = @"NORMAL";
+    body[@"sceneCode"] = @"ANTFARM";
+    body[@"signSceneCode"] = @"";
+    body[@"source"] = @"H5";
+    body[@"taskSceneCode"] = taskSceneCode;
+    body[@"topTask"] = @"";
+
+    __weak typeof(self) weakSelf = self;
+    [self send:@"com.alipay.antfarm.listFarmTask" body:body tag:@"manor_draw_tasks"
+          then:^(BOOL ok, NSDictionary *p) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) { then(); return; }
+        NSArray *tasks = AFManorArrayOf(p[@"farmTaskList"]);
+        if (!ok || !tasks.count) { then(); return; }
+
+        NSMutableArray *queue = [NSMutableArray array];
+        for (NSDictionary *task in tasks) {
+            if (![task isKindOfClass:[NSDictionary class]]) continue;
+            if ([AFManorStringOf(task[@"taskStatus"]) isEqualToString:@"RECEIVED"]) continue;
+            if (!AFManorStringOf(task[@"taskId"]).length) continue;
+            [queue addObject:task];
+            if (queue.count >= 6) break;
+        }
+        if (!queue.count) { then(); return; }
+
+        [self_ log:[NSString stringWithFormat:@"抽抽乐任务：%@ 共 %lu 条待处理",
+                    [taskSceneCode isEqualToString:@"ANTFARM_IP_DRAW_TASK"] ? @"金豆场" : @"每日场",
+                    (unsigned long)queue.count]];
+        [self_ runDrawTaskAt:0 queue:queue sceneCode:taskSceneCode done:then];
+    }];
+}
+
+- (void)runDrawTaskAt:(NSUInteger)index
+                queue:(NSArray *)queue
+            sceneCode:(NSString *)taskSceneCode
+                 done:(void (^)(void))done {
+    if (index >= queue.count) { done(); return; }
+    NSDictionary *task = queue[index];
+    NSString *title = AFManorStringOf(task[@"title"]);
+    NSString *taskId = AFManorStringOf(task[@"taskId"]);
+    NSString *bizKey = AFManorStringOf(task[@"bizKey"]);
+    NSString *awardType = AFManorStringOf(task[@"awardType"]);
+    BOOL finished = [AFManorStringOf(task[@"taskStatus"]) isEqualToString:@"FINISHED"];
+
+    __weak typeof(self) weakSelf = self;
+    void (^next)(void) = ^{
+        typeof(self) self_ = weakSelf;
+        if (!self_) { done(); return; }
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(700 * NSEC_PER_MSEC)),
+                       dispatch_get_main_queue(), ^{
+            [self_ runDrawTaskAt:index + 1 queue:queue sceneCode:taskSceneCode done:done];
+        });
+    };
+
+    if (finished) {
+        [self claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
+        return;
+    }
+
+    // TODO：finishTask 的 taskType 字段上游传的就是 taskId（AntFarmRpcCall.finishTask(taskId, taskSceneCode)）。
+    NSMutableDictionary *fin = [NSMutableDictionary dictionary];
+    fin[@"outBizNo"] = [NSString stringWithFormat:@"%@_%lld_%@",
+                        taskId,
+                        (long long)([[NSDate date] timeIntervalSince1970] * 1000),
+                        AFManorRandomHex8()];
+    fin[@"requestType"] = @"RPC";
+    fin[@"sceneCode"] = taskSceneCode;
+    fin[@"source"] = @"ADBASICLIB";
+    fin[@"taskType"] = taskId;
+
+    [self send:@"com.alipay.antiep.finishTask" body:fin tag:@"manor_draw_task_fin"
+          then:^(BOOL ok, NSDictionary *p) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) { done(); return; }
+        if (ok) {
+            [self_ log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
+            [self_ claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
+            return;
+        }
+        if (!bizKey.length) {
+            [self_ log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
+            next();
+            return;
+        }
+        NSMutableDictionary *fb = AFManorBody(@"H5", nil);
+        fb[@"bizKey"] = bizKey;
+        [self_ send:@"com.alipay.antfarm.doFarmTask" body:fb tag:@"manor_draw_task_biz"
+              then:^(BOOL ok2, NSDictionary *p2) {
+            typeof(self) s2 = weakSelf;
+            if (!s2) { done(); return; }
+            if (ok2) {
+                [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
+                [s2 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
+            } else {
+                [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端要求真页面操作）", title]];
+                next();
+            }
+        }];
+    }];
+}
+
+- (void)claimDrawTaskAward:(NSString *)taskId
+                 awardType:(NSString *)awardType
+                 sceneCode:(NSString *)taskSceneCode
+                     title:(NSString *)title
+                      then:(void (^)(void))then {
+    NSMutableDictionary *body = [NSMutableDictionary dictionary];
+    body[@"awardType"] = awardType ?: @"";
+    body[@"requestType"] = @"RPC";
+    body[@"sceneCode"] = @"ANTFARM";
+    body[@"source"] = @"H5";
+    body[@"taskId"] = taskId;
+    body[@"taskSceneCode"] = taskSceneCode;
+
+    __weak typeof(self) weakSelf = self;
+    [self send:@"com.alipay.antfarm.receiveFarmTaskAward" body:body tag:@"manor_draw_award"
+          then:^(BOOL ok, NSDictionary *p) {
+        typeof(self) self_ = weakSelf;
+        if (self_ && ok) {
+            NSInteger times = AFManorIntOf(p[@"drawTimes"], -1);
+            [self_ log:(times > 0
+                       ? [NSString stringWithFormat:@"抽抽乐机会 ✔ %@（现有 %ld 次）", title, (long)times]
+                       : [NSString stringWithFormat:@"抽抽乐机会 ✔ %@", title])];
+        }
+        then();
     }];
 }
 
