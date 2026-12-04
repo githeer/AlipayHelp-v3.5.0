@@ -257,6 +257,10 @@ static NSString *AFV4JSONString(id obj) {
 static NSInteger const kAFV4SceneScanBudget = 4000;
 
 - (NSSet<NSString *> *)afv4_sceneKeysInResponse:(id)response {
+    // 3.5.9：只认顶层键（回包根字典 + resData 字典 + data 字典）。
+    // 以前按深度 ≤4 的全树 BFS，会把 charity 回包里深层的 awardInfo / donation 也翻出来，
+    // 于是 getCharityAccount 的回包被误判成 minerFinish（真机日志已复现），进而调用错 handler。
+    // 二进制的 find:in: 只做一层键查找，这里按同一口径收紧，O(顶层键数)。
     static NSArray<NSString *> *sceneKeys = nil;
     static NSSet<NSString *> *sceneKeySet = nil;
     static dispatch_once_t once;
@@ -267,41 +271,23 @@ static NSInteger const kAFV4SceneScanBudget = 4000;
         sceneKeySet = [NSSet setWithArray:sceneKeys];
     });
     NSMutableSet<NSString *> *found = [NSMutableSet set];
-    if (!response) return found;
+    if (![response isKindOfClass:[NSDictionary class]]) return found;
 
-    NSMutableArray<NSArray *> *queue = [NSMutableArray arrayWithObject:@[response, @0]];
-    NSInteger budget = kAFV4SceneScanBudget;
-    while (queue.count > 0 && budget > 0) {
-        NSArray *item = queue.firstObject;
-        [queue removeObjectAtIndex:0];
-        id obj = item[0];
-        NSInteger depth = [item[1] integerValue];
-        budget--;
-
-        if ([obj isKindOfClass:[NSDictionary class]]) {
-            NSDictionary *d = (NSDictionary *)obj;
-            for (NSString *k in d) {
-                if ([sceneKeySet containsObject:k]) [found addObject:k];
-                if (depth >= 4) continue;
-                id v = d[k];
-                if ([v isKindOfClass:[NSDictionary class]]) {
-                    [queue addObject:@[v, @(depth + 1)]];
-                } else if ([v isKindOfClass:[NSArray class]]) {
-                    NSArray *arr = (NSArray *)v;
-                    NSUInteger limit = MIN(arr.count, (NSUInteger)40);
-                    for (NSUInteger i = 0; i < limit; i++) {
-                        [queue addObject:@[arr[i], @(depth + 1)]];
-                    }
-                }
-            }
-        } else if ([obj isKindOfClass:[NSArray class]]) {
-            NSArray *arr = (NSArray *)obj;
-            NSUInteger limit = MIN(arr.count, (NSUInteger)40);
-            for (NSUInteger i = 0; i < limit; i++) {
-                [queue addObject:@[arr[i], @(depth + 1)]];
-            }
+    void (^collect)(NSDictionary *) = ^(NSDictionary *dict) {
+        if (![dict isKindOfClass:[NSDictionary class]]) return;
+        for (NSString *k in dict) {
+            if ([sceneKeySet containsObject:k]) [found addObject:k];
         }
+    };
+    collect((NSDictionary *)response);
+    id resData = ((NSDictionary *)response)[@"resData"];
+    if ([resData isKindOfClass:[NSDictionary class]]) {
+        collect((NSDictionary *)resData);
+        id data = ((NSDictionary *)resData)[@"data"];
+        if ([data isKindOfClass:[NSDictionary class]]) collect((NSDictionary *)data);
     }
+    id topData = ((NSDictionary *)response)[@"data"];
+    if ([topData isKindOfClass:[NSDictionary class]]) collect((NSDictionary *)topData);
     return found;
 }
 
@@ -364,7 +350,15 @@ static NSInteger const kAFV4SceneScanBudget = 4000;
 
     // 3.5.3：不再为每个 unknown 回包写一条日志（日志面板/磁盘写入也是主线程开销；
     // 真机日志里 5 秒内出现 5 条 scene=unknown op=unknown 纯属噪声）。
-    if (scene.length > 0 || sLastOp.length > 0) {
+    // 3.5.9：同一 (scene, op) 2 秒内只记一条。真机上同一 RPC 会连发多条回包
+    // （H5 重试/分片），此前每条都写日志，既刷屏又增加主线程开销。
+    static NSTimeInterval sLastClassifyLogAt = 0;
+    static NSString *sLastClassifyLogKey = nil;
+    NSString *classifyKey = [NSString stringWithFormat:@"%@|%@", scene ?: @"unknown", sLastOp ?: @"unknown"];
+    NSTimeInterval classifyNow = [[NSDate date] timeIntervalSince1970];
+    if (![sLastClassifyLogKey isEqualToString:classifyKey] || classifyNow - sLastClassifyLogAt >= 2.0) {
+        sLastClassifyLogKey = [classifyKey copy];
+        sLastClassifyLogAt = classifyNow;
         [[AntForestManager sharedInstance] recordStage:[NSString stringWithFormat:
             @"v4 插件 · 响应归类 scene=%@ op=%@", scene ?: @"unknown", sLastOp ?: @"unknown"]];
     }

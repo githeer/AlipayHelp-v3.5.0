@@ -209,3 +209,8 @@ grep -qF '今日已失败过（本轮只尝试 1 次）' antforest/AntForestMana
 # --- 3.5.8: 设置页开关归位 + 统计字号 + 保活双绑定（结构细节由 tools/check_settings_layout.py 校验） ---
 grep -qF '自动能量雨' PortEntryV3328Merged.m || fail "auto-rain row missing"
 grep -qF 'monospacedDigitSystemFontOfSize:13' PortEntryV3328Merged.m || fail "stats label font not reduced"
+
+# --- 3.5.9: 场景判定只看顶层键 + 归类日志 2 秒去重 ---
+grep -qF '只认顶层键' RecoveredV4012/classes/AFV4Modules.m || fail "scene scan not top-level"
+if grep -qF 'if (depth >= 4) continue;' RecoveredV4012/classes/AFV4Modules.m; then fail "deep scene BFS came back"; fi
+grep -qF 'sLastClassifyLogKey' RecoveredV4012/classes/AFV4Modules.m || fail "classify log not throttled"

@@ -2189,3 +2189,21 @@ rewardAmount / minerInfo / awardInfo / supportAgriInfo / drawAsset|drawResultLis
    才激活（`refresh` / `activateIfNeeded`），但此前 `toggleAutoCollect:` 不触发 `refresh`，
    关掉「自动收取」后音频保活要等下次前后台切换才停。现在两个开关任一切换都会立刻 `refresh`。
 
+## 74. 3.5.9：场景判定只看顶层键（修 writer 误判）+ 归类日志去重
+
+真机日志证据（2026-12-04 09:07:47–51）：
+
+```
+v4 插件 · 响应归类 scene=minerFinish op=com.alipay.antfarm.getCharityAccount
+v4 插件 · 响应归类 scene=unknown    op=com.alipay.antfarm.getCharityAccount   （连续多条）
+```
+
+1. **误判原因**：3.5.3 引入的 `afv4_sceneKeysInResponse:` 是深度 ≤4 的全树 BFS，
+   会把 `getCharityAccount` 回包里深层的 `awardInfo`/`donation` 等键也翻出来，
+   于是 charity 回包被分派到 `handleMinerFinishResponse:`（错 handler，可能写错当日状态）。
+   二进制的 `find:in:` 只做一层键查找 → 改为只读「回包根字典 + `resData` + `data`」顶层键。
+2. **日志去重**：同一 `(scene, op)` 2 秒内只写一条。真机上 H5 会为同一 RPC 连发多条回包，
+   此前每条都 `recordStage`（日志面板刷新 + 磁盘写，均主线程）。
+3. 闸门：`check_v4012_settings.sh` 断言「只认顶层键」注释存在、禁止 `if (depth >= 4) continue;` 回归、
+   要求 `sLastClassifyLogKey` 存在（共 +3）。
+
