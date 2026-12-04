@@ -7,8 +7,7 @@
 #import "AntForestManager.h"
 #include <stdlib.h>
 
-// 与既有发包实现同一套 headers；业务 operation 的 source 由各模块写在 body 里。
-static NSString *const kAFGWHeaderSource = @"chInfo_ch_appcenter__chsub_9patch";
+// 业务 operation 的 source 写在各自 body 里；报文体本身照抄宿主形状，不额外加 headers。
 
 static NSString *AFGWJSONString(id obj) {
     if (!obj) return @"[]";
@@ -33,9 +32,13 @@ static NSString *AFGWRandom15(void) {
 
 @interface AFRpcGateway ()
 @property (nonatomic, strong) NSMutableDictionary<NSString *, NSMutableDictionary *> *pending;
+// 未命中回包只记前 12 条，避免页面一刷新就刷屏。
+@property (nonatomic, assign) NSInteger orphanLogged;
 // 先声明再使用：dispatchResponse: 里同步判定，晚于本方法定义会退化成未知 selector（ARC 下 id→BOOL 直接报错）。
 - (BOOL)afgw_successOf:(NSDictionary *)payload;
 - (NSString *)afgw_errorTextOf:(NSDictionary *)payload;
+- (NSDictionary *)afgw_responseDictFrom:(id)response;
+- (void)afgw_noteOrphanResponse:(NSString *)key;
 @end
 
 @implementation AFRpcGateway
@@ -106,14 +109,17 @@ static NSString *AFGWRandom15(void) {
         return NO;
     }
 
-    NSString *cbId = [NSString stringWithFormat:@"rpc_af_gw_%@_%@",
-                      tag.length ? tag : @"op", AFGWRandom15()];
+    // callbackId 必须和宿主自己发的报文同构：`rpc_<毫秒时间戳>.<随机数>`。
+    // 3.5.8 里能稳定收到回包的庄园请求（enterFarm/feedAnimal/syncAnimalStatus）全是这个形状；
+    // 自造的 `rpc_af_gw_<tag>_<rand>` 在前端 rpc 分发里收不到回包（真机实测 3 个 flow 全 timeout）。
+    // tag 只用于本进程内按前缀取消，不参与回包匹配，所以不需要出现在 id 里。
+    long long cbMs = (long long)([[NSDate date] timeIntervalSince1970] * 1000);
+    NSString *cbId = [NSString stringWithFormat:@"rpc_%lld.%@", cbMs, AFGWRandom15()];
+    // 报文体同样照抄宿主自己的形状：庄园这一族报文没有 headers 字段，多塞 headers 会被前端 rpc 处理链丢掉。
     NSString *message = [NSString stringWithFormat:
         @"[{\"handlerName\":\"rpc\",\"data\":{\"operationType\":\"%@\",\"showError\":false,"
-         "\"showLoading\":false,\"headers\":{\"source\":\"%@\",\"ags-source\":\"%@\"},"
-         "\"requestData\":%@,\"getResponse\":true},\"callbackId\":\"%@\"}]",
-        operation, kAFGWHeaderSource, kAFGWHeaderSource,
-        AFGWJSONString(body ? @[body] : @[]), cbId];
+         "\"showLoading\":false,\"requestData\":%@,\"getResponse\":true},\"callbackId\":\"%@\"}]",
+        operation, AFGWJSONString(body ? @[body] : @[]), cbId];
 
     NSMutableDictionary *entry = [NSMutableDictionary dictionary];
     entry[@"operation"] = [operation copy];
@@ -146,8 +152,8 @@ static NSString *AFGWRandom15(void) {
 }
 
 - (void)dispatchResponse:(id)response {
-    if (![response isKindOfClass:[NSDictionary class]]) return;
-    NSDictionary *dict = (NSDictionary *)response;
+    NSDictionary *dict = [self afgw_responseDictFrom:response];
+    if (!dict) return;
     id respId = dict[@"responseId"] ?: dict[@"callbackId"];
     if (respId == nil) return;
     NSString *key = [respId isKindOfClass:[NSString class]]
@@ -159,7 +165,34 @@ static NSString *AFGWRandom15(void) {
         entry = self.pending[key];
         if (entry) [self.pending removeObjectForKey:key];
     }
-    if (!entry) return;
+
+    // 兜底 1：前端有时回的是自己的 responseId 而不是原 callbackId。回包里一般带着 operationType，
+    // 只要当前只有一条同 operation 的在飞请求，就可以安全认领（多请求时宁可超时也不猜错）。
+    if (!entry) {
+        NSString *operation = dict[@"operationType"];
+        if (operation.length) {
+            NSString *matchedKey = nil;
+            NSInteger hits = 0;
+            @synchronized(self) {
+                for (NSString *k in self.pending) {
+                    NSMutableDictionary *item = self.pending[k];
+                    if ([item[@"operation"] isEqualToString:operation]) {
+                        matchedKey = k;
+                        hits++;
+                    }
+                }
+                if (hits == 1 && matchedKey) {
+                    entry = self.pending[matchedKey];
+                    [self.pending removeObjectForKey:matchedKey];
+                }
+            }
+        }
+    }
+
+    if (!entry) {
+        [self afgw_noteOrphanResponse:key];
+        return;
+    }
 
     NSDictionary *payload = [AFRpcGateway payloadOf:dict];
     BOOL ok = [self afgw_successOf:payload];
@@ -171,6 +204,39 @@ static NSString *AFGWRandom15(void) {
             block(ok, payload, reason);
         });
     }
+}
+
+- (NSDictionary *)afgw_responseDictFrom:(id)response {
+    if ([response isKindOfClass:[NSDictionary class]]) return (NSDictionary *)response;
+    if ([response isKindOfClass:[NSArray class]]) {
+        for (id item in (NSArray *)response) {
+            if ([item isKindOfClass:[NSDictionary class]]) return (NSDictionary *)item;
+        }
+        return nil;
+    }
+    // 有些回包在 transformResponseData: 里是 JSON 字符串（不是字典）；不解析就会永远匹配不上。
+    if ([response isKindOfClass:[NSString class]] || [response isKindOfClass:[NSData class]]) {
+        NSData *data = [response isKindOfClass:[NSData class]]
+            ? (NSData *)response
+            : [(NSString *)response dataUsingEncoding:NSUTF8StringEncoding];
+        if (!data.length) return nil;
+        id parsed = [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
+        if ([parsed isKindOfClass:[NSDictionary class]]) return (NSDictionary *)parsed;
+        if ([parsed isKindOfClass:[NSArray class]]) {
+            for (id item in (NSArray *)parsed) {
+                if ([item isKindOfClass:[NSDictionary class]]) return (NSDictionary *)item;
+            }
+        }
+    }
+    return nil;
+}
+
+// 回包 id 没命中时记一条：真机上 timeout 到底有没有回包、回包 id 长什么样，只能靠这条日志判断。
+- (void)afgw_noteOrphanResponse:(NSString *)key {
+    if (self.orphanLogged >= 12) return;
+    self.orphanLogged += 1;
+    NSString *preview = key.length > 48 ? [key substringToIndex:48] : key;
+    [[AntForestManager sharedInstance] addLog:[NSString stringWithFormat:@"网关 · 回包未匹配：%@", preview]];
 }
 
 - (BOOL)afgw_successOf:(NSDictionary *)payload {
