@@ -15,6 +15,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Read version from Makefile
+        id: ver
+        run: |
+          v=$(sed -n 's/^VERSION[[:space:]]*:=[[:space:]]*//p' AlipayHelp/rebuild/Makefile | head -1 | tr -d '\r' | tr -d ' ')
+          if [ -z "$v" ]; then echo "VERSION not found in Makefile" >&2; exit 1; fi
+          echo "value=$v" >> "$GITHUB_OUTPUT"
+          echo "building alipayHelp $v"
+
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
@@ -74,7 +82,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alipayHelp-3.5.10
+          name: alipayHelp-${{ steps.ver.outputs.value }}
           path: AlipayHelp/rebuild/build/*.dylib
           if-no-files-found: error
 
@@ -82,8 +90,8 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.5.10-test-${{ github.run_number }}
-          name: alipayHelp 3.5.10 test build ${{ github.run_number }}
+          tag_name: v${{ steps.ver.outputs.value }}-test-${{ github.run_number }}
+          name: alipayHelp ${{ steps.ver.outputs.value }} test build ${{ github.run_number }}
           prerelease: true
           body: |
             Automated test build from commit ${{ github.sha }}.
@@ -91,5 +99,5 @@ jobs:
             - 定位优先 + 低幅白噪声 + 30 秒心跳
             - 移除 ImmortalizerJailed，仅注入本 dylib
           files: |
-            AlipayHelp/rebuild/build/alipayHelp-3.5.10.dylib
-            AlipayHelp/rebuild/build/alipayHelp-3.5.10-iOS14.dylib
+            AlipayHelp/rebuild/build/alipayHelp-${{ steps.ver.outputs.value }}.dylib
+            AlipayHelp/rebuild/build/alipayHelp-${{ steps.ver.outputs.value }}-iOS14.dylib
