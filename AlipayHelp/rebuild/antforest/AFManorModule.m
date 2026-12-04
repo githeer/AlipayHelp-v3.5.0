@@ -354,6 +354,10 @@ static NSString *AFManorMD5(NSString *input) {
                      title:(NSString *)title
                    attempt:(NSInteger)attempt
                       then:(void (^)(void))then;
+- (void)repeatBrowseTask:(NSDictionary *)task
+               sceneCode:(NSString *)taskSceneCode
+                   round:(NSInteger)round
+                    then:(void (^)(void))then;
 - (void)queryDrawMachineOtherScenes:(NSString *)otherScenes
                               scene:(NSString *)scene
                                then:(void (^)(NSDictionary *info))then;
@@ -1030,7 +1034,14 @@ static NSString *AFManorMD5(NSString *input) {
             if (!s1) { done(); return; }
             if (ok) {
                 [s1 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
-                [s1 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
+                BOOL browse = AFManorTaskJumpURL(task).length > 0;
+                void (^afterClaim)(void) = ^{
+                    typeof(self) s3 = weakSelf;
+                    if (!s3) { done(); return; }
+                    if (browse) [s3 repeatBrowseTask:task sceneCode:taskSceneCode round:2 then:next];
+                    else next();
+                };
+                [s1 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:afterClaim];
                 return;
             }
             NSString *finWhy = [AFRpcGateway errorTextOfPayload:p];
@@ -1071,7 +1082,7 @@ static NSString *AFManorMD5(NSString *input) {
     }
 
     NSInteger dwellSec = AFManorSecondsInTitle(title);
-    if (dwellSec <= 0) dwellSec = 8;
+    if (dwellSec <= 0) dwellSec = 15;
     AFManorSilentPrefetch(jumpUrl);
     [self log:[NSString stringWithFormat:@"抽抽乐任务 · 停留 %lds「%@」→ %@",
               (long)dwellSec, title, [NSURL URLWithString:jumpUrl].host ?: @"页面"]];
@@ -1092,6 +1103,51 @@ static NSString *AFManorMD5(NSString *input) {
                        title:title
                      attempt:0
                         then:then];
+}
+
+/// 同一块抽抽乐每天给 3 次「逛一逛」机会，但任务列表只列一条、进度只在页面上；
+/// 因此对浏览类任务续做第 2、3 次：预热 → 停够 → 申报，服务端不再接受就立刻停。
+- (void)repeatBrowseTask:(NSDictionary *)task
+               sceneCode:(NSString *)taskSceneCode
+                   round:(NSInteger)round
+                    then:(void (^)(void))then {
+    if (round > 3) { then(); return; }
+    NSString *title = AFManorStringOf(task[@"title"]);
+    NSString *taskId = AFManorStringOf(task[@"taskId"]);
+    NSString *jumpUrl = AFManorTaskJumpURL(task);
+    if (!jumpUrl.length || !taskId.length) { then(); return; }
+
+    NSInteger dwell = AFManorSecondsInTitle(title);
+    if (dwell <= 0) dwell = 15;
+    AFManorSilentPrefetch(jumpUrl);
+
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((dwell + 2) * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{
+        typeof(self) self_ = weakSelf;
+        if (!self_) { then(); return; }
+        NSMutableDictionary *fin = [NSMutableDictionary dictionary];
+        fin[@"outBizNo"] = [NSString stringWithFormat:@"%@_%lld_%@",
+                            taskId,
+                            (long long)([[NSDate date] timeIntervalSince1970] * 1000),
+                            AFManorRandomHex8()];
+        fin[@"requestType"] = @"RPC";
+        fin[@"sceneCode"] = taskSceneCode;
+        fin[@"source"] = @"ADBASICLIB";
+        fin[@"taskType"] = taskId;
+        [self_ sendQuiet:@"com.alipay.antiep.finishTask" body:fin tag:@"manor_draw_task_rep"
+                 then:^(BOOL ok, NSDictionary *p) {
+            typeof(self) s = weakSelf;
+            if (!s) { then(); return; }
+            if (!ok) {
+                [s log:[NSString stringWithFormat:@"抽抽乐任务 · 「%@」已做满 %ld 次", title, (long)(round - 1)]];
+                then();
+                return;
+            }
+            [s log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 第 %ld 次「%@」", (long)round, title]];
+            [s repeatBrowseTask:task sceneCode:taskSceneCode round:round + 1 then:then];
+        }];
+    });
 }
 
 - (void)claimDrawTaskAward:(NSString *)taskId
