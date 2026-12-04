@@ -1,4 +1,4 @@
-﻿import struct, sys
+import struct, sys
 
 P = r"E:\Downloads\AntForestTrollFools-main\main\AntForestPort-v4.0.12-ci.dylib"
 data = open(P, "rb").read()

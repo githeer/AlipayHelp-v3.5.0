@@ -24,6 +24,7 @@ GATES = [
     ("braces:Manager", ["python3", "tools/check_braces.py", "rebuild/antforest/AntForestManagerV3328Merged.m"]),
     ("rain-overlay", ["python3", "tools/portentry_overlay.py", "--check", "--quiet"]),
     ("overlay-selftest", ["python3", "tools/selftest_overlay.py"]),
+    ("encoding", ["python3", "tools/check_encoding.py"]),
     ("imports", ["python3", "tools/check_imports.py"]),
     ("objc-refs", ["python3", "tools/check_objc_refs.py"]),
     ("link-symbols", ["python3", "tools/check_link_symbols.py"]),

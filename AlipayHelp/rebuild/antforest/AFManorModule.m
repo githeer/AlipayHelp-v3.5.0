@@ -670,7 +670,7 @@ static NSString *AFManorMD5(NSString *input) {
 
 #pragma mark Flow · 5 装扮抽抽乐
 
-﻿- (void)flowDrawMachine:(void (^)(void))done {
+- (void)flowDrawMachine:(void (^)(void))done {
     void (^once)(void) = [self onceGuard:done];
     // 两个抽奖机各可连抽：Sesame-M 用 query 回包的 drawTimes 决定次数（AntFarm.java:3393）。
     [self guardTimeout:once seconds:30];
