@@ -7,7 +7,7 @@
 
 - 当前 `3.5.8` 的主要内容：把「收取自己能量」「自动能量雨」两个开关从日志页移进功能设置（位于好友浇水与自动复活之间）、日志页「今日/累计」统计字号 18→13、后台保活与「后台循环 + 自动收取」双绑定（任一开关关闭立即释放定位/音频/后台任务）。3.5.8 起保活优先使用 `location` 后台模式（iOS 17 配合 `CLBackgroundActivitySession`），定位不可用时回退低幅白噪声，并增加 30 秒心跳日志用于判断进程是否被挂起。
 
-## 3.5.10 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
+## 3.5.11 模块化移植：蚂蚁庄园 + 神奇物种 + 模块抽屉柜
 
 按 `references/SESAME-M-ASSESSMENT.md` 的结论开始逐模块移植，已接入庄园与物种两个模块。这一版**没有逐行翻译**
 GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070202.46"`）、`AntFarm.java`、
@@ -57,7 +57,9 @@ GPL 代码，只按 Sesame-M 的 `AntFarmRpcCall.java`（`VERSION = "1.8.2302070
 
 - 每次改动都递增一个版本号（`3.5.1` → `3.5.2` → …），**版本号同时体现在产物文件名里**：
   `build/alipayHelp-<版本>.dylib`、`build/alipayHelp-<版本>-iOS14.dylib`、CI artifact `<版本>`。
-- 唯一来源是 `rebuild/Makefile` 的 `VERSION`；改完记得同步 `.github/workflows/build.yml` 的 artifact 名与本节上方的发布身份。
+- 唯一来源是 `rebuild/Makefile` 的 `VERSION`；CI 的 artifact 名、release tag 与产物路径都由
+  `steps.ver.outputs.value` 现读 Makefile 得到（`tools/check_ci_paths.py` 校验这条链路），因此**只改 Makefile 一处**，
+  再同步设置面板的「当前版本：v…」显示即可。
 - 当前 `3.5.5` 的主要内容：日志面板按 4.0.12 的做法加了「全部 / 森林 / 庄园 / 农场」四个 tab（对齐二进制文案 `森林记录`/`庄园记录`/`农场记录`/`全部记录` 与 `全部 %ld` 计数），每类有独立空状态提示；其余同 3.5.3 —— 把 `dispatchResponse:` 的 12 次全树递归查找改成一次有界 BFS（深度 ≤4、节点 ≤4000），修掉真机上「森林/庄园回包后主线程卡 3–4 秒」；并停止对 unknown 回包逐条写日志。其余同 3.5.2 —— 设置面板补齐 v4「v4 新移植」10 行开关（3.5.1 之前这些行只写进了未展示的 Goddess 面板，实际设置界面是 `AntForestSettingsPanel`）；其余同 3.5.1 —— 能量雨采集器 v2（多 canvas / `bufferData` / 合成 UITouch / 网格兜底 / 2s 入口延迟 + 两帧确认）与 v4.0.12 融合层（见下）。 3.5.5 修掉真机日志里两处显示问题：保活倒计时不再打印 DBL_MAX 的 309 位数字（归一化为「不受限」），蚂蚁庄园同一次投喂不再写两条矛盾日志。
 
 ## v4.0.12 融合层（本仓库增量）

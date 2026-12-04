@@ -86,12 +86,29 @@ if not vm:
     print("[CI] FAILED Makefile has no VERSION")
     sys.exit(1)
 version = vm.group(1)
-if ("name: alipayHelp-" + version) not in wf:
-    print(f"[CI] FAILED workflow upload artifact name must follow VERSION {version}")
-    sys.exit(1)
-if ("v" + version + "-test") not in wf:
-    print(f"[CI] FAILED workflow release tag must follow VERSION {version}")
-    sys.exit(1)
-print(f"[CI] artifact/tag names follow VERSION {version}")
+_TEMPLATE = "${{ steps.ver.outputs.value }}"
+if _TEMPLATE in wf:
+    # 版本号由 workflow 现读 Makefile（单一来源）：确认读取步骤真的解析 VERSION，
+    # 且产物/标签都引用这个 step 输出，避免模板写错后静默发布旧名字。
+    reads_makefile = bool(re.search(
+        r"sed -n 's/\^VERSION.*Makefile", wf)) and 'echo "value=$v" >> "$GITHUB_OUTPUT"' in wf
+    if not reads_makefile:
+        print("[CI] FAILED workflow templates the version but does not read VERSION from Makefile")
+        sys.exit(1)
+    if ("name: alipayHelp-" + _TEMPLATE) not in wf:
+        print("[CI] FAILED templated upload artifact name must use steps.ver.outputs.value")
+        sys.exit(1)
+    if ("v" + _TEMPLATE + "-test-") not in wf:
+        print("[CI] FAILED templated release tag must use steps.ver.outputs.value")
+        sys.exit(1)
+    print(f"[CI] artifact/tag names derive from Makefile VERSION (templated, now {version})")
+else:
+    if ("name: alipayHelp-" + version) not in wf:
+        print(f"[CI] FAILED workflow upload artifact name must follow VERSION {version}")
+        sys.exit(1)
+    if ("v" + version + "-test") not in wf:
+        print(f"[CI] FAILED workflow release tag must follow VERSION {version}")
+        sys.exit(1)
+    print(f"[CI] artifact/tag names follow VERSION {version}")
 
 print("[CI] ok")
