@@ -304,6 +304,8 @@ static NSString *AFManorMD5(NSString *input) {
 // 当前 bridge 能不能真正收发庄园 RPC：在「星星球」这类子页上绑到的 bridge 不回包，
 // 拿不到 enterFarm 回包时就把整轮跳掉，别让每个 flow 各等 20 秒。
 @property (nonatomic, assign) BOOL bridgeUsable;
+// 跳过原因的去重日志：体检每 15 秒一次，同一个原因不能每轮都刷屏。
+@property (nonatomic, strong) NSMutableDictionary<NSString *, NSNumber *> *onceLogMap;
 @end
 
 // 私有方法前置声明：实现都写在本文件下方，先声明可避免旧 clang 把未声明的 selector
@@ -322,6 +324,7 @@ static NSString *AFManorMD5(NSString *input) {
 - (void (^)(void))onceGuard:(void (^)(void))done;
 - (void)guardTimeout:(void (^)(void))once seconds:(double)seconds;
 - (void)log:(NSString *)text;
+- (void)logOnce:(NSString *)text key:(NSString *)key seconds:(NSTimeInterval)seconds;
 - (NSString *)userId;
 - (void)sendBatch:(NSArray<NSDictionary *> *)requests
             index:(NSInteger)index
@@ -465,13 +468,28 @@ static NSString *AFManorMD5(NSString *input) {
 
 - (void)runAutoFlowsIfNeeded {
     BOOL anyOn = NO;
+    NSMutableArray<NSString *> *onKeys = [NSMutableArray array];
     for (NSDictionary *row in AFManorTable()) {
-        if ([self switchOn:row[@"key"]]) { anyOn = YES; break; }
+        NSString *key = row[@"key"];
+        if ([self switchOn:key]) {
+            anyOn = YES;
+            [onKeys addObject:key];
+        }
     }
-    if (!anyOn) return;
+    if (!anyOn) {
+        [self logOnce:@"庄园模块：抽屉柜里庄园的开关都是关的，自动轮次没有启动（去「模块抽屉柜 → 蚂蚁庄园」打开需要的项，或点「立即执行一次」）"
+                  key:@"manor-off" seconds:1800];
+        return;
+    }
     // 庄园体检由 manager 每 15 秒触发一次；自动轮次必须自带长冷却，否则签到/收爱心蛋会连发。
     NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
-    if (self.lastAutoRunAt > 0 && now - self.lastAutoRunAt < 600) return;
+    if (self.lastAutoRunAt > 0 && now - self.lastAutoRunAt < 600) {
+        NSInteger left = (NSInteger)(600 - (now - self.lastAutoRunAt));
+        [self logOnce:[NSString stringWithFormat:@"庄园模块：上一轮刚跑过，冷却还剩 %ld 秒（开关：%@）",
+                        (long)left, [onKeys componentsJoinedByString:@","]]
+                  key:@"manor-cool" seconds:300];
+        return;
+    }
     [self runAutoFlowsForce:NO];
 }
 
@@ -611,6 +629,17 @@ static NSString *AFManorMD5(NSString *input) {
 - (void)log:(NSString *)text {
     if (!text.length) return;
     [[AntForestManager sharedInstance] addLog:text];
+}
+
+/// 同一个原因在 seconds 内只记一次，避免 15 秒一次的体检把日志刷满。
+- (void)logOnce:(NSString *)text key:(NSString *)key seconds:(NSTimeInterval)seconds {
+    if (!text.length) return;
+    if (!self.onceLogMap) self.onceLogMap = [NSMutableDictionary dictionary];
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    NSNumber *last = self.onceLogMap[key ?: text];
+    if (last && now - last.doubleValue < seconds) return;
+    self.onceLogMap[key ?: text] = @(now);
+    [self log:text];
 }
 
 - (NSString *)userId {
