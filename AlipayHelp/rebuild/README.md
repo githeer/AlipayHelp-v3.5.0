@@ -366,3 +366,7 @@ Issue 请附上：
 
 - 3.6.5 的 sendDoFarmTaskTimes: 里 dispatch_after(...) 的 block 尾部误写成 }];，clang 报 AFManorModule.m:738:10: error: expected ')'，并级联出文件尾 1712:5: error: expected ']'。
 - 已改为 });，并把 	imes - 1 用括号包住（[obj msg:a - 1 b:c] 里的 - 会被当成二元消息选择器）。
+### 3.6.7：定时任务可诊断（调度心跳 / 上次触发）
+
+- checkScheduledCollect 每 5 分钟写一次心跳（AFSchedBeatSec/AFSchedBeatHM），到点触发时写 AFSchedLastFire 并记「定时任务 · 触发 07:00（自动收取=1，森林桥接=0，海洋桥接=0）」。
+- 回到前台时补一行「定时任务 · 调度心跳 @HH:mm / 上次触发 …」，用来区分「进程整夜没活」与「活着但森林页 bridge 没绑定」。

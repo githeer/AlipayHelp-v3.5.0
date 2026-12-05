@@ -142,6 +142,13 @@ dispatch_queue_t globalSerialQueueTest;
         
         [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification * _Nonnull note) {
             [afm checkAndResetTodayEnergyIfNeeded];
+            {
+                NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+                NSString *beat = [d stringForKey:@"AFSchedBeatHM"];
+                NSString *fire = [d stringForKey:@"AFSchedLastFire"];
+                [afm recordStage:[NSString stringWithFormat:@"定时任务 · 调度心跳 @%@ / 上次触发 %@",
+                                   beat.length ? beat : @"无", fire.length ? fire : @"无"]];
+            }
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(500 * NSEC_PER_MSEC)), dispatch_get_main_queue(), ^{
                 [afm notifyActiveH5PageToRefresh];
                 if (afm.enableAutoPatrolNew) {
@@ -1399,6 +1406,17 @@ static dispatch_source_t sBackgroundPulseTimer = nil;
     }
 }
 
+/// 定时调度心跳：每 5 分钟写一次 "HH:mm + 时间戳"，用来判断整夜进程/定时器是否还活着。
+- (void)recordSchedulerHeartbeat:(NSString *)time {
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+    NSInteger last = [d integerForKey:@"AFSchedBeatSec"];
+    if (last > 0 && now - (NSTimeInterval)last < 300.0) return;
+    [d setInteger:(NSInteger)now forKey:@"AFSchedBeatSec"];
+    [d setObject:time forKey:@"AFSchedBeatHM"];
+    [d synchronize];
+}
+
 -(void)checkScheduledCollect {
     [self checkAndResetTodayEnergyIfNeeded];
     if (!self.enableAutoCollect) return;
@@ -1413,6 +1431,9 @@ static dispatch_source_t sBackgroundPulseTimer = nil;
     NSString *minute = [formatter stringFromDate:nowDate];
     
     BOOL isScheduledTime = self.enableScheduledCollect && [self.scheduledTimes containsObject:time];
+    // 定时任务"到底有没有活到点"是可诊断的：每 5 分钟记一次心跳（写入 NSUserDefaults），
+    // 到点触发时再记一条带自动收取/桥接状态的日志，早上没跑时能区分"进程死了"与"没桥接"。
+    [self recordSchedulerHeartbeat:minute];
     // 特别强化：早 07:00 ~ 07:30 作为蚂蚁森林全局能量成熟爆发黄金期，07:00 准点极速冲刺，并在 07:00~07:30 期间自动高频多波次补扫
     BOOL is7AmExact = [time isEqualToString:@"07:00"];
     BOOL isMorningPeakWave = NO;
@@ -1429,6 +1450,15 @@ static dispatch_source_t sBackgroundPulseTimer = nil;
     if (!isScheduledTime && !is7AmExact && !isMorningPeakWave) return;
     if ([lastScheduledMinute isEqualToString:minute]) return;
     lastScheduledMinute = minute;
+
+    [self recordStage:[NSString stringWithFormat:@"定时任务 · 触发 %@（自动收取=%d，森林桥接=%d，海洋桥接=%d）",
+                       time, self.enableAutoCollect, self.jsBridge != nil, self.oceanBridge != nil]];
+    {
+        NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+        [d setObject:[NSString stringWithFormat:@"%@ 自动收取=%d 桥接=%d",
+                      time, self.enableAutoCollect, self.jsBridge != nil] forKey:@"AFSchedLastFire"];
+        [d synchronize];
+    }
     
     if (is7AmExact) {
         [self recordStage:@"⚡️ 早间 07:00:00 黄金时段：启动全速秒级无延迟能量冲刺！"];
