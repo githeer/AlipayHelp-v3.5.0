@@ -5,7 +5,7 @@ LIPO := $(shell xcrun --sdk iphoneos --find lipo)
 # is the reverse-engineering SOURCE binary and keeps that name in capture/ and
 # in the evidence documents -- it is not this project's release version.
 PRODUCT := alipayHelp
-VERSION := 3.6.5
+VERSION := 3.6.6
 TARGET := build/$(PRODUCT)-$(VERSION).dylib
 IOS14_TARGET := build/$(PRODUCT)-$(VERSION)-iOS14.dylib
 # alipayHelp 3.5.3 build: merged skeleton + 5 new classes + 1669 C stubs

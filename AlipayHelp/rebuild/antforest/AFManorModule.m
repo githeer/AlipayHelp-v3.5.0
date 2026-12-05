@@ -734,8 +734,12 @@ static NSString *AFManorMD5(NSString *input) {
                        dispatch_get_main_queue(), ^{
             typeof(self) s = weakSelf;
             if (!s) { then(ok, p); return; }
-            [s sendDoFarmTaskTimes:times - 1 bizKey:bizKey sceneCode:taskSceneCode tag:tag then:then];
-        }];
+            [s sendDoFarmTaskTimes:(times - 1)
+                            bizKey:bizKey
+                         sceneCode:taskSceneCode
+                               tag:tag
+                              then:then];
+        });
     }];
 }
 

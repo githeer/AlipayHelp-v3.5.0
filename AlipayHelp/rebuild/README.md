@@ -362,3 +362,7 @@ Issue 请附上：
 - 「消耗饲料换机会」这类 	askId 含 EXCHANGE/FKDWChuodong/GYG2 的任务，按 ightsTimesLimit - rightsTimes 连发 doFarmTask（1 秒间隔），再领奖。
 - 领奖 eceiveFarmTaskAward 改走静默发送，限流「服务器正在开小差」按 3s / 6s 重试两次，不再每试一次打一条红叉。
 - 两场（每日装扮 / 金豆 IP）重复出现的同一条任务，一轮只处理一次；服务端明确判「任务不存在 / 不支持 rpc / 未开启」的，记当日跳过，下一轮不再空转（但一旦变成 FINISHED 仍会领奖）。
+### 3.6.6：修 3.6.5 的编译错误（dispatch_after 收尾写成 ];）
+
+- 3.6.5 的 sendDoFarmTaskTimes: 里 dispatch_after(...) 的 block 尾部误写成 }];，clang 报 AFManorModule.m:738:10: error: expected ')'，并级联出文件尾 1712:5: error: expected ']'。
+- 已改为 });，并把 	imes - 1 用括号包住（[obj msg:a - 1 b:c] 里的 - 会被当成二元消息选择器）。
