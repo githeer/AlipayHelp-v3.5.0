@@ -355,3 +355,10 @@ Issue 请附上：
 - 注入方式
 - `[AntForestPort]` 相关设备控制台日志
 - 是否出现浮窗、是否闪退、是否能打开日志面板
+
+### 3.6.5：抽抽乐机会任务的第二条申报通道
+
+- 「去芭芭农场逛一逛」这类只有 izKey、没有 	askId 的任务，之前用空 	askType 发 inishTask，只能拿到「任务不存在」。现在分两条通道：有 	askId 先 com.alipay.antiep.finishTask，被拒再按上游 TaskAlternative.request 的形态发 com.alipay.antfarm.doFarmTask（{bizKey, requestType:RPC, sceneCode:ANTFARM, source:H5, taskSceneCode, version}）。
+- 「消耗饲料换机会」这类 	askId 含 EXCHANGE/FKDWChuodong/GYG2 的任务，按 ightsTimesLimit - rightsTimes 连发 doFarmTask（1 秒间隔），再领奖。
+- 领奖 eceiveFarmTaskAward 改走静默发送，限流「服务器正在开小差」按 3s / 6s 重试两次，不再每试一次打一条红叉。
+- 两场（每日装扮 / 金豆 IP）重复出现的同一条任务，一轮只处理一次；服务端明确判「任务不存在 / 不支持 rpc / 未开启」的，记当日跳过，下一轮不再空转（但一旦变成 FINISHED 仍会领奖）。

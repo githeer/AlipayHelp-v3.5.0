@@ -195,6 +195,16 @@ static NSString *AFManorRandomHex8(void) {
     return [NSString stringWithUTF8String:buf];
 }
 
+/// 「消耗饲料换机会」这类任务：一次任务要重复消耗 N 次，上游按 rightsTimesLimit 连发 doFarmTask。
+/// 判据照抄上游 AntFarm.doFarmDrawTask：taskId 含 EXCHANGE / FKDWChuodong / GYG2，或等于 jiatingdongrirongrongwu。
+static BOOL AFManorDrawTaskNeedsMultiSend(NSString *taskId) {
+    if (!taskId.length) return NO;
+    if ([taskId isEqualToString:@"jiatingdongrirongrongwu"]) return YES;
+    return [taskId containsString:@"EXCHANGE"]
+        || [taskId containsString:@"FKDWChuodong"]
+        || [taskId containsString:@"GYG2"];
+}
+
 static NSString *AFManorUuid(void) {
     NSString *raw = [[NSUUID UUID].UUIDString stringByReplacingOccurrencesOfString:@"-" withString:@""];
     // 每段在 raw 里的起始位置与段长（对应 8-4-4-4-12）；取每段后半。
@@ -306,6 +316,10 @@ static NSString *AFManorMD5(NSString *input) {
 @property (nonatomic, assign) BOOL bridgeUsable;
 // 跳过原因的去重日志：体检每 15 秒一次，同一个原因不能每轮都刷屏。
 @property (nonatomic, strong) NSMutableDictionary<NSString *, NSNumber *> *onceLogMap;
+// 抽抽乐两场（每日装扮 / 金豆 IP）的任务列表会重复出现同一条任务，
+// 一轮里只处理一次；今天已经确认做不了的任务也不再每 10 分钟重试一遍。
+@property (nonatomic, strong) NSMutableSet<NSString *> *drawSeen;
+@property (nonatomic, strong) NSMutableDictionary<NSString *, NSNumber *> *drawSkip;
 @end
 
 // 私有方法前置声明：实现都写在本文件下方，先声明可避免旧 clang 把未声明的 selector
@@ -325,6 +339,17 @@ static NSString *AFManorMD5(NSString *input) {
 - (void)guardTimeout:(void (^)(void))once seconds:(double)seconds;
 - (void)log:(NSString *)text;
 - (void)logOnce:(NSString *)text key:(NSString *)key seconds:(NSTimeInterval)seconds;
+- (BOOL)drawSkippedToday:(NSString *)key;
+- (void)markDrawSkipped:(NSString *)key;
+- (void)sendDoFarmTask:(NSString *)bizKey
+             sceneCode:(NSString *)taskSceneCode
+                   tag:(NSString *)tag
+                  then:(void (^)(BOOL ok, NSDictionary *payload))then;
+- (void)sendDoFarmTaskTimes:(NSInteger)times
+                     bizKey:(NSString *)bizKey
+                  sceneCode:(NSString *)taskSceneCode
+                        tag:(NSString *)tag
+                       then:(void (^)(BOOL ok, NSDictionary *payload))then;
 - (NSString *)userId;
 - (void)sendBatch:(NSArray<NSDictionary *> *)requests
             index:(NSInteger)index
@@ -645,6 +670,73 @@ static NSString *AFManorMD5(NSString *input) {
 - (NSString *)userId {
     NSString *uid = [AntForestManager sharedInstance].myUserId;
     return uid.length ? uid : @"";
+}
+
+/// 今天已经确认做不了的机会任务（服务端明确拒绝），当天不再重复申报。
+- (BOOL)drawSkippedToday:(NSString *)key {
+    if (!key.length) return NO;
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSDictionary *store = [defaults dictionaryForKey:@"AFManorDrawSkip"];
+    NSString *day = store[@"day"];
+    NSDateFormatter *fmt = [[NSDateFormatter alloc] init];
+    fmt.dateFormat = @"yyyyMMdd";
+    NSString *today = [fmt stringFromDate:[NSDate date]];
+    if (![day isEqualToString:today]) return NO;
+    NSArray *keys = store[@"keys"];
+    return [keys containsObject:key];
+}
+
+- (void)markDrawSkipped:(NSString *)key {
+    if (!key.length) return;
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSDateFormatter *fmt = [[NSDateFormatter alloc] init];
+    fmt.dateFormat = @"yyyyMMdd";
+    NSString *today = [fmt stringFromDate:[NSDate date]];
+    NSDictionary *store = [defaults dictionaryForKey:@"AFManorDrawSkip"];
+    NSMutableArray *keys = [NSMutableArray array];
+    if ([store[@"day"] isEqualToString:today] && [store[@"keys"] isKindOfClass:[NSArray class]]) {
+        [keys addObjectsFromArray:store[@"keys"]];
+    }
+    if (![keys containsObject:key]) [keys addObject:key];
+    [defaults setObject:@{@"day": today, @"keys": keys} forKey:@"AFManorDrawSkip"];
+}
+
+/// 抽抽乐机会任务的第二条申报通道：任务只有 bizKey（没有 taskId）或 finishTask 被拒时走它。
+/// 上游 TaskAlternative.request：{bizKey, requestType:RPC, sceneCode:ANTFARM, source:H5, taskSceneCode, version}
+- (void)sendDoFarmTask:(NSString *)bizKey
+             sceneCode:(NSString *)taskSceneCode
+                   tag:(NSString *)tag
+                  then:(void (^)(BOOL ok, NSDictionary *payload))then {
+    [self sendDoFarmTaskTimes:1 bizKey:bizKey sceneCode:taskSceneCode tag:tag then:then];
+}
+
+- (void)sendDoFarmTaskTimes:(NSInteger)times
+                     bizKey:(NSString *)bizKey
+                  sceneCode:(NSString *)taskSceneCode
+                        tag:(NSString *)tag
+                       then:(void (^)(BOOL ok, NSDictionary *payload))then {
+    if (!bizKey.length || times <= 0) { then(NO, nil); return; }
+    NSMutableDictionary *body = [NSMutableDictionary dictionary];
+    body[@"bizKey"] = bizKey;
+    body[@"requestType"] = @"RPC";
+    body[@"sceneCode"] = @"ANTFARM";
+    body[@"source"] = @"H5";
+    body[@"taskSceneCode"] = taskSceneCode ?: @"";
+    body[@"version"] = kAFManorVersion;
+
+    __weak typeof(self) weakSelf = self;
+    [self sendQuiet:@"com.alipay.antfarm.doFarmTask" body:body tag:tag then:^(BOOL ok, NSDictionary *p) {
+        typeof(self) self_ = weakSelf;
+        if (!self_) { then(ok, p); return; }
+        if (!ok || times <= 1) { then(ok, p); return; }
+        // 「消耗饲料换机会」这类一次任务要重复消耗 N 次，间隔 1 秒再发，全成功才算成功。
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)),
+                       dispatch_get_main_queue(), ^{
+            typeof(self) s = weakSelf;
+            if (!s) { then(ok, p); return; }
+            [s sendDoFarmTaskTimes:times - 1 bizKey:bizKey sceneCode:taskSceneCode tag:tag then:then];
+        }];
+    }];
 }
 
 /// 按 order 逐条发送，失败不中断；用于「列表 → 逐项领奖」的场景。
@@ -1003,11 +1095,14 @@ static NSString *AFManorMD5(NSString *input) {
         for (NSDictionary *task in tasks) {
             if (![task isKindOfClass:[NSDictionary class]]) continue;
             if ([AFManorStringOf(task[@"taskStatus"]) isEqualToString:@"RECEIVED"]) continue;
-            if (!AFManorStringOf(task[@"taskId"]).length) continue;
+            // 有 taskId 的走 finishTask，只有 bizKey 的走 doFarmTask；两者都没有就不是机会任务。
+            if (!AFManorStringOf(task[@"taskId"]).length && !AFManorStringOf(task[@"bizKey"]).length) continue;
             [queue addObject:task];
-            if (queue.count >= 6) break;
+            if (queue.count >= 8) break;
         }
         if (!queue.count) { then(); return; }
+
+        self_.drawSeen = [NSMutableSet set];
 
         [self_ log:[NSString stringWithFormat:@"抽抽乐任务：%@ 共 %lu 条待处理",
                     [taskSceneCode isEqualToString:@"ANTFARM_IP_DRAW_TASK"] ? @"金豆场" : @"每日场",
@@ -1043,10 +1138,65 @@ static NSString *AFManorMD5(NSString *input) {
         return;
     }
 
+    // 两场（每日装扮 / 金豆 IP）的任务列表有重复条目，一轮里只处理一次。
+    NSString *dedupeKey = taskId.length ? taskId
+                                       : (bizKey.length ? [title stringByAppendingFormat:@"|%@", bizKey] : title);
+    if (!self.drawSeen) self.drawSeen = [NSMutableSet set];
+    if (dedupeKey.length && [self.drawSeen containsObject:dedupeKey]) {
+        next();
+        return;
+    }
+    if (dedupeKey.length) [self.drawSeen addObject:dedupeKey];
+
+    // 今天已经确认做不了的（比如必须真进芭芭农场），当天不再重复申报。
+    if ([self drawSkippedToday:title]) {
+        next();
+        return;
+    }
+
     // TODO：finishTask 的 taskType 字段上游传的就是 taskId（AntFarmRpcCall.finishTask(taskId, taskSceneCode)）。
+    // 但两类任务必须换通道：
+    //   ① 没有 taskId、只有 bizKey 的（「去芭芭农场逛一逛」）——用空 taskType 发 finishTask 只会得到「任务不存在」；
+    //   ② 一次任务要重复消耗的（「消耗饲料换机会」，taskId 形如 *_EXCHANGE_*）——上游按 rightsTimesLimit 连发 doFarmTask。
+    NSInteger remain = AFManorIntOf(task[@"rightsTimesLimit"], 0) - AFManorIntOf(task[@"rightsTimes"], 0);
+    if (remain < 1) remain = 1;
+    if (remain > 3) remain = 3;
+    BOOL multiSend = AFManorDrawTaskNeedsMultiSend(taskId);
+
+    void (^markSkippedAndNext)(NSString *) = ^(NSString *why) {
+        typeof(self) s0 = weakSelf;
+        if (!s0) { done(); return; }
+        // 只有服务端「确定做不了」（任务不存在 / 不支持 rpc / 未开启）才记当日跳过；
+        // 限流之类的偶发失败下一轮还要再试（比如喂完鸡之后「消耗饲料换机会」就会变成 FINISHED）。
+        BOOL definitive = [why containsString:@"任务不存在"]
+                       || [why containsString:@"不支持"]
+                       || [why containsString:@"400000040"]
+                       || [why containsString:@"未开启"];
+        if (definitive) [s0 markDrawSkipped:title];
+        [s0 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 「%@」%@（%@）",
+                  title,
+                  definitive ? @"需在支付宝里手动完成一次" : @"这轮没成功，下轮再试",
+                  why.length ? why : @"服务端未通过"]];
+        next();
+    };
+
     void (^declare)(void) = ^{
         typeof(self) self_ = weakSelf;
         if (!self_) { done(); return; }
+
+        // 没有 taskId 的任务直接走 doFarmTask，别再用空 taskType 撞一次「任务不存在」。
+        if (!taskId.length) {
+            [self_ sendDoFarmTask:bizKey sceneCode:taskSceneCode tag:@"manor_draw_task_biz"
+                            then:^(BOOL ok, NSDictionary *p) {
+                typeof(self) s = weakSelf;
+                if (!s) { done(); return; }
+                if (!ok) { markSkippedAndNext([AFRpcGateway errorTextOfPayload:p]); return; }
+                [s log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
+                [s claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
+            }];
+            return;
+        }
+
         NSMutableDictionary *fin = [NSMutableDictionary dictionary];
         fin[@"outBizNo"] = [NSString stringWithFormat:@"%@_%lld_%@",
                             taskId,
@@ -1074,27 +1224,19 @@ static NSString *AFManorMD5(NSString *input) {
                 return;
             }
             NSString *finWhy = [AFRpcGateway errorTextOfPayload:p];
-            if (!bizKey.length || [finWhy containsString:@"任务不存在"]) {
-                [s1 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端：%@）",
-                          title, finWhy.length ? finWhy : @"需真页面操作"]];
-                next();
-                return;
-            }
-            NSMutableDictionary *fb = AFManorBody(@"H5", nil);
-            fb[@"bizKey"] = bizKey;
-            [s1 sendQuiet:@"com.alipay.antfarm.doFarmTask" body:fb tag:@"manor_draw_task_biz"
-                 then:^(BOOL ok2, NSDictionary *p2) {
+            if (!bizKey.length) { markSkippedAndNext(finWhy); return; }
+            // 第二条通道：doFarmTask(bizKey, taskSceneCode)。游戏/商业化类任务服务端拒绝 finishTask 时靠它。
+            // 「消耗饲料换机会」这类要按剩余次数连发。
+            [s1 sendDoFarmTaskTimes:(multiSend ? remain : 1)
+                             bizKey:bizKey
+                          sceneCode:taskSceneCode
+                                tag:@"manor_draw_task_biz"
+                               then:^(BOOL ok2, NSDictionary *p2) {
                 typeof(self) s2 = weakSelf;
                 if (!s2) { done(); return; }
-                if (ok2) {
-                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」", title]];
-                    [s2 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
-                } else {
-                    NSString *why = [AFRpcGateway errorTextOfPayload:p2];
-                    [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ⓘ 跳过「%@」（服务端：%@）",
-                              title, why.length ? why : @"需真页面操作"]];
-                    next();
-                }
+                if (!ok2) { markSkippedAndNext([AFRpcGateway errorTextOfPayload:p2] ?: finWhy); return; }
+                [s2 log:[NSString stringWithFormat:@"抽抽乐任务 ✔ 完成「%@」（第 2 通道）", title]];
+                [s2 claimDrawTaskAward:taskId awardType:awardType sceneCode:taskSceneCode title:title then:next];
             }];
         }];
     };
@@ -1194,7 +1336,8 @@ static NSString *AFManorMD5(NSString *input) {
     body[@"taskSceneCode"] = taskSceneCode;
 
     __weak typeof(self) weakSelf = self;
-    [self send:@"com.alipay.antfarm.receiveFarmTaskAward" body:body tag:@"manor_draw_award"
+    // 领奖用 sendQuiet：服务端限流（「服务器正在开小差」）会重试，不该每试一次就打一条红叉。
+    [self sendQuiet:@"com.alipay.antfarm.receiveFarmTaskAward" body:body tag:@"manor_draw_award"
           then:^(BOOL ok, NSDictionary *p) {
         typeof(self) self_ = weakSelf;
         if (!self_) { then(); return; }
@@ -1206,10 +1349,10 @@ static NSString *AFManorMD5(NSString *input) {
             then();
             return;
         }
-        // 「服务器正在开小差，请稍后再试」是服务端限流，不是任务失败：隔 1.8s 再试一次，
-        // 仍然失败才记一行 ⓘ，避免一次连发刷出两条红叉。
-        if (attempt < 1) {
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3.0 * NSEC_PER_SEC)),
+        // 「服务器正在开小差，请稍后再试」是服务端限流，不是任务失败：隔 3s / 6s 各再试一次，
+        // 仍然失败才记一行 ⓘ，避免一次连发刷出多条红叉。
+        if (attempt < 2) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((3.0 + 3.0 * attempt) * NSEC_PER_SEC)),
                            dispatch_get_main_queue(), ^{
                 typeof(self) s = weakSelf;
                 if (!s) { then(); return; }
